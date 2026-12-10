@@ -24,8 +24,15 @@ jobs:
       - name: Copy Bonpedia pages, scripts, styles, and images
         run: |
           SRC="$(pwd)/museum-main"
-          find "$SRC" -maxdepth 1 -type f \( -name 'bp_*' -o -name 'bonpedia*' -o -name 'manifest-bonpedia.webmanifest' -o -name 'rooms.css' -o -name '0[1-9]_*.webp' -o -name '10_*.webp' -o -name 'koushin.html' -o -name 'theme.js' -o -name 'koneta.js' -o -name 'stamp.js' -o -name 'museum.js' -o -name 'bgm.js' -o -name 'nijibgm.js' -o -name 'a11y.js' \) -print0 |
-          while IFS= read -r -d '' file; do
+          find "$SRC" -maxdepth 1 -type f \( \
+            -name 'bp_*' -o -name 'bonpedia*' -o -name 'manifest-bonpedia.webmanifest' \
+            -o -name 'rooms.css' -o -name '0[1-9]_*.webp' -o -name '10_*.webp' \
+            -o -name 'koushin.html' -o -name 'theme.js' -o -name 'koneta.js' \
+            -o -name 'stamp.js' -o -name 'museum.js' -o -name 'bgm.js' \
+            -o -name 'nijibgm.js' -o -name 'a11y.js' \
+            -o -name 'bp_icon-192.png' -o -name 'bp_icon-512.png' \
+            -o -name 'bp_apple-touch-icon.png' \
+          \) -print0 | while IFS= read -r -d '' file; do
             cp "$file" .
           done
       - name: Commit migrated files
