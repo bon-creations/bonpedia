@@ -1,5 +1,6 @@
 name: Migrate Bonpedia content
 # Trigger source sync after confirming the standalone app was behind museum
+# Keep Bonpedia's update overlay and version metadata in sync with the museum.
 
 on:
   push:
