@@ -36,6 +36,7 @@ jobs:
           \) -print0 | while IFS= read -r -d '' file; do
             cp "$file" .
           done
+          rm -rf "$SRC" museum.zip
       - name: Commit migrated files
         run: |
           git config user.name "github-actions[bot]"
