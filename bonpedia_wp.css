@@ -175,3 +175,9 @@ html[data-bm-oyasumi] .bp-mark-source{background:#1E334B;color:#B9D8FF}
 html[data-bm-oyasumi] .bp-mark-expand{background:#253A20;color:#C6E6B5}
 html[data-bm-oyasumi] .bp-mark-popover{background:#1F1B14;color:#EADFC8}
 @media(max-width:640px){.wp-about .wp-grid{grid-template-columns:1fr}.wp-article-toc{font-size:13px}}
+/* v1488: 狭い画面での記事本文・表・メディアの横幅を保護 */
+.bpw-main,.bpw-main .wp-article{min-width:0;max-width:100%}
+.bpw-main .wp-article table{display:block;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.bpw-main .wp-article th,.bpw-main .wp-article td{overflow-wrap:anywhere}
+.bpw-main .wp-article img,.bpw-main .wp-article video,.bpw-main .wp-article iframe{max-width:100%;height:auto}
+.bpw-main .wp-article pre{box-sizing:border-box;width:100%}
