@@ -32,7 +32,7 @@ jobs:
             -o -name 'stamp.js' -o -name 'museum.js' -o -name 'bgm.js' \
             -o -name 'nijibgm.js' -o -name 'a11y.js' \
             -o -name 'bp_icon-192.png' -o -name 'bp_icon-512.png' \
-            -o -name 'bp_apple-touch-icon.png' \
+            -o -name 'bp_apple-touch-icon.png' -o -name 'autoupdate.js' -o -name 'version.txt' \
           \) -print0 | while IFS= read -r -d '' file; do
             cp "$file" .
           done
