@@ -181,3 +181,7 @@ html[data-bm-oyasumi] .bp-mark-popover{background:#1F1B14;color:#EADFC8}
 .bpw-main .wp-article th,.bpw-main .wp-article td{overflow-wrap:anywhere}
 .bpw-main .wp-article img,.bpw-main .wp-article video,.bpw-main .wp-article iframe{max-width:100%;height:auto}
 .bpw-main .wp-article pre{box-sizing:border-box;width:100%}
+
+/* v1489: 情報ボックスの表とプロフィール画像は本来のレイアウトを維持 */
+.bpw-main .wp-article .bpw-info table{display:table;overflow:visible}
+.bpw-main .wp-article .bpw-info .ib-img img{width:96px;height:96px;max-width:96px;object-fit:cover}
