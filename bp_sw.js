@@ -1,5 +1,5 @@
 /* Bonpedia PWA Service Worker */
-const CACHE_NAME = "bonpedia-pwa-v1399";
+const CACHE_NAME = "bonpedia-pwa-v1398";
 self.addEventListener("install", event => { event.waitUntil(self.skipWaiting()); });
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
@@ -11,16 +11,5 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET" || new URL(request.url).origin !== self.location.origin) return;
-  event.respondWith((async () => {
-    try {
-      const response = await fetch(new Request(request, { cache: "no-store" }));
-      if (response && response.ok) {
-        const cache = await caches.open(CACHE_NAME);
-        cache.put(request, response.clone());
-      }
-      return response;
-    } catch (error) {
-      return (await caches.match(request)) || Response.error();
-    }
-  })());
+  event.respondWith(fetch(request).catch(() => caches.match(request)));
 });

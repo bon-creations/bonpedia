@@ -200,26 +200,5 @@ var copy=document.getElementById("bp-copy-link");if(!copy){copy=makeButton("bp-c
 var refresh=document.getElementById("bp-refresh-page");if(!refresh){refresh=makeButton("bp-refresh-page","ページを更新","ページを更新","refresh");copy.insertAdjacentElement("afterend",refresh);}
 if(!status.isConnected)refresh.insertAdjacentElement("afterend",status);
 if(!copy.dataset.bpBound){copy.dataset.bpBound="1";copy.addEventListener("click",function(){var u=location.href;function done(t){status.textContent=t;setTimeout(function(){status.textContent=""},1800)}function fallback(){var t=document.createElement("textarea");t.value=u;t.setAttribute("readonly","");t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();return ok}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){done("コピーしました")},function(){done(fallback()?"コピーしました":"コピーできませんでした")});else done(fallback()?"コピーしました":"コピーできませんでした")})}
-if(!refresh.dataset.bpBound){refresh.dataset.bpBound="1";refresh.addEventListener("click",async function(){
- if(refresh.disabled)return;refresh.disabled=true;status.textContent="更新データを取り直しています…";
- try{
-  if("serviceWorker" in navigator){
-   var reg=await navigator.serviceWorker.getRegistration();
-   if(reg){
-    await reg.update();
-    await new Promise(function(resolve){
-     var sw=reg.installing||reg.waiting;
-     if(!sw||sw.state==="activated"){resolve();return}
-     var done=false;function finish(){if(done)return;done=true;resolve()}
-     sw.addEventListener("statechange",function(){if(sw.state==="activated"||sw.state==="redundant")finish()});
-     setTimeout(finish,4000);
-    });
-   }
-  }
- }catch(e){}
- status.textContent="最新ページを読み込みます";
- var target;try{target=new URL(window.top&&window.top!==window?window.top.location.href:location.href)}catch(e){target=new URL(location.href)}
- target.searchParams.set("bp_refresh",String(Date.now()));
- setTimeout(function(){try{if(window.top&&window.top!==window)window.top.location.replace(target.href);else location.replace(target.href)}catch(e){location.replace(target.href)}},250);
-})}
+if(!refresh.dataset.bpBound){refresh.dataset.bpBound="1";refresh.addEventListener("click",async function(){if(refresh.disabled)return;refresh.disabled=true;status.textContent="更新を確認中…";try{if("serviceWorker" in navigator){var reg=await navigator.serviceWorker.getRegistration();if(reg){await reg.update();await new Promise(function(resolve){var sw=reg.installing||reg.waiting;if(!sw){resolve();return}if(sw.state==="activated"){resolve();return}sw.addEventListener("statechange",function(){if(sw.state==="activated"||sw.state==="redundant")resolve()},{once:false});setTimeout(resolve,2500)})}}status.textContent="最新のページを読み込みます";location.reload()}catch(e){status.textContent="ページを再読み込みします";location.reload()}})}
 }catch(e){}})();
