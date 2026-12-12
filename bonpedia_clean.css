@@ -208,11 +208,11 @@ body.bpw-on .bpw-bar .logo[data-bp-logo-bon="oko"] .bp-logo-word{font-family:"M 
 @media(max-width:899px){.bpw-bar .logo .bp-logo-image{width:min(90vw,340px)!important;max-height:96px!important}}
 
 
-/* v1163: 推しボン別のロゴを、見本のような額縁風バナーで表示 */
+/* v1164: 推しボン別ロゴのバナー背景を白に変更 */
 .bpw-bar .logo .bp-logo-image{
  box-sizing:border-box!important;
  padding:7px!important;
- background:#F3EAD8!important;
+ background:#FFFFFF!important;
  border:5px solid var(--bp-logo-frame,#B07A3C)!important;
  outline:1px solid var(--bp-logo-frame,#B07A3C)!important;
  outline-offset:2px;
