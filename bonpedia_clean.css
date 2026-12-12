@@ -34,5 +34,16 @@ details.bpf-g>div{padding:0 12px 10px}
 
 /* 案内担当のおためし切り替え */
 .bpk-pick{margin:14px 0 4px;padding:12px;border:1.5px dashed #55602A;border-radius:8px;background:#F6EEDB}.bpk-pick>b,.bpk-pick>small{display:block}.bpk-pick>small{font-size:12px;color:#5B4C3E;margin:2px 0 8px}.bpk-pick>div{display:flex;flex-wrap:wrap;gap:6px}.bpk-pick button{min-height:40px;padding:5px 12px;border:1.5px solid #55602A;border-radius:999px;background:#FFF8EA;color:#2E241C;font:inherit;font-size:14px;cursor:pointer}.bpk-pick button:active{background:#55602A;color:#fff}
-body.bpw-on.bpk-hyoe .bpw-main,body.bpw-on.bpk-hyoe .bpk-card{font-family:"Yomogi",sans-serif!important;letter-spacing:.045em;color:#263b87;text-shadow:.35px .3px 0 #8ba8dc,-.3px .2px 0 #a8b9e6}
-body.bpw-on.bpk-hyoe .bpw-main h1,body.bpw-on.bpk-hyoe .bpw-main h2,body.bpw-on.bpk-hyoe .bpw-main p,body.bpw-on.bpk-hyoe .bpw-main li,body.bpw-on.bpk-hyoe .bpw-main summary,body.bpw-on.bpk-hyoe .bpw-main a{font-family:"Yomogi",sans-serif!important;letter-spacing:.045em}
+/* 七人それぞれの案内文字: 専用書体と本人カラー */
+body.bpw-on[class*="bpk-font-"] .bpk-card,body.bpw-on[class*="bpk-font-"] .bpk-card h2,body.bpw-on[class*="bpk-font-"] .bpk-card p{font-family:var(--bpk-font)!important;color:var(--bpk-color)!important;text-shadow:var(--bpk-shadow,none)}
+body.bpw-on[class*="bpk-font-"] .bpw-main{font-family:var(--bpk-font)!important;color:var(--bpk-color)!important}
+body.bpw-on[class*="bpk-font-"] .bpw-main h1,body.bpw-on[class*="bpk-font-"] .bpw-main h2,body.bpw-on[class*="bpk-font-"] .bpw-main p,body.bpw-on[class*="bpk-font-"] .bpw-main li,body.bpw-on[class*="bpk-font-"] .bpw-main summary,body.bpw-on[class*="bpk-font-"] .bpw-main a{font-family:var(--bpk-font)!important;color:var(--bpk-color)!important;text-shadow:var(--bpk-shadow,none)}
+body.bpw-on.bpk-font-oko{--bpk-font:"Dela Gothic One","Yomogi",sans-serif;--bpk-color:#A92720;--bpk-shadow:.35px .35px 0 #E88B78}
+body.bpw-on.bpk-font-niko{--bpk-font:"M PLUS Rounded 1c","Yomogi",sans-serif;--bpk-color:#B47B08;--bpk-shadow:.3px .3px 0 #F3D477}
+body.bpw-on.bpk-font-hyoe{--bpk-font:"Yomogi",sans-serif;--bpk-color:#263B87;--bpk-shadow:.45px .35px 0 #8BA8DC,-.35px .2px 0 #A8B9E6}
+body.bpw-on.bpk-font-mogu{--bpk-font:"Kiwi Maru","Yomogi",sans-serif;--bpk-color:#28613A;--bpk-shadow:.25px .3px 0 #A6C99A}
+body.bpw-on.bpk-font-nemu{--bpk-font:"Zen Kurenaido","Yomogi",sans-serif;--bpk-color:#65418E;--bpk-shadow:.3px .3px 0 #C4A9E2}
+body.bpw-on.bpk-font-tere{--bpk-font:"Klee One","Yomogi",sans-serif;--bpk-color:#B83E70;--bpk-shadow:.3px .3px 0 #F0B4CA}
+body.bpw-on.bpk-font-niji{--bpk-font:"Shippori Mincho","Yomogi",serif;--bpk-color:#666;--bpk-shadow:.35px .35px 0 #D8D8D8}
+body.bpw-on[class*="bpk-font-"] .bpk-pick{font-family:"Yomogi",sans-serif;text-shadow:none;color:#2E241C}
+body.bpw-on[class*="bpk-font-"] .bpk-pick button{font-family:"Yomogi",sans-serif;color:#2E241C;text-shadow:none}
