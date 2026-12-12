@@ -50,19 +50,21 @@ function card(){
 if(window.bmNijiNoCard||document.getElementById("bmNijiCard"))return;
 var h=document.querySelector("header");if(!h)return;
 var st2=document.createElement("style");
-st2.textContent="#bmNijiCard{max-width:880px;margin:12px auto;padding:10px 14px;border:3px solid transparent;border-radius:16px;background:linear-gradient(#FFF8EA,#FFF8EA) padding-box,linear-gradient(90deg,#e0506a,#e8a23a,#4ea86a,#2f64c8,#8a4fc8) border-box;color:#2E241C;font-family:inherit}#bmNijiCard .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}#bmNijiCard .tx{flex:1;min-width:180px;font-size:14px;line-height:1.5}#bmNijiCard .tx b{display:block;font-size:15px}#bmNijiCard button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #2E241C;background:#fff;color:#2E241C;font:700 14px/1 sans-serif;cursor:pointer;box-shadow:0 2px 0 rgba(46,36,28,.25)}#bmNijiCard button.nj-chip{min-height:40px;padding:0 12px;font-size:13px}#bmNijiCard button[aria-pressed=true]{background:#2E241C;color:#fff}#bmNijiCard.on .play{background:linear-gradient(90deg,#f6b8c4,#f6dca8,#b8e0c4,#b4cdf0,#d4bcf0);color:#2E241C}#bmNijiCard button:disabled{cursor:default}#bmNijiCard .n{display:inline-block}";
+st2.textContent="#bmNijiCard{max-width:880px;margin:12px auto;padding:12px 14px;border:3px solid transparent;border-radius:16px;background:linear-gradient(#FFF8EA,#FFF8EA) padding-box,linear-gradient(90deg,#e0506a,#e8a23a,#4ea86a,#2f64c8,#8a4fc8) border-box;color:#2E241C;font-family:inherit}#bmNijiCard .title{font-weight:800;font-size:16px;margin-bottom:8px}#bmNijiCard .tx{font-size:13px;line-height:1.6;margin-bottom:10px}#bmNijiCard .choices{display:flex;flex-wrap:wrap;gap:7px}#bmNijiCard button{min-height:42px;padding:0 14px;border-radius:999px;border:2px solid #76684F;background:#fff;color:#2E241C;font:700 14px/1 sans-serif;cursor:pointer}#bmNijiCard button[aria-pressed=true]{border-color:#2E241C;background:#2E241C;color:#fff;box-shadow:0 0 0 2px #FFF8EA,0 0 0 4px #2E241C}#bmNijiCard .note{font-size:12px;line-height:1.6;margin:10px 0 0;opacity:.85}";
 document.head.appendChild(st2);
-var c=document.createElement("div");c.id="bmNijiCard";c.setAttribute("role","group");c.setAttribute("aria-label","ボンの テーマ曲");
-var row=document.createElement("div");row.className="row";
-var t=document.createElement("div");t.className="tx";
-var cb=document.createElement("button");cb.type="button";cb.className="play";
-function cu(){var on=!a.paused,s=S[cur];c.className=on?"on":"";
-t.innerHTML=on?"<b>♪ "+s.n+"の テーマ曲「"+s.t+"」が 流れているよ</b>"+s.g+"。とめるときは、右のボタンを おしてね。":"<b>♪ ボンの テーマ曲を 流せるよ</b>いまは「"+s.n+"」の「"+s.t+"」("+s.g+")。下で ほかの ボンも えらべるよ。(はじめは オフだよ)";
-cb.innerHTML='<span class="n">♪</span> '+(on?"とめる":"流す");cb.setAttribute("aria-pressed",on?"true":"false")}
-cb.addEventListener("click",function(){a.paused?go():stop()});
-subs.push(cu);cu();
-row.appendChild(t);row.appendChild(cb);c.appendChild(row);chips(c);
-h.parentNode.insertBefore(c,h.nextSibling);scenes(c)}
+var c=document.createElement("section");c.id="bmNijiCard";c.setAttribute("aria-label","推しボン選択");
+var title=document.createElement("div");title.className="title";title.textContent="推しボン選択";
+var t=document.createElement("div");t.className="tx";t.textContent="記事を案内するボンを選ぶのだ。選んだボンの口調・フォント・文字色がBonpedia全体に反映されるぞ。";
+var choices=document.createElement("div");choices.className="choices";choices.setAttribute("role","group");choices.setAttribute("aria-label","推しボンを選択");
+var C={niji:"#D7CBB5",oko:"#F08C7E",hyoe:"#AFC4FF",niko:"#F3CB68",mogu:"#9AD8A4",nemu:"#CBB0F3",tere:"#F3A5C1"};
+function current(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");if(a&&a.length&&S[a[0]])return a[0];var x=localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon");if(S[x])return x}catch(e){}return "niji"}
+function paint(){var k=current();[].forEach.call(choices.children,function(b){var id=b.getAttribute("data-k"),on=id===k;b.setAttribute("aria-pressed",on?"true":"false");b.style.borderColor=on?C[id]:"#76684F";if(on){b.style.background=C[id];b.style.color="#2E241C"}else{b.style.background="#fff";b.style.color="#2E241C"}})}
+ORD.forEach(function(k){var b=document.createElement("button");b.type="button";b.setAttribute("data-k",k);b.textContent=S[k].n.replace(/ボン$/,"");b.addEventListener("click",function(){var prev=[];try{prev=JSON.parse(localStorage.getItem("bm-oshis")||"[]")||[]}catch(e){}prev=Array.isArray(prev)?prev.filter(function(x){return S[x]&&x!==k}):[];prev.unshift(k);try{localStorage.setItem("bm-oshis",JSON.stringify(prev));localStorage.setItem("bm-oshi",k);localStorage.setItem("bp-favorite-bon",k)}catch(e){}try{window.dispatchEvent(new Event("bm:oshi-change"))}catch(e){}paint()});choices.appendChild(b)});
+var note=document.createElement("p");note.className="note";note.textContent="にじボンは副館長、ほかの6人はおためしバイト。推しボンはいつでも変更できるのだ。";
+c.appendChild(title);c.appendChild(t);c.appendChild(choices);c.appendChild(note);
+window.addEventListener("bm:oshi-change",paint);window.addEventListener("storage",function(e){if(!e||["bm-oshis","bm-oshi","bp-favorite-bon"].indexOf(e.key)>=0)paint()});paint();
+h.parentNode.insertBefore(c,h.nextSibling);
+}
 /* 場面で 自動で 流す(window.bmNijiScenes=[{id:"見出しのid",k:"曲のキー"}])。「音楽つきで 読む？」に はいと こたえた人だけ。自分で とめたら その回は もう 流さない */
 function scenes(c){var L=window.bmNijiScenes;if(!L||!L.length||!("IntersectionObserver" in window))return;
 var AK="bm-niji-auto";function ga(){try{return localStorage.getItem(AK)}catch(e){return null}}function sa(v){try{localStorage.setItem(AK,v)}catch(e){}}
