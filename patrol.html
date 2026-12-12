@@ -51,10 +51,43 @@ footer{text-align:center;margin-top:20px;font-size:14px}
 <h1>Bonpedia 館内巡回・点検</h1>
 <p>記事を巡回し、ページ・リンク・画像などが正しく読み込めるか確認するのだ。</p>
 </header>
-<section class="guide">
-<img src="https://bon-creations.github.io/museum/D622927A-CB70-4BA6-B909-5CB731B76444.png" alt="にじボン">
-<p><b>にじボン・副館長</b><br>「うむ、資料室の点検を始めよう。巡回で見つかるのは、あくまで問題の候補である。通信の一時的な不調と、本当のリンク切れは分けて考えるのだ。」</p>
+<section class="guide" id="bp-patrol-guide" aria-live="polite">
+<img id="bp-patrol-guide-img" src="icon_round_niji.png" alt="にじボン">
+<p id="bp-patrol-guide-copy"><b>にじボン</b>「うむ、資料室の点検を始めよう。巡回で見つかるのは、あくまで問題の候補である。通信の一時的な不調と、本当のリンク切れは分けて考えるのだ。」</p>
 </section>
+<script>
+(function(){
+"use strict";
+var bon={
+niji:{name:"にじボン",color:"#8A8A8A",line:"うむ、資料室の点検を始めよう。巡回で見つかるのは、あくまで問題の候補である。通信の一時的な不調と、本当のリンク切れは分けて考えるのだ。"},
+oko:{name:"おこボン",color:"#C8402F",line:"アタシが資料室を点検してあげるわ！ ページや画像を確認するけど、通信の一時的な不調まで故障と決めつけちゃだめよ。見つけた問題候補は、副館長のにじボンが確認するんだから！"},
+hyoe:{name:"ひょえボン",color:"#2F3B7C",line:"ひょえっ、資料室の点検だね……！ ボンと一緒にページや画像を見てみよう。通信の一時的な不調もあるから、あわてず確かめようね。見つけたことは、副館長のにじボンに伝わるよ。"},
+niko:{name:"にこボン",color:"#E0A21F",line:"資料室の点検を始めよう！ ページや画像がちゃんと読み込めるか、一緒にひとつずつ確認していこうね。気になるところは、副館長のにじボンが確認してくれるよ！"},
+mogu:{name:"もぐボン",color:"#3F7B4C",line:"うちと一緒に、資料室を見ていこうね。ページや画像の様子を確かめて、気になるところがあったら教えてね。見つけた問題候補は、副館長のにじボンが確認してくれるよ。"},
+nemu:{name:"ねむボン",color:"#7A4DB0",line:"僕と一緒に、資料室をゆっくり点検しよう……。ページや画像をひとつずつ見ていけば大丈夫。見つかった問題候補は、副館長のにじボンが確認するよ……。"},
+tere:{name:"てれボン",color:"#D4527F",line:"私と一緒に、資料室を確認していきましょう。ページや画像の読み込みを調べますが、一時的な通信の不調と本当の問題は分けて考えますね。見つかった問題候補は、副館長のにじボンが確認します。"}
+};
+function selected(){
+try{
+var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");
+var id=(Array.isArray(a)&&a[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"niji";
+return bon[id]?id:"niji";
+}catch(e){return "niji"}
+}
+function paint(){
+var id=selected(),b=bon[id],img=document.getElementById("bp-patrol-guide-img"),p=document.getElementById("bp-patrol-guide-copy"),box=document.getElementById("bp-patrol-guide");
+if(!img||!p||!box)return;
+img.src="icon_round_"+id+".png";img.alt=b.name;
+p.textContent="";
+var strong=document.createElement("b");strong.textContent=b.name;p.appendChild(strong);
+p.appendChild(document.createTextNode("「"+b.line+"」"));
+box.style.borderColor=b.color;
+}
+paint();
+window.addEventListener("bm:oshi-change",paint);
+window.addEventListener("storage",function(e){if(!e||["bm-oshis","bm-oshi","bp-favorite-bon"].indexOf(e.key)>=0)paint()});
+})();
+</script>
 <section class="panel">
 <h2>巡回の範囲</h2>
 <p>公開中のHTMLページ一覧を自動取得し、同じサイト内のリンク・画像・スクリプト・スタイルシートなどを確認する。新しい記事も公開後に自動で巡回対象へ加わる。外部サイトの内容や記事の設定の正しさまでは判定しない。</p>
