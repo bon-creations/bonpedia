@@ -50,7 +50,7 @@ footer{text-align:center;margin-top:20px;font-size:14px}
 <p>記事を巡回し、ページ・リンク・画像などが正しく読み込めるか確認するのだ。</p>
 </header>
 <section class="guide">
-<img src="ni_1_1.webp" alt="にじボン">
+<img src="https://bon-creations.github.io/museum/D622927A-CB70-4BA6-B909-5CB731B76444.png" alt="にじボン">
 <p><b>にじボン・副館長</b><br>「うむ、資料室の点検を始めよう。巡回で見つかるのは、あくまで問題の候補である。通信の一時的な不調と、本当のリンク切れは分けて考えるのだ。」</p>
 </section>
 <section class="panel">
@@ -93,14 +93,14 @@ var key="bp-patrol-reports";
 function read(){try{var x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[]}catch(e){return[]}}
 function write(x){try{localStorage.setItem(key,JSON.stringify(x));return true}catch(e){return false}}
 function add(label,kind,detail){items.push({label:label,kind:kind,detail:detail});var d=document.createElement("div");d.className="result";var b=document.createElement("b");b.className=kind;b.textContent=kind==="ok"?"確認":kind==="bad"?"要確認":"対象外";var t=document.createElement("div");t.textContent=label;var small=document.createElement("small");small.className="status";small.textContent=detail;d.appendChild(b);d.appendChild(t);d.appendChild(small);results.appendChild(d)}
-function renderHistory(){var list=read();historyHost.textContent="";if(!list.length){var p=document.createElement("p");p.className="status";p.textContent="まだ報告は届いておらぬ。";historyHost.appendChild(p);return}list.slice().reverse().forEach(function(r){var card=document.createElement("article");card.className="report";var h=document.createElement("h3");h.textContent=new Date(r.date).toLocaleString("ja-JP")+" の巡回";var p=document.createElement("p");p.textContent="ページ "+r.pages+" 件 ／ 参照先 "+r.checked+" 件 ／ 要確認 "+r.failures+" 件";var d=document.createElement("p");d.className="status";d.textContent=r.failures===0?"問題候補は見つからなかった。":"要確認の項目がある。通信状態も含めて再確認するのだ。";card.appendChild(h);card.appendChild(p);card.appendChild(d);historyHost.appendChild(card)})}
+function renderHistory(){var list=read();historyHost.textContent="";if(!list.length){var p=document.createElement("p");p.className="status";p.textContent="まだ報告は届いておらぬ。";historyHost.appendChild(p);return}list.slice().reverse().forEach(function(r){var card=document.createElement("article");card.className="report";var h=document.createElement("h3");h.textContent=new Date(r.date).toLocaleString("ja-JP")+" の巡回";var p=document.createElement("p");p.textContent="ページ "+r.pages+" 件 ／ 参照先 "+r.checked+" 件 ／ 要確認 "+r.failures+" 件";var d=document.createElement("p");d.className="status";d.textContent=r.failures===0?"問題候補は見つからなかった。":"要確認の項目がある。通信状態も含めて再確認するのだ。";card.appendChild(h);card.appendChild(p);card.appendChild(d);var issues=(r.items||[]).filter(function(x){return x.kind==="bad"}).slice(0,12);if(issues.length){var ul=document.createElement("ul");issues.forEach(function(x){var li=document.createElement("li");li.textContent=x.label+"："+x.detail;ul.appendChild(li)});card.appendChild(ul)}historyHost.appendChild(card)})}
 async function check(url){try{var r=await fetch(url,{method:"HEAD",cache:"no-store",credentials:"same-origin"});if(r.status===405||r.status===501)r=await fetch(url,{method:"GET",cache:"no-store",credentials:"same-origin"});return{ok:r.ok,status:r.status}}catch(e){return{ok:false,status:"通信エラー"}}}
 async function pool(list,fn,limit){var at=0,done=0;async function worker(){while(true){var n=at++;if(n>=list.length)return;await fn(list[n]);done++;bar.style.width=Math.round(done/list.length*100)+"%";summary.textContent="参照先を点検中… "+done+" / "+list.length}}await Promise.all(Array.from({length:Math.min(limit,list.length)},worker))}
 run.addEventListener("click",async function(){
 run.disabled=true;save.disabled=true;lastReport=null;items=[];results.textContent="";bar.style.width="0%";summary.textContent="記事を読み込んでいる…";
 var refs=[],pageErrors=[],checkedPages=0;
-for(var i=0;i<pages.length;i++){
-var path=pages[i],url=new URL(path,location.href);
+var pageAt=0,pageDone=0;
+async function pageWorker(){while(true){var n=pageAt++;if(n>=pages.length)return;var path=pages[n],url=new URL(path,location.href);
 try{var response=await fetch(url.href,{cache:"no-store",credentials:"same-origin"});if(!response.ok){pageErrors.push({path:path,status:response.status});continue}
 var source=await response.text(),doc=new DOMParser().parseFromString(source,"text/html");checkedPages++;
 doc.querySelectorAll("a[href],img[src],source[src],script[src],link[href],video[src],audio[src],iframe[src]").forEach(function(el){
@@ -108,7 +108,9 @@ var attr=el.tagName==="A"||el.tagName==="LINK"?"href":"src",raw=el.getAttribute(
 try{var u=new URL(raw,url.href);if(u.origin!==location.origin)return;u.hash="";refs.push({url:u.href,from:path,kind:/^(IMG|SOURCE|VIDEO|AUDIO)$/.test(el.tagName)?"画像・メディア":el.tagName==="SCRIPT"?"スクリプト":el.tagName==="LINK"?"CSS等":"リンク"})}catch(e){}
 });
 }catch(e){pageErrors.push({path:path,status:"読み込み失敗"})}
-}
+finally{pageDone++;summary.textContent="記事を巡回中… "+pageDone+" / "+pages.length+" ページ"}
+}}
+await Promise.all(Array.from({length:6},pageWorker));
 var unique=Array.from(new Set(refs.map(function(x){return x.url}))).map(function(u){return refs.find(function(x){return x.url===u})});
 var failures=0;
 await pool(unique,async function(item){var r=await check(item.url),short=item.url.replace(location.origin+"/","");if(r.ok)add(item.kind+"："+short,"ok","応答 "+r.status+" ／ "+item.from+" から参照");else{failures++;add(item.kind+"："+short,"bad","応答 "+r.status+" ／ "+item.from+" から参照。リンク先または通信状態を確認するのだ")}},6);
