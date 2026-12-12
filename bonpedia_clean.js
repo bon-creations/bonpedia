@@ -40,6 +40,17 @@ if(mainHeader)mainHeader.insertAdjacentElement("afterend",homeGuide);
 
 function setFavorite(id){if(!favNames[id])return;guide=id;saveGuide(id);["oko","niko","hyoe","mogu","nemu","tere","niji"].forEach(function(name){document.body.classList.remove("bpk-font-"+name)});document.body.classList.add("bpk-font-"+id);fav.querySelectorAll("[data-bp-fav]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-bp-fav")===id?"true":"false")});fav.querySelector(".bp-favorite-note").textContent="現在の案内担当："+favNames[id]+"。にじボンは副館長、ほかの6人はおためしバイトなのだ。";renderHomeGuide(id)}
 fav.querySelectorAll("[data-bp-fav]").forEach(function(b){b.addEventListener("click",function(){setFavorite(b.getAttribute("data-bp-fav"))})});
+function syncGuideFromStorage(){
+ var id="niji";try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");id=(a&&a[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"niji"}catch(e){}
+ if(!favNames[id])id="niji";guide=id;
+ ["oko","niko","hyoe","mogu","nemu","tere","niji"].forEach(function(name){document.body.classList.remove("bpk-font-"+name)});
+ document.body.classList.add("bpk-font-"+id);
+ fav.querySelectorAll("[data-bp-fav]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-bp-fav")===id?"true":"false")});
+ var note=fav.querySelector(".bp-favorite-note");if(note)note.textContent="現在の案内担当："+favNames[id]+"。にじボンは副館長、ほかの6人はおためしバイトなのだ。";
+ renderHomeGuide(id);
+}
+window.addEventListener("bm:oshi-change",syncGuideFromStorage);
+window.addEventListener("storage",function(e){if(!e||["bm-oshis","bm-oshi","bp-favorite-bon"].indexOf(e.key)>=0)syncGuideFromStorage()});
 
 var mn=document.querySelector(".bpw-main"),hd=mn&&mn.querySelector("header#top");if(mn&&!mn.querySelector(".bpa-box")){var w=document.createElement("div");w.className="bpa-wrap";w.innerHTML='<div class="bpa-box"><span class="bpa-i" aria-hidden="true">✎</span><div><b>この項目は、書きかけです。</b> ボン界の設定は、作者が少しずつ書き足しています。内容は今後、変わることがあります。</div></div><div class="bpa-box bpa-s"><span class="bpa-i" aria-hidden="true">☑</span><div><b>出典：</b> この項目の出典は、作者の公式設定です。</div></div>';if(hd&&hd.nextSibling)hd.parentNode.insertBefore(w,hd.nextSibling);else mn.insertBefore(w,mn.firstChild)}
 var g=document.querySelector(".bp-guide");if(g&&!g.querySelector("details.bpf-g")){var t=g.querySelector("b.t"),ol=g.querySelector("ol");if(t&&ol){var d=document.createElement("details");d.className="bpf-g";var s=document.createElement("summary");s.textContent=t.textContent;var dv=document.createElement("div");dv.appendChild(ol);d.appendChild(s);d.appendChild(dv);t.remove();g.insertBefore(d,g.firstChild)}}
