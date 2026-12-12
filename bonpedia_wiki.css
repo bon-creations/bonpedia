@@ -154,3 +154,13 @@ html[data-bm-theme="dark"] .bpw-main{color:#2E241C;--ink:#2E241C;--mute:#5B4C3E;
  .bpw-main .wp-article table{font-size:.86rem}
  .bpw-main .wp-article th,.bpw-main .wp-article td{padding:6px 7px}
 }
+
+/* PCサイドバー: 7人のプロフィールを常時ひとまとまりで表示 */
+.bpw-seven-bons{margin:0 0 14px;padding:10px 10px 8px;border:2px solid #55602A;border-radius:8px;background:#FFF8EA;color:#2E241C}
+.bpw-seven-bons>b{display:block;margin:0 0 6px;padding:0 0 5px;border-bottom:1px solid #BFB08A;color:#55602A;font-size:15px;letter-spacing:.08em}
+.bpw-seven-bons a{display:flex;align-items:center;gap:9px;min-height:34px;padding:4px 6px;border-radius:5px;color:#2E241C;text-decoration:none;font-size:14px;line-height:1.4}
+.bpw-seven-bons a:hover{background:#EAD9B2}
+.bpw-seven-bons i{display:block;flex:none;width:13px;height:13px;border:1px solid #6B5B45;border-radius:50%}
+.bpw-seven-bons i.niji{background:linear-gradient(135deg,#e84c4c 0 16%,#e99a38 16% 32%,#e5d34d 32% 48%,#63a65d 48% 64%,#4f85bf 64% 80%,#8b68ad 80%)}
+.bpw-seven-bons i.oko{background:#e34b43}.bpw-seven-bons i.hyoe{background:#4b86d1}.bpw-seven-bons i.niko{background:#e8c93f}.bpw-seven-bons i.mogu{background:#65a65c}.bpw-seven-bons i.nemu{background:#8a68b5}.bpw-seven-bons i.tere{background:#e58cac}
+@media(min-width:900px){.bpw-seven-bons{margin-top:0}}
