@@ -2,7 +2,7 @@
 (function(){try{
 var app=window.__BPAPP||/[?&]app=1(?:&|$)/.test(location.search)||(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
 if(!app||window.__bpappDone)return;window.__bpappDone=1;
-var OK=/^(bp_[^\/]*\.html|bonpedia\.html|shinjitsu\.html|patrol\.html)$/;
+var OK=/^(bp_[^\/]*\.html|bonpedia\.html|shinjitsu\.html|patrol\.html|bp_shelf\.html)$/;
 function page(u){var p=u.pathname.split("/").pop();return p}
 function allowed(a){try{var u=new URL(a.getAttribute("href"),location.href);
  if(u.protocol==="javascript:"||u.protocol==="mailto:")return true;
