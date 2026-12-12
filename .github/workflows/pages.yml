@@ -53,6 +53,7 @@ jobs:
           changed = 0
           for path in targets:
               text = path.read_text(encoding="utf-8")
+              text = text.replace('href="bonpedia_clean.css"', 'href="bonpedia_clean.css?v=1153"')
               if "</body>" not in text:
                   continue
               for script in scripts:
