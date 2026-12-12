@@ -206,3 +206,25 @@ body.bpw-on .bpw-bar .logo[data-bp-logo-bon="oko"] .bp-logo-word{font-family:"M 
 .bpw-bar .logo .bp-logo-image{width:clamp(190px,32vw,340px)!important;max-height:100px!important}
 .bpw-bar .logo[data-bp-logo-bon="none"] .bp-logo-image{width:clamp(190px,32vw,340px)!important}
 @media(max-width:899px){.bpw-bar .logo .bp-logo-image{width:min(90vw,340px)!important;max-height:96px!important}}
+
+
+/* v1163: 推しボン別のロゴを、見本のような額縁風バナーで表示 */
+.bpw-bar .logo .bp-logo-image{
+ box-sizing:border-box!important;
+ padding:7px!important;
+ background:#F3EAD8!important;
+ border:5px solid var(--bp-logo-frame,#B07A3C)!important;
+ outline:1px solid var(--bp-logo-frame,#B07A3C)!important;
+ outline-offset:2px;
+ box-shadow:inset 0 0 0 2px rgba(255,255,255,.72)!important;
+ border-radius:2px!important;
+}
+.bpw-bar .logo[data-bp-logo-bon="oko"]{--bp-logo-frame:#C8402F}
+.bpw-bar .logo[data-bp-logo-bon="niko"]{--bp-logo-frame:#E0A21F}
+.bpw-bar .logo[data-bp-logo-bon="hyoe"]{--bp-logo-frame:#2F6FCB}
+.bpw-bar .logo[data-bp-logo-bon="mogu"]{--bp-logo-frame:#3F7B4C}
+.bpw-bar .logo[data-bp-logo-bon="nemu"]{--bp-logo-frame:#7A4DB0}
+.bpw-bar .logo[data-bp-logo-bon="tere"]{--bp-logo-frame:#D4527F}
+.bpw-bar .logo[data-bp-logo-bon="niji"]{--bp-logo-frame:#8A8A8A}
+.bpw-bar .logo[data-bp-logo-bon="none"]{--bp-logo-frame:#B07A3C}
+@media(max-width:899px){.bpw-bar .logo .bp-logo-image{padding:6px!important;border-width:4px!important}}
