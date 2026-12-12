@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#55602A">
+<meta name="description" content="Bonpediaの全記事を巡回し、リンクや画像の読み込みを点検するページ。">
+<title>Bonpedia 館内巡回・点検</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Kurenaido&display=swap">
+<style>
+:root{--green:#2F5238;--brown:#6B4A2A;--cream:#FFFBF0;--paper:#FFF8EA;--ink:#2E241C;--red:#96344A;--gold:#B07A3C}
+*{box-sizing:border-box}
+body{margin:0;padding:18px 12px 40px;background:#F1E4CC;color:var(--ink);font-family:"Yomogi","Zen Kurenaido",sans-serif;line-height:1.75}
+main{max-width:850px;margin:auto;background:var(--cream);border:3px double var(--green);border-radius:16px;padding:clamp(14px,4vw,28px);box-shadow:0 4px 16px #392b1b18}
+header{text-align:center}
+.back{display:inline-flex;align-items:center;min-height:42px;padding:5px 14px;border:2px solid var(--green);border-radius:999px;color:var(--green);text-decoration:none;font-weight:bold}
+.kicker{margin:12px 0 0;font-size:12px;letter-spacing:.18em;color:var(--brown)}
+h1{font-size:clamp(25px,6vw,36px);line-height:1.35;margin:5px 0;color:var(--green)}
+header p{margin:6px auto;max-width:620px}
+.guide{display:flex;align-items:center;gap:12px;text-align:left;margin:18px 0;padding:12px;border:2px solid var(--gold);border-radius:12px;background:var(--paper)}
+.guide img{width:66px;height:66px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);background:white}
+.guide p{margin:0}
+.panel{margin:16px 0;padding:15px;border:2px solid var(--green);border-radius:12px;background:#fffefa}
+h2{font-size:20px;color:var(--green);margin:0 0 8px}
+button{font:inherit;font-weight:bold;min-height:46px;padding:9px 18px;border:2px solid var(--green);border-radius:999px;background:#e8eddb;color:var(--ink);cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#run{background:var(--green);color:white}
+#progress{height:12px;border-radius:999px;background:#e4dac5;overflow:hidden}
+#bar{height:100%;width:0;background:#657b3d;transition:width .15s}
+.status{font-size:14px;color:#6b604f}
+.result{padding:10px 2px;border-bottom:1px solid #ded4c0;overflow-wrap:anywhere}
+.result:last-child{border-bottom:0}
+.ok{color:#536f39}.bad{color:#96344A;font-weight:bold}.skip{color:#766d5f}
+.report{padding:12px;margin:10px 0;border:1px solid #d6c9ae;border-radius:9px;background:var(--paper)}
+.report h3{margin:0 0 4px;font-size:16px}
+.report p{margin:3px 0}
+ul{padding-left:1.3em}
+footer{text-align:center;margin-top:20px;font-size:14px}
+@media(max-width:480px){.guide img{width:56px;height:56px}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="back" href="bonpedia.html">← Bonpediaへ戻る</a>
+<p class="kicker">BONPEDIA ARCHIVE PATROL</p>
+<h1>Bonpedia 館内巡回・点検</h1>
+<p>記事を巡回し、ページ・リンク・画像などが正しく読み込めるか確認するのだ。</p>
+</header>
+<section class="guide">
+<img src="ni_1_1.webp" alt="にじボン">
+<p><b>にじボン・副館長</b><br>「うむ、資料室の点検を始めよう。巡回で見つかるのは、あくまで問題の候補である。通信の一時的な不調と、本当のリンク切れは分けて考えるのだ。」</p>
+</section>
+<section class="panel">
+<h2>巡回の範囲</h2>
+<p>Bonpedia内の236ページを対象に、同じサイト内のリンク・画像・スクリプト・スタイルシートなどを確認する。外部サイトの内容や記事の設定の正しさまでは判定しない。</p>
+<p class="status">この点検はブラウザ上で実行する。ファイルの自動修正・削除は行わない。結果はこの端末のブラウザ内に保存される。</p>
+<div class="actions"><button id="run" type="button">Bonpediaの巡回を開始する</button><button id="saveReport" type="button" disabled>この結果を報告帳に保存</button></div>
+<p id="saveStatus" class="status" role="status" aria-live="polite">点検後に報告帳へ保存できる。</p>
+<div id="progress" aria-hidden="true"><div id="bar"></div></div>
+<p id="summary" class="status" role="status" aria-live="polite">まだ巡回しておらぬ。</p>
+</section>
+<section class="panel">
+<h2>巡回結果</h2>
+<div id="results"><p class="status">巡回を開始すると、ここに点検結果が表示される。</p></div>
+</section>
+<section class="panel">
+<h2>副館長の確認帳</h2>
+<p class="status">保存した巡回結果は、この端末のブラウザに残る。別の端末とは共有されない。</p>
+<div id="reportHistory"><p class="status">まだ報告は届いておらぬ。</p></div>
+<button id="clearReports" type="button">この端末の報告を消去</button>
+</section>
+<section class="panel">
+<h2>点検の約束</h2>
+<ul>
+<li>同じサイト内のリンク・画像などを中心に確認する。</li>
+<li>外部サイトは対象外とし、通信エラーを即座に故障と断定しない。</li>
+<li>記事本文の正誤や設定の矛盾は、この機能だけでは判定しない。</li>
+<li>自動修正は行わず、問題候補を副館長のにじボンが確認する。</li>
+</ul>
+</section>
+<footer><a href="bonpedia.html">Bonpediaトップへ</a>　・　<a href="bp_koushin.html">更新履歴へ</a></footer>
+</main>
+<script>
+(function(){
+"use strict";
+var pages=["bonpedia.html","bp_a0-p01.html","bp_a0-p02.html","bp_a0.html","bp_a1.html","bp_a2.html","bp_about.html","bp_g1-rekishi.html","bp_g1-sengoku.html","bp_g10-bonbon.html","bp_g10-bontopia.html","bp_g10-kodokunobonmeshi.html","bp_g10-nonfiction.html","bp_g10-omiai.html","bp_g10-shikohin.html","bp_g15-new.html","bp_g2-kazoku.html","bp_g2-life.html","bp_g2-shigoto.html","bp_g20-machi.html","bp_g20-sensei.html","bp_g20-tomo.html","bp_g22-bojiputo.html","bp_g22-bolu.html","bp_g22-bomeriko.html","bp_g22-bondo.html","bp_g22-bondoneshia.html","bp_g22-bonia.html","bp_g22-bonjiru.html","bp_g22-bonjuru.html","bp_g22-bonka.html","bp_g22-bonkan.html","bp_g22-bonnan.html","bp_g22-bonstoraria.html","bp_g22-bontai.html","bp_g22-bontaria.html","bp_g22-bontsu.html","bp_g22-bonwe.html","bp_g22-bonzirando.html","bp_g22-bopein.html","bp_g22-borokko.html","bp_g22-borukko.html","bp_g22-gyoji.html","bp_g3-bon.html","bp_g3-bunka.html","bp_g3-dosa.html","bp_g3-gokan.html","bp_g3-goma.html","bp_g3-gyosei.html","bp_g3-gyudon.html","bp_g3-hoppe.html","bp_g3-kagaku.html","bp_g3-kankyo.html","bp_g3-kimochi.html","bp_g3-kome.html","bp_g3-moji.html","bp_g3-onigiri.html","bp_g3-taberu.html","bp_g3-zosui.html","bp_g4-hanno.html","bp_g4-himitsu.html","bp_g4-kando.html","bp_g4-karada.html","bp_g4-kokoro.html","bp_g4-yume.html","bp_g5-honnou.html","bp_g5-honnou4.html","bp_g5-karada.html","bp_g5-koe.html","bp_g5-kurashi.html","bp_g5-nananin.html","bp_g5-seichou.html","bp_g7-hyoe.html","bp_g7-koibito.html","bp_g7-konomi.html","bp_g7-mogu.html","bp_g7-nemu.html","bp_g7-niji.html","bp_g7-niko.html","bp_g7-oko.html","bp_g7-salon.html","bp_g7-shinai.html","bp_g7-teire.html","bp_g7-tere.html","bp_g7-uwaki.html","bp_koushin.html","bp_m1.html","bp_m2.html","bp_m3-p01.html","bp_m3-p02.html","bp_m3.html","bp_ourland.html","bp_w1.html","bp_w10-p01.html","bp_w10-p02.html","bp_w10-p03.html","bp_w10-p04.html","bp_w10.html","bp_w12-p28.html","bp_w12-p29.html","bp_w12.html","bp_w13-p01.html","bp_w13-p02.html","bp_w13-p03.html","bp_w13-p04.html","bp_w13-p05.html","bp_w13-p06.html","bp_w13-p07.html","bp_w13-p08.html","bp_w13.html","bp_w14-p01.html","bp_w14-p02.html","bp_w14-p03.html","bp_w14-p04.html","bp_w14-p05.html","bp_w14-p06.html","bp_w14-p07.html","bp_w14-p08.html","bp_w14-p09.html","bp_w14.html","bp_w14b.html","bp_w15-p01.html","bp_w15-p02.html","bp_w15-p03.html","bp_w15-p04.html","bp_w15-p05.html","bp_w15-p06.html","bp_w15-p07.html","bp_w15-p08.html","bp_w15-p09.html","bp_w15-p10.html","bp_w15-p11.html","bp_w15-p12.html","bp_w15-p14.html","bp_w15-p15.html","bp_w15-p16.html","bp_w15-p17.html","bp_w15-p18.html","bp_w15-p19.html","bp_w15-p20.html","bp_w15-p21.html","bp_w15-p22.html","bp_w15-p23.html","bp_w15-p24.html","bp_w15-p25.html","bp_w15-p26.html","bp_w15-p27.html","bp_w15-p28.html","bp_w15-p29.html","bp_w15-p30.html","bp_w15-p31.html","bp_w15.html","bp_w16-p01.html","bp_w16-p02.html","bp_w16-p03.html","bp_w16-p04.html","bp_w16-p05.html","bp_w16-p06.html","bp_w16-p07.html","bp_w16-p08.html","bp_w16-p09.html","bp_w16-p10.html","bp_w16-p11.html","bp_w16-p19.html","bp_w16-p61.html","bp_w16-p62.html","bp_w16-p63.html","bp_w16-p64.html","bp_w16-p65.html","bp_w16-p66.html","bp_w16.html","bp_w17.html","bp_w18.html","bp_w19.html","bp_w2-p01.html","bp_w2-p02.html","bp_w2-p03.html","bp_w2.html","bp_w20.html","bp_w22.html","bp_w23.html","bp_w3-p01.html","bp_w3-p02.html","bp_w3-p03.html","bp_w3-p04.html","bp_w3-p05.html","bp_w3-p06.html","bp_w3-p07.html","bp_w3-p12.html","bp_w3-p13.html","bp_w3-p14.html","bp_w3-p15.html","bp_w3-p16.html","bp_w3-p17.html","bp_w3-p18.html","bp_w3.html","bp_w4-p01.html","bp_w4-p02.html","bp_w4-p04.html","bp_w4.html","bp_w5-p01.html","bp_w5-p02.html","bp_w5-p04.html","bp_w5-p05.html","bp_w5-p06.html","bp_w5-p09.html","bp_w5-p10.html","bp_w5-p11.html","bp_w5-p12.html","bp_w5.html","bp_w6-p11.html","bp_w6-p12.html","bp_w6-p13.html","bp_w6-p14.html","bp_w6-p15.html","bp_w6-p16.html","bp_w6.html","bp_w7.html","bp_w8-p03.html","bp_w8-p04.html","bp_w8.html","bp_w9-p03.html","bp_w9-p04.html","bp_w9-p08.html","bp_w9-p10.html","bp_w9-p11.html","bp_w9-p12.html","bp_w9-p13.html","bp_w9-p14.html","bp_w9-p15.html","bp_w9-p16.html","bp_w9-p18.html","bp_w9-p20.html","bp_w9.html","index.html","koushin.html"];
+var run=document.getElementById("run"),save=document.getElementById("saveReport"),results=document.getElementById("results"),summary=document.getElementById("summary"),bar=document.getElementById("bar"),saveStatus=document.getElementById("saveStatus"),historyHost=document.getElementById("reportHistory");
+var lastReport=null,items=[];
+var key="bp-patrol-reports";
+function read(){try{var x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[]}catch(e){return[]}}
+function write(x){try{localStorage.setItem(key,JSON.stringify(x));return true}catch(e){return false}}
+function add(label,kind,detail){items.push({label:label,kind:kind,detail:detail});var d=document.createElement("div");d.className="result";var b=document.createElement("b");b.className=kind;b.textContent=kind==="ok"?"確認":kind==="bad"?"要確認":"対象外";var t=document.createElement("div");t.textContent=label;var small=document.createElement("small");small.className="status";small.textContent=detail;d.appendChild(b);d.appendChild(t);d.appendChild(small);results.appendChild(d)}
+function renderHistory(){var list=read();historyHost.textContent="";if(!list.length){var p=document.createElement("p");p.className="status";p.textContent="まだ報告は届いておらぬ。";historyHost.appendChild(p);return}list.slice().reverse().forEach(function(r){var card=document.createElement("article");card.className="report";var h=document.createElement("h3");h.textContent=new Date(r.date).toLocaleString("ja-JP")+" の巡回";var p=document.createElement("p");p.textContent="ページ "+r.pages+" 件 ／ 参照先 "+r.checked+" 件 ／ 要確認 "+r.failures+" 件";var d=document.createElement("p");d.className="status";d.textContent=r.failures===0?"問題候補は見つからなかった。":"要確認の項目がある。通信状態も含めて再確認するのだ。";card.appendChild(h);card.appendChild(p);card.appendChild(d);historyHost.appendChild(card)})}
+async function check(url){try{var r=await fetch(url,{method:"HEAD",cache:"no-store",credentials:"same-origin"});if(r.status===405||r.status===501)r=await fetch(url,{method:"GET",cache:"no-store",credentials:"same-origin"});return{ok:r.ok,status:r.status}}catch(e){return{ok:false,status:"通信エラー"}}}
+async function pool(list,fn,limit){var at=0,done=0;async function worker(){while(true){var n=at++;if(n>=list.length)return;await fn(list[n]);done++;bar.style.width=Math.round(done/list.length*100)+"%";summary.textContent="参照先を点検中… "+done+" / "+list.length}}await Promise.all(Array.from({length:Math.min(limit,list.length)},worker))}
+run.addEventListener("click",async function(){
+run.disabled=true;save.disabled=true;lastReport=null;items=[];results.textContent="";bar.style.width="0%";summary.textContent="記事を読み込んでいる…";
+var refs=[],pageErrors=[],checkedPages=0;
+for(var i=0;i<pages.length;i++){
+var path=pages[i],url=new URL(path,location.href);
+try{var response=await fetch(url.href,{cache:"no-store",credentials:"same-origin"});if(!response.ok){pageErrors.push({path:path,status:response.status});continue}
+var source=await response.text(),doc=new DOMParser().parseFromString(source,"text/html");checkedPages++;
+doc.querySelectorAll("a[href],img[src],source[src],script[src],link[href],video[src],audio[src],iframe[src]").forEach(function(el){
+var attr=el.tagName==="A"||el.tagName==="LINK"?"href":"src",raw=el.getAttribute(attr);if(!raw||raw.charAt(0)==="#"||/^(mailto:|tel:|javascript:|data:|blob:)/i.test(raw))return;
+try{var u=new URL(raw,url.href);if(u.origin!==location.origin)return;u.hash="";refs.push({url:u.href,from:path,kind:/^(IMG|SOURCE|VIDEO|AUDIO)$/.test(el.tagName)?"画像・メディア":el.tagName==="SCRIPT"?"スクリプト":el.tagName==="LINK"?"CSS等":"リンク"})}catch(e){}
+});
+}catch(e){pageErrors.push({path:path,status:"読み込み失敗"})}
+}
+var unique=Array.from(new Set(refs.map(function(x){return x.url}))).map(function(u){return refs.find(function(x){return x.url===u})});
+var failures=0;
+await pool(unique,async function(item){var r=await check(item.url),short=item.url.replace(location.origin+"/","");if(r.ok)add(item.kind+"："+short,"ok","応答 "+r.status+" ／ "+item.from+" から参照");else{failures++;add(item.kind+"："+short,"bad","応答 "+r.status+" ／ "+item.from+" から参照。リンク先または通信状態を確認するのだ")}},6);
+pageErrors.forEach(function(x){failures++;add("ページ："+x.path,"bad","ページを読み込めなかった（"+x.status+"）")});
+summary.textContent="巡回終了：ページ "+checkedPages+" / "+pages.length+" 件、参照先 "+unique.length+" 件、要確認 "+failures+" 件。";
+lastReport={date:new Date().toISOString(),pages:checkedPages,checked:unique.length,failures:failures,items:items.slice(0,120)};
+save.disabled=false;saveStatus.textContent="巡回が終わったぞ。報告帳に残すなら保存ボタンを押すのだ。";run.disabled=false;
+});
+save.addEventListener("click",function(){if(!lastReport)return;var list=read();list.push(lastReport);if(!write(list.slice(-20))){saveStatus.textContent="保存できなかった。ブラウザの保存容量や設定を確認するのだ。";return}saveStatus.textContent="副館長の確認帳に保存したぞ。";save.disabled=true;renderHistory()});
+document.getElementById("clearReports").addEventListener("click",function(){if(!confirm("この端末に保存されたBonpediaの巡回報告をすべて消去するか？"))return;localStorage.removeItem(key);renderHistory();saveStatus.textContent="この端末の報告を消去したぞ。"});
+renderHistory();
+})();
+</script>
+</body>
+</html>
