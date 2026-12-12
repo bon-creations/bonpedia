@@ -168,3 +168,8 @@ body.bpw-on .bpw-bar .logo[data-bp-logo-bon="nemu"] .bp-logo-word{font-family:"Z
 body.bpw-on .bpw-bar .logo[data-bp-logo-bon="tere"] .bp-logo-word{font-family:"Klee One","Yu Mincho","Hiragino Mincho ProN",serif!important;font-weight:700!important;color:#B83E70!important;text-shadow:.5px .5px 0 #F0B4CA!important;letter-spacing:.08em!important;}
 body.bpw-on .bpw-bar .logo[data-bp-logo-bon="niji"] .bp-logo-word{font-family:"Shippori Mincho","Yu Mincho",serif!important;font-weight:800!important;letter-spacing:.12em!important;color:#777!important;text-shadow:1px 1px 0 #D8D8D8!important;}
 @media(prefers-reduced-motion:reduce){.bpw-bar .logo .bp-logo-word{transition:none}}
+
+/* ロゴの旧テキストを残さず、現行版番号を読みやすく表示 */
+.bpw-bar a.logo{min-width:0;flex-shrink:1}
+.bpw-bar .logo .bp-home-version{display:inline-block;flex:none;margin-left:1px;padding:2px 4px;border:1px solid currentColor;border-radius:5px;font:600 9px/1.2 system-ui,sans-serif;letter-spacing:0;opacity:.88;vertical-align:middle}
+@media(max-width:899px){.bpw-bar a.logo small{display:none!important}.bpw-bar a.logo{max-width:48vw;gap:4px}}
