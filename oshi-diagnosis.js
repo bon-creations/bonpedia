@@ -75,5 +75,5 @@ function mount(){
  if(!document.getElementById("bonOshiQuizLaunch")){var b=document.createElement("button");b.type="button";b.id="bonOshiQuizLaunch";b.innerHTML='✦ 推しボン診断をする<small>はじめての人も、推しボンに迷っている人もどうぞ</small>';b.addEventListener("click",openQuiz);fav.insertAdjacentElement("afterend",b)}
  return true
 }
-var count=0;function retry(){if(mount()||count++>20)return;setTimeout(retry,250)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",retry);else retry();
+var count=0;function retry(){if(isBP&&count===0){count++;setTimeout(retry,650);return}if(mount()||count++>20)return;setTimeout(retry,250)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",retry);else retry();
 })();
