@@ -147,27 +147,12 @@ body.bpw-on[class*="bpk-font-"] .bpw-side,
 body.bpw-on[class*="bpk-font-"] .bpw-side a{
  color:#2E241C!important;text-shadow:none!important
 }
-body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker],
-body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] p,
-body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] b,
-body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] strong,
-body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] span,
-body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] small,
-body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] a,
-body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] h2,
-body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] h3{
- color:var(--bp-speaker-color,#666)!important;text-shadow:none!important
-}
-body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker]{
- color:var(--bp-speaker-color,#666)!important
-}
-body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker]{
+/* 発話者の案内枠。実際のページ構造は .bpw-main ではなく main 内の各案内枠 */
+[data-bp-speaker]{
+ color:var(--bp-speaker-color,#666)!important;
  border-color:var(--bp-speaker-color,#666)!important
 }
-[data-bp-speaker="oko"]{--bp-speaker-color:#A92720}
-[data-bp-speaker="hyoe"]{--bp-speaker-color:#263B87}
-[data-bp-speaker="niko"]{--bp-speaker-color:#B47B08}
-[data-bp-speaker="mogu"]{--bp-speaker-color:#28613A}
-[data-bp-speaker="nemu"]{--bp-speaker-color:#65418E}
-[data-bp-speaker="tere"]{--bp-speaker-color:#B83E70}
-[data-bp-speaker="niji"]{--bp-speaker-color:#666666}
+[data-bp-speaker] p,[data-bp-speaker] b,[data-bp-speaker] strong,
+[data-bp-speaker] span,[data-bp-speaker] small{
+ color:var(--bp-speaker-color,#666)!important
+}
