@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" href="bp_icon-192.png">
 <link rel="apple-touch-icon" href="bp_apple-touch-icon.png">
-<link rel="manifest" href="manifest-bonpedia.webmanifest?v=1120">
+<link rel="manifest" href="manifest-bonpedia.webmanifest?v=1121">
 <meta name="theme-color" content="#55602A">
-<meta name="bp-version" content="1120">
+<meta name="bp-version" content="1121">
 <meta name="apple-mobile-web-app-title" content="Bonpedia">
 <meta name="application-name" content="Bonpedia">
 <meta name="description" content="ボン界の百科事典 Bonpedia｜分野から探す・記事検索・Bonpediaについて">
@@ -72,18 +72,18 @@
 <script>window.bmNijiNoCard=true;window.bmNijiNoPanel=true;</script>
 <script src="theme.js"></script><script src="koneta.js"></script><script src="stamp.js"></script><script src="museum.js"></script><script src="bp_app.js"></script><script src="bgm.js"></script><script src="nijibgm.js"></script><script src="a11y.js"></script>
 <script src="bp_index.js"></script><script src="bonpedia_pg.js"></script>
-<script src="bp_ids.js"></script><script>(function(){var h=decodeURIComponent((location.hash||"").slice(1));if(!h||h==="toc"||h==="top")return;if(window.BP_IDS&&BP_IDS[h]){location.replace(BP_IDS[h]);return}})();</script><script src="bonpedia_clean.js?v=1120"></script>
-<script src="autoupdate.js?v=1120"></script>
+<script src="bp_ids.js"></script><script>(function(){var h=decodeURIComponent((location.hash||"").slice(1));if(!h||h==="toc"||h==="top")return;if(window.BP_IDS&&BP_IDS[h]){location.replace(BP_IDS[h]);return}})();</script><script src="bonpedia_clean.js?v=1121"></script>
+<script src="autoupdate.js?v=1121"></script>
 <script>
 // Bonpedia PWA registration
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./bp_sw.js?v=1120", { scope: "./", updateViaCache: "none" }).then(function (registration) { return registration.update(); }).catch(function (error) {
+    navigator.serviceWorker.register("./bp_sw.js?v=1121", { scope: "./", updateViaCache: "none" }).then(function (registration) { return registration.update(); }).catch(function (error) {
       console.error("Bonpedia service worker registration failed:", error);
     });
   });
 }
 </script>
-<script src="oshi-diagnosis.js?v=1120"></script>
+<script src="oshi-diagnosis.js?v=1121"></script>
 </body>
 </html>
