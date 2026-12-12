@@ -35,7 +35,7 @@ html[data-bm-oyasumi] .bp-about-page .bp-about-intro{background:#332B20}
 </head>
 <body class="bpw-on bpw-page">
 <main>
-<div class="bpw-bar"><a class="logo" href="bonpedia.html">Bonpedia <span class="bp-home-version">v1445</span><small>ボン界の百科事典</small></a><a class="back" href="bonpedia.html">← Bonpediaトップ</a></div>
+<div class="bpw-bar"><a class="logo" href="bonpedia.html">Bonpedia <span class="bp-home-version">v1445</span><small>ボン界の百科事典</small></a><a class="back" href="bonpedia.html">← Bonpediaトップ</a></div><section id="bp-about-guide" aria-live="polite" style="display:flex;gap:12px;align-items:center;margin:12px auto 18px;padding:12px;border:2px solid #55602A;border-radius:10px;background:#FFF8EA;color:#2E241C;max-width:850px"><img id="bp-about-face" src="icon_round_niji.png" alt="にじボン" width="56" height="56" style="width:56px;height:56px;object-fit:cover;border-radius:50%;flex:none"><p id="bp-about-line" style="margin:0"><b>にじボン</b>「Bonpediaについて、我輩が案内しよう。」</p></section>
 <nav class="wp-bc" aria-label="パンくず"><a href="bonpedia.html">Bonpedia</a> › Bonpediaについて</nav>
 <article class="bp-about-page">
 <p class="bp-home-kicker">BONPEDIA GUIDE</p>
@@ -67,5 +67,5 @@ html[data-bm-oyasumi] .bp-about-page .bp-about-intro{background:#332B20}
 </main>
 <script src="theme.js"></script><script src="koneta.js"></script><script src="stamp.js"></script><script src="museum.js"></script><script src="bgm.js"></script><script src="nijibgm.js"></script><script src="a11y.js"></script>
 <script src="bp_index.js"></script><script src="bonpedia_pg.js"></script><script src="bp_ids.js"></script><script src="bonpedia_clean.js?v=1357"></script>
-</body>
+<script>(function(){var ids=["oko","niko","hyoe","mogu","nemu","tere","niji"],names={oko:"おこボン",niko:"にこボン",hyoe:"ひょえボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"},lines={oko:"ここはBonpediaについて紹介するページよ。アタシが案内するから、編集方針や歩みを見ていきなさい！",niko:"ここはBonpediaについて紹介するページだよ！ どんな資料室なのか、いっしょに見ていこうね！",hyoe:"ここはBonpediaについてのページだよ……。どんな場所なのか、ボンと一緒に見ていこうね……。",mogu:"ここはBonpediaについてのページだよ〜。どんな資料室なのか、のんびり見ていってね〜。",nemu:"ここはBonpediaについてのページ……。僕と一緒に、ゆっくり読んでいこう……。",tere:"ここはBonpediaについて紹介するページです。私がご案内しますね。",niji:"うむ、ここはBonpediaについて記したページである。我輩が案内しよう。"};function id(){try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]"),v=(a&&a[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"niji";return ids.indexOf(v)>=0?v:"niji"}catch(e){return "niji"}}function paint(){var k=id(),im=document.getElementById("bp-about-face"),p=document.getElementById("bp-about-line");if(!im||!p)return;im.src="icon_round_"+k+".png";im.alt=names[k];p.textContent="";var b=document.createElement("b");b.textContent=names[k];p.appendChild(b);p.appendChild(document.createTextNode("「"+lines[k]+"」"));document.body.classList.remove("bpk-font-oko","bpk-font-niko","bpk-font-hyoe","bpk-font-mogu","bpk-font-nemu","bpk-font-tere","bpk-font-niji");document.body.classList.add("bpk-font-"+k)}paint();window.addEventListener("bm:oshi-change",paint);window.addEventListener("storage",function(e){if(["bm-oshis","bm-oshi","bp-favorite-bon"].indexOf(e.key)>=0)paint()})})();</script></body>
 </html>
