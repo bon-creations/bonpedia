@@ -190,3 +190,13 @@ body.bpw-on .bpw-bar .logo[data-bp-logo-bon="niji"] .bp-logo-word{color:#FFF1A8!
 
 /* おこボンのロゴは太く読みやすい丸ゴシックに統一 */
 body.bpw-on .bpw-bar .logo[data-bp-logo-bon="oko"] .bp-logo-word{font-family:"M PLUS Rounded 1c","Yu Gothic",sans-serif!important;font-weight:900!important;letter-spacing:.015em!important;transform:none!important}
+
+
+/* v1161: 画像ロゴを使用し、設定なしでは共通ロゴへ戻す */
+.bpw-bar .logo .bp-logo-word{display:none!important}
+.bpw-bar .logo .bp-logo-image{display:block;width:clamp(140px,24vw,240px);height:auto;max-height:72px;object-fit:contain}
+.bpw-bar .logo[data-bp-logo-bon="none"] .bp-logo-image{width:clamp(140px,24vw,240px)}
+.bp-favorite-options [data-bp-fav="none"]{grid-column:1/-1;min-height:38px;flex-direction:row;border:1px dashed #9A865F;background:#FFFDF7;color:#665744;font-size:12px}
+.bp-favorite-options [data-bp-fav="none"] i{display:none}
+.bp-favorite-options [data-bp-fav="none"][aria-pressed="true"]{border-style:solid;border-color:#7A6B52;background:#F1E4CC;color:#2E241C}
+@media(max-width:899px){.bpw-bar .logo .bp-logo-image{width:min(82vw,260px);max-height:76px}}
