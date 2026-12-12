@@ -200,3 +200,9 @@ body.bpw-on .bpw-bar .logo[data-bp-logo-bon="oko"] .bp-logo-word{font-family:"M 
 .bp-favorite-options [data-bp-fav="none"] i{display:none}
 .bp-favorite-options [data-bp-fav="none"][aria-pressed="true"]{border-style:solid;border-color:#7A6B52;background:#F1E4CC;color:#2E241C}
 @media(max-width:899px){.bpw-bar .logo .bp-logo-image{width:min(82vw,260px);max-height:76px}}
+
+
+/* v1162: Bonpediaロゴを大きく表示 */
+.bpw-bar .logo .bp-logo-image{width:clamp(190px,32vw,340px)!important;max-height:100px!important}
+.bpw-bar .logo[data-bp-logo-bon="none"] .bp-logo-image{width:clamp(190px,32vw,340px)!important}
+@media(max-width:899px){.bpw-bar .logo .bp-logo-image{width:min(90vw,340px)!important;max-height:96px!important}}
