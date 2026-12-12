@@ -33,7 +33,7 @@ jobs:
               if path.name != "patrol.html"
           )
           Path("patrol-pages.json").write_text(
-              json.dumps(pages, ensure_ascii=False, indent=2) + "\\n",
+              json.dumps(pages, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8"
           )
           print(f"Generated patrol list: {len(pages)} HTML pages")
