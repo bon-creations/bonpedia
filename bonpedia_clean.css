@@ -160,7 +160,7 @@ body.bpw-on[class*="bpk-font-"] .bpw-side a{
 
 /* 推しボン連動Bonpediaロゴ：文字そのものを各ボンの筆跡へ */
 .bpw-bar .logo .bp-logo-word{display:inline-block;line-height:1.15;letter-spacing:.015em;transition:transform .18s ease,text-shadow .18s ease}
-body.bpw-on .bpw-bar .logo[data-bp-logo-bon="oko"] .bp-logo-word{font-family:"Dela Gothic One","Yomogi",sans-serif!important;font-weight:900!important;font-size:.9em!important;letter-spacing:-.045em!important;color:#C8402F!important;text-shadow:1.5px 1px 0 #F3B1A0,-1px -1px 0 #7E1F1A!important;transform:rotate(-2deg)}
+body.bpw-on .bpw-bar .logo[data-bp-logo-bon="oko"] .bp-logo-word{font-family:"M PLUS Rounded 1c","Yu Gothic",sans-serif!important;font-weight:900!important;font-size:1em!important;letter-spacing:.015em!important;color:#FF6252!important;text-shadow:1px 1px 0 #7E1F1A!important;transform:none}
 body.bpw-on .bpw-bar .logo[data-bp-logo-bon="niko"] .bp-logo-word{font-family:"M PLUS Rounded 1c","Yomogi",sans-serif!important;font-weight:900!important;color:#E0A21F!important;text-shadow:1px 1px 0 #FFF0A8,0 0 8px #F9D96A!important;letter-spacing:.015em!important;}
 body.bpw-on .bpw-bar .logo[data-bp-logo-bon="hyoe"] .bp-logo-word{font-family:"Yomogi",sans-serif!important;font-weight:900!important;font-size:.95em!important;letter-spacing:.02em!important;color:#2F3B7C!important;text-shadow:1px 2px 0 #AFC8F3,-1px -1px 0 #fff!important;transform:rotate(-1deg)}
 body.bpw-on .bpw-bar .logo[data-bp-logo-bon="mogu"] .bp-logo-word{font-family:"Kiwi Maru","Yomogi",sans-serif!important;font-weight:800!important;color:#3F7B4C!important;text-shadow:1px 2px 0 #C7DDB7!important;letter-spacing:.025em!important;}
@@ -187,3 +187,6 @@ body.bpw-on .bpw-bar .logo[data-bp-logo-bon="nemu"] .bp-logo-word{color:#C4A0FF!
 body.bpw-on .bpw-bar .logo[data-bp-logo-bon="tere"] .bp-logo-word{color:#FF9FC4!important;text-shadow:1px 1px 0 #873052!important}
 body.bpw-on .bpw-bar .logo[data-bp-logo-bon="niji"] .bp-logo-word{color:#FFF1A8!important;text-shadow:1px 1px 0 #76602A!important}
 @media(max-width:899px){.bpw-bar .logo .bp-logo-word{font-size:clamp(25px,7vw,31px)!important;max-width:calc(100% - 64px);overflow:visible}}
+
+/* おこボンのロゴは太く読みやすい丸ゴシックに統一 */
+body.bpw-on .bpw-bar .logo[data-bp-logo-bon="oko"] .bp-logo-word{font-family:"M PLUS Rounded 1c","Yu Gothic",sans-serif!important;font-weight:900!important;letter-spacing:.015em!important;transform:none!important}
