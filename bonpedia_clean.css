@@ -159,6 +159,9 @@ body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] h3{
  color:var(--bp-speaker-color,#666)!important;text-shadow:none!important
 }
 body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker]{
+ color:var(--bp-speaker-color,#666)!important
+}
+body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker]{
  border-color:var(--bp-speaker-color,#666)!important
 }
 [data-bp-speaker="oko"]{--bp-speaker-color:#A92720}
