@@ -2,9 +2,6 @@ name: Remove Bonpedia logo matte
 
 on:
   push:
-    paths:
-      - ".github/workflows/bonpedia-logo-transparency.yml"
-      - "**_個別ロゴ_透過.png"
   workflow_dispatch:
 
 permissions:
