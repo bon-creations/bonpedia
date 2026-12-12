@@ -164,3 +164,25 @@ html[data-bm-theme="dark"] .bpw-main{color:#2E241C;--ink:#2E241C;--mute:#5B4C3E;
 .bpw-seven-bons i.niji{background:linear-gradient(135deg,#e84c4c 0 16%,#e99a38 16% 32%,#e5d34d 32% 48%,#63a65d 48% 64%,#4f85bf 64% 80%,#8b68ad 80%)}
 .bpw-seven-bons i.oko{background:#e34b43}.bpw-seven-bons i.hyoe{background:#4b86d1}.bpw-seven-bons i.niko{background:#e8c93f}.bpw-seven-bons i.mogu{background:#65a65c}.bpw-seven-bons i.nemu{background:#8a68b5}.bpw-seven-bons i.tere{background:#e58cac}
 @media(min-width:900px){.bpw-seven-bons{margin-top:0}}
+
+/* 話し手ごとの色: 7人のボンの記事 */
+.bpw-main .speaker-bon{--speaker-color:#66533f;border-left:5px solid var(--speaker-color);padding-left:12px}
+.bpw-main .speaker-niji{--speaker-color:#75614a;background:linear-gradient(90deg,rgba(232,76,76,.07),rgba(233,154,56,.07),rgba(229,211,77,.07),rgba(99,166,93,.07),rgba(79,133,191,.07),rgba(139,104,173,.07))}
+.bpw-main .speaker-oko{--speaker-color:#B83232}
+.bpw-main .speaker-hyoe{--speaker-color:#2862A6}
+.bpw-main .speaker-niko{--speaker-color:#967000}
+.bpw-main .speaker-mogu{--speaker-color:#3F7D36}
+.bpw-main .speaker-nemu{--speaker-color:#72509B}
+.bpw-main .speaker-tere{--speaker-color:#B44E78}
+.bpw-main .wp-subcard.speaker-bon{margin:10px 0;padding:9px 12px;border:1px solid #D9C9A0;border-left:5px solid var(--speaker-color);border-radius:0 7px 7px 0;background:#FFF9ED}
+.bpw-main .wp-subcard.speaker-bon>a b{color:var(--speaker-color)}
+.bpw-main .wp-subcard.speaker-bon .wp-sc-s{display:block;margin:4px 0 0 1.4em;color:#3F352D}
+.bpw-main .wp-article .bon-name b{color:var(--speaker-color)}
+.bpw-main .wp-article .bon-name{--speaker-color:#66533f}
+.bpw-main .wp-article .bon-oko{--speaker-color:#B83232}
+.bpw-main .wp-article .bon-hyoe{--speaker-color:#2862A6}
+.bpw-main .wp-article .bon-niko{--speaker-color:#967000}
+.bpw-main .wp-article .bon-mogu{--speaker-color:#3F7D36}
+.bpw-main .wp-article .bon-nemu{--speaker-color:#72509B}
+.bpw-main .wp-article .bon-tere{--speaker-color:#B44E78}
+.bpw-main .wp-article .bon-niji{--speaker-color:#75614a}
