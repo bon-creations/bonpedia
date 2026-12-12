@@ -118,3 +118,53 @@ body.bpw-on[class*="bpk-font-"] .bpw-side a{
  font-family:var(--bpk-font)!important;color:var(--bpk-color)!important;text-shadow:var(--bpk-shadow,none)
 }
 .bp-home-guide.bon-font-oko{border-color:#A92720}.bp-home-guide.bon-font-niko{border-color:#B47B08}.bp-home-guide.bon-font-hyoe{border-color:#263B87}.bp-home-guide.bon-font-mogu{border-color:#28613A}.bp-home-guide.bon-font-nemu{border-color:#65418E}.bp-home-guide.bon-font-tere{border-color:#B83E70}.bp-home-guide.bon-font-niji{border-color:#888}
+
+
+/* 発話者ごとの色分け: 記事本文は読みやすい共通色、話者の案内だけ本人色 */
+body.bpw-on[class*="bpk-font-"] .bpw-main,
+body.bpw-on[class*="bpk-font-"] .bpw-main h1,
+body.bpw-on[class*="bpk-font-"] .bpw-main h2,
+body.bpw-on[class*="bpk-font-"] .bpw-main h3,
+body.bpw-on[class*="bpk-font-"] .bpw-main h4,
+body.bpw-on[class*="bpk-font-"] .bpw-main p,
+body.bpw-on[class*="bpk-font-"] .bpw-main li,
+body.bpw-on[class*="bpk-font-"] .bpw-main summary,
+body.bpw-on[class*="bpk-font-"] .bpw-main a,
+body.bpw-on[class*="bpk-font-"] .bpw-main span,
+body.bpw-on[class*="bpk-font-"] .bpw-main small,
+body.bpw-on[class*="bpk-font-"] .bpw-main b,
+body.bpw-on[class*="bpk-font-"] .bpw-main strong,
+body.bpw-on[class*="bpk-font-"] .bpw-main td,
+body.bpw-on[class*="bpk-font-"] .bpw-main th,
+body.bpw-on[class*="bpk-font-"] .bpw-main blockquote,
+body.bpw-on[class*="bpk-font-"] .bpw-main dt,
+body.bpw-on[class*="bpk-font-"] .bpw-main dd,
+body.bpw-on[class*="bpk-font-"] .bpw-main figcaption,
+body.bpw-on[class*="bpk-font-"] .bpw-main label,
+body.bpw-on[class*="bpk-font-"] .bpw-bar,
+body.bpw-on[class*="bpk-font-"] .bpw-bar a,
+body.bpw-on[class*="bpk-font-"] .bpw-side,
+body.bpw-on[class*="bpk-font-"] .bpw-side a{
+ color:#2E241C!important;text-shadow:none!important
+}
+body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker],
+body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] p,
+body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] b,
+body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] strong,
+body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] span,
+body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] small,
+body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] a,
+body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] h2,
+body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker] h3{
+ color:var(--bp-speaker-color,#666)!important;text-shadow:none!important
+}
+body.bpw-on[class*="bpk-font-"] .bpw-main [data-bp-speaker]{
+ border-color:var(--bp-speaker-color,#666)!important
+}
+[data-bp-speaker="oko"]{--bp-speaker-color:#A92720}
+[data-bp-speaker="hyoe"]{--bp-speaker-color:#263B87}
+[data-bp-speaker="niko"]{--bp-speaker-color:#B47B08}
+[data-bp-speaker="mogu"]{--bp-speaker-color:#28613A}
+[data-bp-speaker="nemu"]{--bp-speaker-color:#65418E}
+[data-bp-speaker="tere"]{--bp-speaker-color:#B83E70}
+[data-bp-speaker="niji"]{--bp-speaker-color:#666666}
