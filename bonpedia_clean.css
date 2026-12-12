@@ -71,3 +71,26 @@ body.bpw-on[class*="bpk-font-"] .bpk-pick button{font-family:"Yomogi",sans-serif
 .bp-favorite-note{margin:7px 0 0}
 @media(max-width:420px){.bp-favorite{padding:10px 8px}.bp-favorite-options{gap:2px}.bp-favorite-options button{font-size:11px}.bp-favorite-options button i{width:23px;height:23px}}
 @media(prefers-reduced-motion:reduce){.bp-favorite-options button{transition:none}}
+
+/* ひょえボンを推しボンにしたときは、ページ本文もクレヨン風の手書き文字に戻す */
+body.bpw-on.bpk-font-hyoe .bpw-main,
+body.bpw-on.bpk-font-hyoe .bpw-main h1,
+body.bpw-on.bpk-font-hyoe .bpw-main h2,
+body.bpw-on.bpk-font-hyoe .bpw-main h3,
+body.bpw-on.bpk-font-hyoe .bpw-main h4,
+body.bpw-on.bpk-font-hyoe .bpw-main p,
+body.bpw-on.bpk-font-hyoe .bpw-main li,
+body.bpw-on.bpk-font-hyoe .bpw-main summary,
+body.bpw-on.bpk-font-hyoe .bpw-main a,
+body.bpw-on.bpk-font-hyoe .bpw-main td,
+body.bpw-on.bpk-font-hyoe .bpw-main th,
+body.bpw-on.bpk-font-hyoe .bpw-main blockquote,
+body.bpw-on.bpk-font-hyoe .bpw-main dt,
+body.bpw-on.bpk-font-hyoe .bpw-main dd,
+body.bpw-on.bpk-font-hyoe .bpw-main figcaption,
+body.bpw-on.bpk-font-hyoe .bpw-main label,
+body.bpw-on.bpk-font-hyoe .bpw-main small{
+  font-family:"Yomogi",sans-serif!important;
+  color:#263B87!important;
+  text-shadow:.45px .35px 0 #8BA8DC,-.35px .2px 0 #A8B9E6!important;
+}
