@@ -23,7 +23,21 @@ var favNames={oko:"おこボン",hyoe:"ひょえボン",niko:"にこボン",mogu
 var fav=document.createElement("section");fav.className="bp-favorite";fav.setAttribute("aria-label","推しボン選択");
 fav.innerHTML='<div class="bp-favorite-head"><b>推しボン</b><span>案内担当を選ぶ</span></div><div class="bp-favorite-options" role="group" aria-label="推しボンを選択">'+[["niji","にじ"],["oko","おこ"],["hyoe","ひょえ"],["niko","にこ"],["mogu","もぐ"],["nemu","ねむ"],["tere","てれ"]].map(function(x){return '<button type="button" data-bp-fav="'+x[0]+'" aria-pressed="'+(guide===x[0]?'true':'false')+'"><i aria-hidden="true"></i><span>'+x[1]+'</span></button>'}).join("")+'</div><p class="bp-favorite-note" aria-live="polite">現在の案内担当：'+favNames[guide]+'。にじボンは副館長、ほかの6人はおためしバイトなのだ。</p>';
 var mainHeader=document.querySelector(".bpw-main header#top");if(mainHeader)mainHeader.insertAdjacentElement("afterend",fav);
-function setFavorite(id){if(!favNames[id])return;guide=id;try{localStorage.setItem("bp-favorite-bon",id)}catch(e){}["oko","niko","hyoe","mogu","nemu","tere","niji"].forEach(function(name){document.body.classList.remove("bpk-font-"+name)});document.body.classList.add("bpk-font-"+id);fav.querySelectorAll("[data-bp-fav]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-bp-fav")===id?"true":"false")});fav.querySelector(".bp-favorite-note").textContent="現在の案内担当："+favNames[id]+"。にじボンは副館長、ほかの6人はおためしバイトなのだ。"}
+var homeGuide=document.createElement("section");homeGuide.className="bp-home-guide";homeGuide.setAttribute("aria-label","推しボンからの案内");
+var homeGuideCopy={
+ niji:"うむ、よく来たな！ 我輩は副館長のにじボンである。ここにはボン界の歴史、文化、暮らしを記した資料が集まっておる。気になる項目から、じっくり読み進めるがよい。",
+ oko:"アタシはおこボン！ よく来たわね。ここにはボン界の歴史や暮らし、文化のことがまとめてあるわ。気になるところから読んでいきなさいよね！",
+ hyoe:"ひょえっ、来てくれたんだね！ ボンはひょえボンだよ。ここにはボン界のことがいっぱい書いてあるんだ。気になるところを、ゆっくり見ていってね。",
+ niko:"こんにちは！ わたしはにこボンだよ。ここにはボン界の歴史や暮らし、文化のことがたくさんまとまっているの。好きなところから、ゆっくり読んでいってね！",
+ mogu:"うちはもぐボンだよ。ここにはボン界のごはんや暮らし、いろんな文化のことが載っているんだ。気になる記事を見つけたら、のんびり読んでいってね。",
+ nemu:"僕はねむボン……。ここには、ボン界のことがいろいろ書かれているよ。気になる記事を、ゆっくり読んでいってね……。",
+ tere:"こんにちは。私はてれボンです。ここには、ボン界の歴史や文化、日々の暮らしについて、たくさんの資料がまとめられています。どうぞ、ごゆっくりご覧くださいね。"
+};
+function renderHomeGuide(id){homeGuide.className="bp-home-guide bon-font-"+id;homeGuide.innerHTML='<b class="bp-home-guide-name">'+favNames[id]+'からの案内</b><p></p>';homeGuide.querySelector("p").textContent=homeGuideCopy[id]||homeGuideCopy.niji}
+renderHomeGuide(guide);
+if(mainHeader)mainHeader.insertAdjacentElement("afterend",homeGuide);
+
+function setFavorite(id){if(!favNames[id])return;guide=id;try{localStorage.setItem("bp-favorite-bon",id)}catch(e){}["oko","niko","hyoe","mogu","nemu","tere","niji"].forEach(function(name){document.body.classList.remove("bpk-font-"+name)});document.body.classList.add("bpk-font-"+id);fav.querySelectorAll("[data-bp-fav]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-bp-fav")===id?"true":"false")});fav.querySelector(".bp-favorite-note").textContent="現在の案内担当："+favNames[id]+"。にじボンは副館長、ほかの6人はおためしバイトなのだ。renderHomeGuide(id)}
 fav.querySelectorAll("[data-bp-fav]").forEach(function(b){b.addEventListener("click",function(){setFavorite(b.getAttribute("data-bp-fav"))})});
 
 var mn=document.querySelector(".bpw-main"),hd=mn&&mn.querySelector("header#top");if(mn&&!mn.querySelector(".bpa-box")){var w=document.createElement("div");w.className="bpa-wrap";w.innerHTML='<div class="bpa-box"><span class="bpa-i" aria-hidden="true">✎</span><div><b>この項目は、書きかけです。</b> ボン界の設定は、作者が少しずつ書き足しています。内容は今後、変わることがあります。</div></div><div class="bpa-box bpa-s"><span class="bpa-i" aria-hidden="true">☑</span><div><b>出典：</b> この項目の出典は、作者の公式設定です。</div></div>';if(hd&&hd.nextSibling)hd.parentNode.insertBefore(w,hd.nextSibling);else mn.insertBefore(w,mn.firstChild)}
