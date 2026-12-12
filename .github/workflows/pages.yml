@@ -43,9 +43,9 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           scripts = [
-              '<script src="bp_reader.js?v=1150"></script>',
-              '<script src="bp_related.js?v=1150"></script>',
-              '<script src="bp_terms.js?v=1150"></script>',
+              '<script src="bp_reader.js?v=1151"></script>',
+              '<script src="bp_related.js?v=1151"></script>',
+              '<script src="bp_terms.js?v=1151"></script>',
           ]
           targets = list(Path(".").glob("bp_*.html")) + [Path("bonpedia.html")]
           changed = 0
