@@ -42,16 +42,22 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          script = '<script src="bp_reader.js?v=1146"></script>'
+          scripts = [
+              '<script src="bp_reader.js?v=1147"></script>',
+              '<script src="bp_related.js?v=1147"></script>',
+          ]
           targets = list(Path(".").glob("bp_*.html")) + [Path("bonpedia.html")]
           changed = 0
           for path in targets:
               text = path.read_text(encoding="utf-8")
-              if script not in text and "</body>" in text:
-                  text = text.replace("</body>", script + "\n</body>")
-                  path.write_text(text, encoding="utf-8")
-                  changed += 1
-          print(f"Injected reader tools into {changed} Bonpedia pages")
+              if "</body>" not in text:
+                  continue
+              for script in scripts:
+                  if script not in text:
+                      text = text.replace("</body>", script + "\\n</body>")
+                      changed += 1
+              path.write_text(text, encoding="utf-8")
+          print(f"Injected reader and related-article tools into {len(targets)} pages; added {changed} scripts")
           PY
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
