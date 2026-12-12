@@ -1,4 +1,4 @@
-/* Bonpedia 用語リンク: 記事本文に登場する見出し語を自動リンク */
+/* Bonpedia 用語リンク: 記事本文の複数の見出し語を自動リンク */
 (function(){
 "use strict";
 function init(){
@@ -26,18 +26,27 @@ function init(){
  var count=0,used={};
  nodes.forEach(function(node){
   if(count>=10)return;
-  var value=node.nodeValue,found=null;
-  for(var i=0;i<terms.length;i++){
-   var t=terms[i];if(used[t.label])continue;
+  var value=node.nodeValue,candidates=[];
+  terms.forEach(function(t){
+   if(used[t.label])return;
    var at=value.indexOf(t.label);
-   if(at>=0){found={term:t,at:at};break;}
-  }
-  if(!found)return;
-  var frag=document.createDocumentFragment(),before=value.slice(0,found.at),after=value.slice(found.at+found.term.label.length);
-  if(before)frag.appendChild(document.createTextNode(before));
-  var a=document.createElement("a");a.href=found.term.url;a.textContent=found.term.label;a.className="bp-auto-term";a.title="「"+found.term.label+"」の記事を開く";frag.appendChild(a);
-  if(after)frag.appendChild(document.createTextNode(after));
-  node.parentNode.replaceChild(frag,node);used[found.term.label]=true;count++;
+   if(at>=0)candidates.push({term:t,start:at,end:at+t.label.length});
+  });
+  candidates.sort(function(a,b){return a.start-b.start||(b.end-b.start)-(a.end-a.start)});
+  var chosen=[],end=-1;
+  candidates.forEach(function(m){
+   if(chosen.length>=10-count||m.start<end)return;
+   chosen.push(m);end=m.end;
+  });
+  if(!chosen.length)return;
+  var frag=document.createDocumentFragment(),pos=0;
+  chosen.forEach(function(m){
+   if(m.start>pos)frag.appendChild(document.createTextNode(value.slice(pos,m.start)));
+   var a=document.createElement("a");a.href=m.term.url;a.textContent=m.term.label;a.className="bp-auto-term";a.title="「"+m.term.label+"」の記事を開く";frag.appendChild(a);
+   pos=m.end;used[m.term.label]=true;count++;
+  });
+  if(pos<value.length)frag.appendChild(document.createTextNode(value.slice(pos)));
+  node.parentNode.replaceChild(frag,node);
  });
  if(count){
   var style=document.createElement("style");style.textContent=".bp-auto-term{color:#2F6B4F;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;font-weight:600}";document.head.appendChild(style);
