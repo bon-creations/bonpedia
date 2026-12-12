@@ -1,8 +1,52 @@
 (function(){function R(f){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()}
 R(function(){setTimeout(function(){try{
 var k=document.querySelector(".bpw-kifu");if(k)k.remove();
-function saveGuide(id){if(!/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(id))return;try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");a=Array.isArray(a)?a.filter(function(x){return x!==id}):[];a.unshift(id);localStorage.setItem("bm-oshis",JSON.stringify(a));localStorage.setItem("bm-oshi",id);localStorage.setItem("bp-favorite-bon",id);localStorage.removeItem("bm-trial-guide-once")}catch(e){}try{window.dispatchEvent(new Event("bm:oshi-change"))}catch(e){}}
-var guide="niji";try{var oa=JSON.parse(localStorage.getItem("bm-oshis")||"[]");guide=(oa&&oa[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||localStorage.getItem("bm-trial-guide-once")||"niji";localStorage.removeItem("bm-trial-guide-once")}catch(e){}if(!/^(oko|niko|hyoe|mogu|nemu|tere|niji)$/.test(guide))guide="niji";saveGuide(guide);document.body.classList.remove("bpk-font-oko","bpk-font-niko","bpk-font-hyoe","bpk-font-mogu","bpk-font-nemu","bpk-font-tere","bpk-font-niji");document.body.classList.add("bpk-font-"+guide);function applyBonpediaLogo(id){var logo=document.querySelector(".bpw-bar .logo");if(!logo)return;Array.prototype.slice.call(logo.childNodes).forEach(function(n){if(n.nodeType===3)logo.removeChild(n)});var word=logo.querySelector(".bp-logo-word");if(!word){word=document.createElement("span");word.className="bp-logo-word";var version=logo.querySelector(".bp-home-version");logo.insertBefore(word,version||logo.firstChild)}var labels={oko:"BONPEDIA!",niko:"Bonpedia☆",hyoe:"ぼんぺでぃあ",mogu:"Bonpedia",nemu:"Bonpedia...",tere:"Bonpedia",niji:"BONPEDIA"};word.textContent=labels[id]||"Bonpedia";logo.setAttribute("data-bp-logo-bon",id)}applyBonpediaLogo(guide);var seen=false;try{seen=sessionStorage.getItem("bp-kifu-s")===guide||(guide==="niji"&&sessionStorage.getItem("bp-kifu-s")==="1")}catch(e){}/* えらんだ案内役ごとに、そのセッションで一度表示 */
+var bonIds=["oko","niko","hyoe","mogu","nemu","tere","niji"];
+var guide="niji",selectedFavorite="none";
+function validBon(id){return bonIds.indexOf(id)>=0}
+function saveGuide(id){
+ if(id==="none"){
+  try{localStorage.removeItem("bm-oshis");localStorage.removeItem("bm-oshi");localStorage.removeItem("bp-favorite-bon");localStorage.setItem("bp-logo-setting","none");localStorage.removeItem("bm-trial-guide-once")}catch(e){}
+ }else{
+  if(!validBon(id))return;
+  try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");a=Array.isArray(a)?a.filter(function(x){return x!==id}):[];a.unshift(id);localStorage.setItem("bm-oshis",JSON.stringify(a));localStorage.setItem("bm-oshi",id);localStorage.setItem("bp-favorite-bon",id);localStorage.removeItem("bp-logo-setting");localStorage.removeItem("bm-trial-guide-once")}catch(e){}
+ }
+ try{window.dispatchEvent(new Event("bm:oshi-change"))}catch(e){}
+}
+try{
+ if(localStorage.getItem("bp-logo-setting")==="none"){selectedFavorite="none";guide="niji"}
+ else{
+  var oa=JSON.parse(localStorage.getItem("bm-oshis")||"[]");
+  var candidate=(oa&&oa[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||localStorage.getItem("bm-trial-guide-once")||"";
+  if(validBon(candidate)){guide=candidate;selectedFavorite=candidate}
+ }
+ localStorage.removeItem("bm-trial-guide-once");
+}catch(e){}
+document.body.classList.remove("bpk-font-oko","bpk-font-niko","bpk-font-hyoe","bpk-font-mogu","bpk-font-nemu","bpk-font-tere","bpk-font-niji");
+document.body.classList.add("bpk-font-"+guide);
+function applyBonpediaLogo(id){
+ var logo=document.querySelector(".bpw-bar .logo");if(!logo)return;
+ var names={
+  oko:"おこ_Bonpedia_個別ロゴ_透過.png",
+  niko:"にこ_Bonpedia_個別ロゴ_透過.png",
+  hyoe:"ひょえ_Bonpedia_個別ロゴ_透過.png",
+  mogu:"もぐ_Bonpedia_個別ロゴ_透過.png",
+  nemu:"ねむ_Bonpedia_個別ロゴ_透過.png",
+  tere:"てれ_Bonpedia_個別ロゴ_透過.png",
+  niji:"にじ_Bonpedia_個別ロゴ_透過.png"
+ };
+ var file=names[id]?names[id].normalize("NFD"):"bonpedia-default-logo.webp";
+ var img=logo.querySelector("img");
+ if(!img){img=document.createElement("img");logo.insertBefore(img,logo.querySelector(".bp-home-version")||logo.firstChild)}
+ logo.querySelectorAll(".bp-logo-word").forEach(function(n){n.remove()});
+ Array.prototype.slice.call(logo.childNodes).forEach(function(n){if(n.nodeType===3&&n.nodeValue.trim())n.remove()});
+ img.className="bp-logo-image";
+ img.src=encodeURI(file);
+ img.alt=id==="none"?"Bonpedia 共通ロゴ":"Bonpedia "+({oko:"おこボン",niko:"にこボン",hyoe:"ひょえボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"}[id]||"")+"のロゴ";
+ img.style.cssText="display:block;width:clamp(140px,24vw,240px);height:auto;max-height:72px;object-fit:contain";
+ logo.setAttribute("data-bp-logo-bon",id==="none"?"none":id);
+}
+applyBonpediaLogo(selectedFavorite);var seen=false;try{seen=sessionStorage.getItem("bp-kifu-s")===guide||(guide==="niji"&&sessionStorage.getItem("bp-kifu-s")==="1")}catch(e){}/* えらんだ案内役ごとに、そのセッションで一度表示 */
 if(!seen){var o=document.createElement("div");o.className="bpk-ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-labelledby","bpk-t");
  var copies={
  niji:{title:"ボンペディアを ごらんの 諸君へ",body:["よく来た！ 我輩は、副館長の にじボンである。いま この ページを ひらいてくれた お主に、ひとつ 頼みが あるのだ。ひらいた 瞬間に 頼むのは 少々 せっかちだが、我輩は 待つのが 苦手なのである。","ボンペディアは、ボン界の しくみを まとめた 資料室だ。寄付は 募っておらん。広告も 置いておらん。このバナーは 寄付を 募っていそうな 見た目を しているが、見た目だけである。ふふん、安心してよい。頼みは あるが、寄付では ない。頼みと 寄付は 別の 棚に 置いてある。","だが、「ここ まちがってるよ」「これも のせて」「この ボン、すき！」……そういう ひとことが、この 資料室にとって なによりの 栄養なのだ。栄養は 大切である。ごはんと 同じくらい 大切である。ごはんの ほうが 少し 上である。","ひとこと 送るのに かかる 時間は、おにぎりを ひとくち 食べる くらいである。感想や 修正案が うかんだら、Xや Instagramの DM、または 公式LINEで 教えてくれ。我輩が 責任をもって……いや、館長に 伝えるゆえな。","この 資料室は、これからも すこしずつ 増えて ゆく。読んでくれて、感謝するぞ。ここまで 読んだ お主は、もう 立派な 読者である。"]},
@@ -20,9 +64,12 @@ if(!seen){var o=document.createElement("div");o.className="bpk-ov";o.setAttribut
  o.addEventListener("click",function(e){if(e.target===o)cl()});o.querySelector(".bpk-x").focus()}
 
 // 推しボン選択：トップに常設し、選択を端末に保存
-var favNames={oko:"おこボン",hyoe:"ひょえボン",niko:"にこボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"};
+var favNames={oko:"おこボン",hyoe:"ひょえボン",niko:"にこボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン",none:"設定しない"};
 var fav=document.createElement("section");fav.className="bp-favorite";fav.setAttribute("aria-label","推しボン選択");
-fav.innerHTML='<div class="bp-favorite-head"><b>推しボン</b><span>案内担当を選ぶ</span></div><div class="bp-favorite-options" role="group" aria-label="推しボンを選択">'+[["niji","にじ"],["oko","おこ"],["hyoe","ひょえ"],["niko","にこ"],["mogu","もぐ"],["nemu","ねむ"],["tere","てれ"]].map(function(x){return '<button type="button" data-bp-fav="'+x[0]+'" aria-pressed="'+(guide===x[0]?'true':'false')+'"><i aria-hidden="true"></i><span>'+x[1]+'</span></button>'}).join("")+'</div><p class="bp-favorite-note" aria-live="polite">現在の案内担当：'+favNames[guide]+'。にじボンは副館長、ほかの6人はおためしバイトなのだ。</p>';
+var favOptions=[["niji","にじ"],["oko","おこ"],["hyoe","ひょえ"],["niko","にこ"],["mogu","もぐ"],["nemu","ねむ"],["tere","てれ"],["none","設定しない"]];
+function updateFavoriteNote(){var n=fav.querySelector(".bp-favorite-note");if(!n)return;n.textContent=selectedFavorite==="none"?"推しボンは設定していません。共通のデフォルトロゴで表示しています。": "現在の案内担当："+favNames[guide]+"。にじボンは副館長、ほかの6人はおためしバイトなのだ。"}
+fav.innerHTML='<div class="bp-favorite-head"><b>推しボン</b><span>案内担当を選ぶ</span></div><div class="bp-favorite-options" role="group" aria-label="推しボンを選択">'+favOptions.map(function(x){return '<button type="button" data-bp-fav="'+x[0]+'" aria-pressed="'+(selectedFavorite===x[0]?'true':'false')+'"><i aria-hidden="true"></i><span>'+x[1]+'</span></button>'}).join("")+'</div><p class="bp-favorite-note" aria-live="polite"></p>';
+updateFavoriteNote();
 var mainHeader=document.querySelector(".bpw-main header#top");if(mainHeader)mainHeader.insertAdjacentElement("afterend",fav);
 var homeGuide=document.createElement("section");homeGuide.className="bp-home-guide";homeGuide.setAttribute("aria-label","推しボンからの案内");
 var homeGuideCopy={
@@ -38,16 +85,26 @@ function renderHomeGuide(id){homeGuide.className="bp-home-guide bon-font-"+id;ho
 renderHomeGuide(guide);
 if(mainHeader)mainHeader.insertAdjacentElement("afterend",homeGuide);
 
-function setFavorite(id){if(!favNames[id])return;guide=id;saveGuide(id);["oko","niko","hyoe","mogu","nemu","tere","niji"].forEach(function(name){document.body.classList.remove("bpk-font-"+name)});document.body.classList.add("bpk-font-"+id);fav.querySelectorAll("[data-bp-fav]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-bp-fav")===id?"true":"false")});fav.querySelector(".bp-favorite-note").textContent="現在の案内担当："+favNames[id]+"。にじボンは副館長、ほかの6人はおためしバイトなのだ。";renderHomeGuide(id);applyBonpediaLogo(id)}
+function setFavorite(id){
+ if(id==="none"){selectedFavorite="none";guide="niji";saveGuide("none")}
+ else{if(!validBon(id))return;selectedFavorite=id;guide=id;saveGuide(id)}
+ ["oko","niko","hyoe","mogu","nemu","tere","niji"].forEach(function(name){document.body.classList.remove("bpk-font-"+name)});
+ document.body.classList.add("bpk-font-"+guide);
+ fav.querySelectorAll("[data-bp-fav]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-bp-fav")===selectedFavorite?"true":"false")});
+ updateFavoriteNote();renderHomeGuide(guide);applyBonpediaLogo(selectedFavorite);
+}
 fav.querySelectorAll("[data-bp-fav]").forEach(function(b){b.addEventListener("click",function(){setFavorite(b.getAttribute("data-bp-fav"))})});
 function syncGuideFromStorage(){
- var id="niji";try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");id=(a&&a[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"niji"}catch(e){}
- if(!favNames[id])id="niji";guide=id;
+ var id="niji",none=false;
+ try{
+  none=localStorage.getItem("bp-logo-setting")==="none";
+  if(!none){var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");var candidate=(a&&a[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"";if(validBon(candidate))id=candidate}
+ }catch(e){}
+ guide=id;selectedFavorite=none?"none":id;
  ["oko","niko","hyoe","mogu","nemu","tere","niji"].forEach(function(name){document.body.classList.remove("bpk-font-"+name)});
  document.body.classList.add("bpk-font-"+id);
- fav.querySelectorAll("[data-bp-fav]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-bp-fav")===id?"true":"false")});
- var note=fav.querySelector(".bp-favorite-note");if(note)note.textContent="現在の案内担当："+favNames[id]+"。にじボンは副館長、ほかの6人はおためしバイトなのだ。";
- renderHomeGuide(id);applyBonpediaLogo(id);
+ fav.querySelectorAll("[data-bp-fav]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-bp-fav")===selectedFavorite?"true":"false")});
+ updateFavoriteNote();renderHomeGuide(id);applyBonpediaLogo(selectedFavorite);
 }
 window.addEventListener("bm:oshi-change",syncGuideFromStorage);
 window.addEventListener("storage",function(e){if(!e||["bm-oshis","bm-oshi","bp-favorite-bon"].indexOf(e.key)>=0)syncGuideFromStorage()});
