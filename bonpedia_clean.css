@@ -176,3 +176,14 @@ body.bpw-on .bpw-bar .logo[data-bp-logo-bon="niji"] .bp-logo-word{font-family:"S
 
 /* モバイルではロゴと版番号を独立した行に置き、版番号の欠けを防ぐ */
 @media(max-width:899px){.bpw-bar a.logo{order:4;flex:1 1 100%;width:100%;max-width:none!important;min-width:0;justify-content:center;white-space:normal;overflow:visible;text-overflow:clip;padding:2px 0 4px}.bpw-bar .logo .bp-logo-word{max-width:calc(100% - 58px);font-size:clamp(16px,5vw,22px)!important;white-space:nowrap;overflow:hidden;text-overflow:clip}.bpw-bar .logo .bp-home-version{display:inline-block!important;flex:0 0 auto;white-space:nowrap;font-size:10px!important;line-height:1.3!important;padding:3px 5px!important}}
+
+/* v1158: ロゴを大きくし、推しボンごとの文字色を明確に表示 */
+.bpw-bar .logo .bp-logo-word{font-size:27px!important;line-height:1.25!important;letter-spacing:.025em}
+body.bpw-on .bpw-bar .logo[data-bp-logo-bon="oko"] .bp-logo-word{color:#FF6252!important;text-shadow:1px 1px 0 #7E1F1A!important}
+body.bpw-on .bpw-bar .logo[data-bp-logo-bon="niko"] .bp-logo-word{color:#FFD23F!important;text-shadow:1px 1px 0 #8C5B00!important}
+body.bpw-on .bpw-bar .logo[data-bp-logo-bon="hyoe"] .bp-logo-word{color:#7EB6FF!important;text-shadow:1px 1px 0 #203B91!important}
+body.bpw-on .bpw-bar .logo[data-bp-logo-bon="mogu"] .bp-logo-word{color:#8ED477!important;text-shadow:1px 1px 0 #245B32!important}
+body.bpw-on .bpw-bar .logo[data-bp-logo-bon="nemu"] .bp-logo-word{color:#C4A0FF!important;text-shadow:1px 1px 0 #4D347F!important}
+body.bpw-on .bpw-bar .logo[data-bp-logo-bon="tere"] .bp-logo-word{color:#FF9FC4!important;text-shadow:1px 1px 0 #873052!important}
+body.bpw-on .bpw-bar .logo[data-bp-logo-bon="niji"] .bp-logo-word{color:#FFF1A8!important;text-shadow:1px 1px 0 #76602A!important}
+@media(max-width:899px){.bpw-bar .logo .bp-logo-word{font-size:clamp(25px,7vw,31px)!important;max-width:calc(100% - 64px);overflow:visible}}
