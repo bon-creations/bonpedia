@@ -173,3 +173,6 @@ body.bpw-on .bpw-bar .logo[data-bp-logo-bon="niji"] .bp-logo-word{font-family:"S
 .bpw-bar a.logo{min-width:0;flex-shrink:1}
 .bpw-bar .logo .bp-home-version{display:inline-block;flex:none;margin-left:1px;padding:2px 4px;border:1px solid currentColor;border-radius:5px;font:600 9px/1.2 system-ui,sans-serif;letter-spacing:0;opacity:.88;vertical-align:middle}
 @media(max-width:899px){.bpw-bar a.logo small{display:none!important}.bpw-bar a.logo{max-width:48vw;gap:4px}}
+
+/* モバイルではロゴと版番号を独立した行に置き、版番号の欠けを防ぐ */
+@media(max-width:899px){.bpw-bar a.logo{order:4;flex:1 1 100%;width:100%;max-width:none!important;min-width:0;justify-content:center;white-space:normal;overflow:visible;text-overflow:clip;padding:2px 0 4px}.bpw-bar .logo .bp-logo-word{max-width:calc(100% - 58px);font-size:clamp(16px,5vw,22px)!important;white-space:nowrap;overflow:hidden;text-overflow:clip}.bpw-bar .logo .bp-home-version{display:inline-block!important;flex:0 0 auto;white-space:nowrap;font-size:10px!important;line-height:1.3!important;padding:3px 5px!important}}
