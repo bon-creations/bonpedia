@@ -43,7 +43,7 @@ function applyBonpediaLogo(id){
  img.className="bp-logo-image";
  img.src=encodeURI(file);
  img.alt=id==="none"?"Bonpedia 共通ロゴ":"Bonpedia "+({oko:"おこボン",niko:"にこボン",hyoe:"ひょえボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"}[id]||"")+"のロゴ";
- img.style.cssText="display:block;width:clamp(140px,24vw,240px);height:auto;max-height:72px;object-fit:contain";
+ img.style.cssText="display:block;width:clamp(190px,32vw,340px);height:auto;max-height:100px;object-fit:contain";
  logo.setAttribute("data-bp-logo-bon",id==="none"?"none":id);
 }
 applyBonpediaLogo(selectedFavorite);var seen=false;try{seen=sessionStorage.getItem("bp-kifu-s")===guide||(guide==="niji"&&sessionStorage.getItem("bp-kifu-s")==="1")}catch(e){}/* えらんだ案内役ごとに、そのセッションで一度表示 */
