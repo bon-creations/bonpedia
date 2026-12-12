@@ -55,6 +55,6 @@ body.querySelector(".boq-restart").addEventListener("click",function(){step=0;an
 }
 panel.querySelector(".boq-start").addEventListener("click",function(){step=0;answers=[];portrait=null;show()});panel.querySelector(".boq-close").focus();
 }
-function mount(){var target=isBP?document.querySelector(".bp-favorite"):document.getElementById("trialGuidePicker");if(!target||document.getElementById("bonOshiQuizLaunch"))return false;var b=document.createElement("button");b.type="button";b.id="bonOshiQuizLaunch";b.innerHTML='✦ 推しボン診断をする<small>はじめての人も、推しボンに迷っている人もどうぞ</small>';b.addEventListener("click",openQuiz);target.insertAdjacentElement("afterend",b);return true}
+function mount(){if(document.getElementById("bonOshiQuizLaunch"))return true;var target=isBP?document.querySelector(".bpw-bar"):document.getElementById("trialGuidePicker");if(!target)return false;var b=document.createElement("button");b.type="button";b.id="bonOshiQuizLaunch";b.innerHTML='✦ 推しボン診断をする<small>はじめての人も、推しボンに迷っている人もどうぞ</small>';b.addEventListener("click",openQuiz);target.insertAdjacentElement("afterend",b);return true}
 var count=0;function retry(){if(mount()||count++>20)return;setTimeout(retry,250)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",retry);else retry();
 })();
