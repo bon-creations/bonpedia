@@ -1,42 +1,71 @@
-/* Bonpedia app auto-update. Check on launch, resume, focus and periodically. */
+/* BON CREATIONS 共通自動更新 v2
+   起動・復帰・フォーカス・定期確認で最新版を検出し、古いアプリを自動更新する。 */
 (function(){
-if(window.BM_AU||window.BM_NO_AUTOUPDATE||!window.fetch||location.protocol==="file:")return;window.BM_AU=1;
-var busy=false, lastReloadKey="bp-reload-version", lastCheck=0, interval=3*60*1000;
-function appVersion(){var m=document.querySelector('meta[name="bp-version"]');return m?Number(m.content)||0:0}
-function keys(){return window.caches&&caches.keys?caches.keys():Promise.resolve([])}
-function clearBonpediaCaches(){return keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf("bonpedia-pwa-")===0||k.indexOf("bonpedia-shell-")===0}).map(function(k){return caches.delete(k)}))}).catch(function(){})}
-function bustAssets(n){
- var nodes=document.querySelectorAll('script[src],link[rel="stylesheet"][href],img[src],source[src]');
- for(var i=0;i<nodes.length;i++){
-  var el=nodes[i],attr=el.tagName==="LINK"?"href":"src",raw=el.getAttribute(attr);if(!raw)continue;
-  try{var u=new URL(raw,location.href);if(u.origin!==location.origin)continue;u.searchParams.set("bpv",String(n));el.setAttribute(attr,u.pathname+u.search+u.hash)}catch(e){}
- }
+"use strict";
+if(window.BM_AU||window.BM_NO_AUTOUPDATE||!window.fetch||location.protocol==="file:")return;
+window.BM_AU=1;
+var VERSION_KEY="bm-ver",RELOAD_KEY="bm-auto-reload-version",busy=false,lastCheck=0,pending=0;
+var INTERVAL=2*60*1000;
+function versionNumber(v){var a=String(v||"").trim().split("-");return Number(a[a.length-1])||0}
+function stored(){try{return Number(localStorage.getItem(VERSION_KEY))||0}catch(e){return 0}}
+function save(n){try{localStorage.setItem(VERSION_KEY,String(n))}catch(e){}}
+function hasActiveWork(){
+ var el=document.activeElement;
+ if(el&&(/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)||el.isContentEditable))return true;
+ if(window.BM_GAME_ACTIVE===true)return true;
+ return false;
 }
-function show(){
- var o=document.createElement("div");o.id="bp-update-screen";o.setAttribute("role","status");o.style.cssText="position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px;background:#FFFBF0;color:#2E241C;font:700 17px/1.7 sans-serif;text-align:center";
- var p=document.createElement("p");p.textContent="Bonpediaを 最新の状態に 整えておるぞ。少し待つのだ。";o.appendChild(p);document.body.appendChild(o);return o;
+function clearCaches(){
+ if(!window.caches||!caches.keys)return Promise.resolve();
+ return caches.keys().then(function(keys){return Promise.all(keys.map(function(k){return caches.delete(k)}))}).catch(function(){});
 }
-function reloadFresh(n,manual){if(busy)return;busy=true;var overlay=show();
- Promise.resolve().then(clearBonpediaCaches).then(function(){
-  if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)return navigator.serviceWorker.getRegistration("./").then(function(reg){return reg?reg.update().catch(function(){}):null});
- }).then(function(){bustAssets(n||Date.now());
-  var u=new URL(location.href);u.searchParams.set("__bpv",String(n||Date.now()));if(manual)u.searchParams.set("__bpreload",String(Date.now()));
-  try{sessionStorage.setItem(lastReloadKey,String(n||"manual"))}catch(e){}
-  setTimeout(function(){location.replace(u.href)},450);
- }).catch(function(){overlay.textContent="通信が不安定なようだ。画面を下へ引いて、もう一度更新してくれ。";busy=false;});
-}
-function check(force){if(busy||document.hidden)return;var now=Date.now();if(!force&&now-lastCheck<15000)return;lastCheck=now;
- fetch("./version.txt?check="+now,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("version unavailable");return r.text()}).then(function(t){var n=Number(String(t).trim());if(!n)return;var current=appVersion();var stored=0;try{stored=Number(localStorage.getItem("bp-app-version"))||0}catch(e){}
-  if(force){reloadFresh(n,true);return;}
-  if(n>current||n>stored){var done="";try{done=sessionStorage.getItem(lastReloadKey)||""}catch(e){}if(done!==String(n)){reloadFresh(n,false);return;}}
-  try{localStorage.setItem("bp-app-version",String(Math.max(n,current)))}catch(e){}
+function updateWorker(){
+ if(!navigator.serviceWorker||!navigator.serviceWorker.getRegistrations)return Promise.resolve();
+ return navigator.serviceWorker.getRegistrations().then(function(regs){
+  return Promise.all(regs.map(function(reg){return reg.update().catch(function(){})}));
  }).catch(function(){});
 }
-window.BP_FORCE_UPDATE=function(){check(true)};
-document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#bp-refresh-page");if(!b)return;e.preventDefault();check(true)},true);
+function show(){
+ var old=document.getElementById("bm-auto-update");if(old)old.remove();
+ var box=document.createElement("div");box.id="bm-auto-update";box.setAttribute("role","status");box.setAttribute("aria-live","polite");
+ box.style.cssText="position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:20px;background:#F1E4CC;color:#2E241C;font:700 17px/1.7 sans-serif;text-align:center";
+ var p=document.createElement("p");p.textContent="新しい版が届いたぞ。ボンたちが資料を整えておる。少し待つのだ。";box.appendChild(p);document.body.appendChild(box);
+}
+function reloadLatest(n,manual){
+ if(busy)return;
+ if(!manual&&hasActiveWork()){pending=n;return}
+ busy=true;show();
+ try{sessionStorage.setItem(RELOAD_KEY,String(n))}catch(e){}
+ Promise.all([clearCaches(),updateWorker()]).then(function(){
+  save(n);
+  var u=new URL(location.href);
+  u.searchParams.set("__bon_update",String(n));
+  u.searchParams.set("__bon_time",String(Date.now()));
+  setTimeout(function(){location.replace(u.href)},500);
+ }).catch(function(){
+  busy=false;var box=document.getElementById("bm-auto-update");if(box)box.remove();
+ });
+}
+function check(force){
+ if(busy||document.hidden)return;
+ var now=Date.now();if(!force&&now-lastCheck<15000)return;lastCheck=now;
+ fetch("./version.txt?auto_update="+now,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(t){
+  var n=versionNumber(t);if(!n)return;
+  var old=stored();
+  if(force){reloadLatest(n,true);return}
+  if(!old||n>old){
+   var attempted="";try{attempted=sessionStorage.getItem(RELOAD_KEY)||""}catch(e){}
+   if(attempted!==String(n)){reloadLatest(n,false);return}
+   save(n);
+  }else if(n<old){save(n)}
+  if(pending&& !hasActiveWork()){var p=pending;pending=0;reloadLatest(p,false)}
+ }).catch(function(){});
+}
+window.BM_CHECK_UPDATE=function(){check(true)};
 window.addEventListener("load",function(){check(false)});
 window.addEventListener("pageshow",function(){check(false)});
 window.addEventListener("focus",function(){check(false)});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)check(true)});
-setInterval(function(){check(false)},interval);
+document.addEventListener("focusout",function(){if(pending)setTimeout(function(){check(true)},1200)});
+setInterval(function(){check(false)},INTERVAL);
 })();
