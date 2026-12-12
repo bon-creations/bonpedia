@@ -94,3 +94,27 @@ body.bpw-on.bpk-font-hyoe .bpw-main small{
   color:#263B87!important;
   text-shadow:.45px .35px 0 #8BA8DC,-.35px .2px 0 #A8B9E6!important;
 }
+
+/* トップページも推しボン本人が案内する。見出し・本文・ナビ文字まで選択中の書体と色を適用 */
+.bp-home-guide{margin:12px 0 16px;padding:13px 15px;border:2px solid var(--bpk-color,#8A8A8A);border-left-width:7px;border-radius:12px;background:#FFF9ED;line-height:1.8}
+.bp-home-guide-name{display:block;font-size:14px;margin-bottom:4px}
+.bp-home-guide p{margin:0!important;font-size:15px;line-height:1.8}
+body.bpw-on[class*="bpk-font-"] .bpw-main h1,
+body.bpw-on[class*="bpk-font-"] .bpw-main h2,
+body.bpw-on[class*="bpk-font-"] .bpw-main h3,
+body.bpw-on[class*="bpk-font-"] .bpw-main h4,
+body.bpw-on[class*="bpk-font-"] .bpw-main p,
+body.bpw-on[class*="bpk-font-"] .bpw-main li,
+body.bpw-on[class*="bpk-font-"] .bpw-main summary,
+body.bpw-on[class*="bpk-font-"] .bpw-main a,
+body.bpw-on[class*="bpk-font-"] .bpw-main span,
+body.bpw-on[class*="bpk-font-"] .bpw-main small,
+body.bpw-on[class*="bpk-font-"] .bpw-main b,
+body.bpw-on[class*="bpk-font-"] .bpw-main strong,
+body.bpw-on[class*="bpk-font-"] .bpw-bar,
+body.bpw-on[class*="bpk-font-"] .bpw-bar a,
+body.bpw-on[class*="bpk-font-"] .bpw-side,
+body.bpw-on[class*="bpk-font-"] .bpw-side a{
+ font-family:var(--bpk-font)!important;color:var(--bpk-color)!important;text-shadow:var(--bpk-shadow,none)
+}
+.bp-home-guide.bon-font-oko{border-color:#A92720}.bp-home-guide.bon-font-niko{border-color:#B47B08}.bp-home-guide.bon-font-hyoe{border-color:#263B87}.bp-home-guide.bon-font-mogu{border-color:#28613A}.bp-home-guide.bon-font-nemu{border-color:#65418E}.bp-home-guide.bon-font-tere{border-color:#B83E70}.bp-home-guide.bon-font-niji{border-color:#888}
