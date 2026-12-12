@@ -276,3 +276,39 @@ var tries=0;(function add(){var row=document.getElementById("bmcopylink");if(!ro
   if(n>=7){n=0;if(!el){el=document.createElement("div");el.setAttribute("role","status");el.style.cssText="position:fixed;left:50%;top:max(70px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;max-width:88vw;padding:12px 18px;border:2px solid #2E241C;border-radius:16px;background:#FFF8EA;color:#2E241C;font:700 15px/1.6 sans-serif;text-align:center";document.body.appendChild(el)}
    el.textContent="ひみつ：ボンは7人。ぜんぶ数えられたかな？ボーン！";el.style.display="block";clearTimeout(tm);tm=setTimeout(function(){el.style.display="none"},3200)}})
 })()}catch(e){}})();
+
+
+/* 推しボンの全ページ共通テーマ。案内役の変更を全ページへ即時反映 */
+(function(){
+var IDS=["oko","niko","hyoe","mogu","nemu","tere","niji"];
+var CFG={
+ oko:{font:"'Dela Gothic One','Yomogi',sans-serif",color:"#C8402F",shadow:""},
+ niko:{font:"'M PLUS Rounded 1c','Yomogi',sans-serif",color:"#B98516",shadow:""},
+ hyoe:{font:"'Yomogi',sans-serif",color:"#263B87",shadow:"text-shadow:.45px .35px 0 #8BA8DC,-.35px .2px 0 #A8B9E6,.25px -.35px 0 #6D86C7"},
+ mogu:{font:"'Kiwi Maru','Yomogi',sans-serif",color:"#3F7B4C",shadow:""},
+ nemu:{font:"'Zen Kurenaido','Yomogi',sans-serif",color:"#7A4DB0",shadow:""},
+ tere:{font:"'Klee One','Yomogi',sans-serif",color:"#D4527F",shadow:""},
+ niji:{font:"'Shippori Mincho','Yomogi',serif",color:"#6F6F6F",shadow:""}
+};
+function selected(){
+ try{var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");if(a&&a.length&&IDS.indexOf(a[0])>=0)return a[0]}catch(e){}
+ try{var v=localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon");if(IDS.indexOf(v)>=0)return v}catch(e){}
+ return "niji";
+}
+var font=document.createElement("link");font.rel="stylesheet";font.href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Klee+One&family=Kiwi+Maru&family=M+PLUS+Rounded+1c:wght@500;700&family=Shippori+Mincho:wght@500;600;700&family=Yomogi&family=Zen+Kurenaido&display=swap";font.id="bmOshiFonts";if(!document.getElementById(font.id))document.head.appendChild(font);
+var st=document.createElement("style");st.id="bmOshiAllStyle";
+st.textContent=IDS.map(function(id){
+ var c=CFG[id];
+ return "html.bm-oshi-"+id+" body,html.bm-oshi-"+id+" body :is(h1,h2,h3,h4,h5,p,li,dd,dt,summary,label,blockquote,figcaption,td,th,button,a,small,strong,em,span,.wp-leadp,.wp-article,.wd-body,.hc-voice,.njg,.njg2){font-family:"+c.font+"!important}"+
+ "html.bm-oshi-"+id+" body :is(h1,h2,h3,h4,h5,p,li,dd,dt,summary,label,blockquote,figcaption,td,th,small,strong,em,.wp-leadp,.wp-article,.wd-body,.hc-voice,.njg,.njg2){color:"+c.color+"!important;"+c.shadow+"}";
+}).join("");
+document.head.appendChild(st);
+function apply(){
+ var id=selected();
+ IDS.forEach(function(x){document.documentElement.classList.toggle("bm-oshi-"+x,x===id)});
+ document.documentElement.setAttribute("data-bm-oshi",id);
+}
+apply();
+window.addEventListener("bm:oshi-change",apply);
+window.addEventListener("storage",function(e){if(!e||e.key==="bm-oshis"||e.key==="bm-oshi"||e.key==="bp-favorite-bon")apply()});
+})();
