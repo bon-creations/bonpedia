@@ -100,13 +100,13 @@ run.addEventListener("click",async function(){
 run.disabled=true;save.disabled=true;lastReport=null;items=[];results.textContent="";bar.style.width="0%";summary.textContent="巡回対象の一覧を読み込んでいる…";
 try{var listResponse=await fetch("patrol-pages.json?"+Date.now(),{cache:"no-store",credentials:"same-origin"});if(!listResponse.ok)throw new Error("一覧を取得できない");var pageList=await listResponse.json();if(!Array.isArray(pageList)||!pageList.length)throw new Error("一覧が空または不正");pages=pageList.filter(function(p){return typeof p==="string"&&/^[^/]+\.html$/.test(p)&&p!=="patrol.html"});if(!pages.length)throw new Error("巡回対象がない")}catch(e){summary.textContent="巡回対象の一覧を読み込めなかった。ページを再読み込みして、もう一度試すのだ。";add("巡回対象一覧","bad",String(e.message||e));run.disabled=false;return}
 var refs=[],pageErrors=[],checkedPages=0;
-var pageAt=0,pageDone=0;
+var pageAt=0,pageDone=0,stylesheets=[];
 async function pageWorker(){while(true){var n=pageAt++;if(n>=pages.length)return;var path=pages[n],url=new URL(path,location.href);
 try{var response=await fetch(url.href,{cache:"no-store",credentials:"same-origin"});if(!response.ok){pageErrors.push({path:path,status:response.status});continue}
 var source=await response.text(),doc=new DOMParser().parseFromString(source,"text/html");checkedPages++;
-function collect(raw,kind){
+function collect(raw,kind,base){
 if(!raw||/^(mailto:|tel:|javascript:|data:|blob:)/i.test(raw)||raw.charAt(0)==="#")return;
-try{var u=new URL(raw,url.href);if(u.origin!==location.origin)return;u.hash="";refs.push({url:u.href,from:path,kind:kind})}catch(e){}
+try{var u=new URL(raw,base||url.href);if(u.origin!==location.origin)return;u.hash="";refs.push({url:u.href,from:path,kind:kind})}catch(e){}
 }
 doc.querySelectorAll("a[href],img[src],img[srcset],source[src],source[srcset],script[src],link[href],video[src],video[poster],audio[src],iframe[src],[data-src]").forEach(function(el){
 var tag=el.tagName,kind=/^(IMG|SOURCE|VIDEO|AUDIO)$/.test(tag)?"画像・メディア":tag==="SCRIPT"?"スクリプト":tag==="LINK"?"CSS等":"リンク";
@@ -116,13 +116,16 @@ if(el.hasAttribute("poster"))collect(el.getAttribute("poster"),"画像・メデ�
 if(el.hasAttribute("data-src"))collect(el.getAttribute("data-src"),"遅延読み込み画像");
 ["srcset"].forEach(function(attr){if(el.hasAttribute(attr))el.getAttribute(attr).split(",").forEach(function(item){collect(item.trim().split(/\s+/)[0],"画像・メディア")})});
 });
-function scanCss(css){var re=/url\(\s*(['"]?)(.*?)\1\s*\)/gi,m;while((m=re.exec(css||""))!==null)collect(m[2],"CSS背景画像・フォント")}
-doc.querySelectorAll("[style]").forEach(function(el){scanCss(el.getAttribute("style"))});
-doc.querySelectorAll("style").forEach(function(el){scanCss(el.textContent)});
+function scanCss(css,base){var re=/url\(\s*(['"]?)(.*?)\1\s*\)/gi,m;while((m=re.exec(css||""))!==null)collect(m[2],"CSS背景画像・フォント",base)}
+doc.querySelectorAll("[style]").forEach(function(el){scanCss(el.getAttribute("style"),url.href)});
+doc.querySelectorAll("style").forEach(function(el){scanCss(el.textContent,url.href)});
+doc.querySelectorAll('link[rel~="stylesheet"][href]').forEach(function(el){try{var cssUrl=new URL(el.getAttribute("href"),url.href);if(cssUrl.origin===location.origin)stylesheets.push(cssUrl.href)}catch(e){}});
 }catch(e){pageErrors.push({path:path,status:"読み込み失敗"})}
 finally{pageDone++;summary.textContent="記事を巡回中… "+pageDone+" / "+pages.length+" ページ"}
 }}
 await Promise.all(Array.from({length:6},pageWorker));
+var cssFiles=Array.from(new Set(stylesheets));
+await pool(cssFiles,async function(cssUrl){try{var cssResponse=await fetch(cssUrl,{cache:"no-store",credentials:"same-origin"});if(!cssResponse.ok)return;var cssText=await cssResponse.text(),cssBase=new URL(cssUrl);var cssRe=/url\(\s*(['"]?)(.*?)\1\s*\)/gi,match;while((match=cssRe.exec(cssText))!==null){try{var asset=new URL(match[2],cssBase);if(asset.origin===location.origin){asset.hash="";refs.push({url:asset.href,from:cssUrl.replace(location.origin+"/",""),kind:"CSS背景画像・フォント"})}}catch(e){}}}catch(e){}},4);
 var unique=Array.from(new Set(refs.map(function(x){return x.url}))).map(function(u){return refs.find(function(x){return x.url===u})});
 var failures=0;
 await pool(unique,async function(item){var r=await check(item.url),short=item.url.replace(location.origin+"/","");if(r.ok)add(item.kind+"："+short,"ok","応答 "+r.status+" ／ "+item.from+" から参照");else{failures++;add(item.kind+"："+short,"bad","応答 "+r.status+" ／ "+item.from+" から参照。リンク先または通信状態を確認するのだ")}},6);
