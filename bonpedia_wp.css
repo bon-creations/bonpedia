@@ -227,3 +227,20 @@ html[data-bm-oyasumi] .bpe-details{background:#211D16;color:#EADFC8;border-color
 html[data-bm-oyasumi] .bpe-member{background:#2A251D;border-color:#6B5B45}
 html[data-bm-oyasumi] .bpe-intro,html[data-bm-oyasumi] .bpe-policy,html[data-bm-oyasumi] .bpe-role{color:#C5B99F}
 @media(max-width:560px){.bpe-team{grid-template-columns:1fr}}
+
+
+/* ---- Bonpedia編集部：記事ごとの編集表現 ---- */
+.bpe-warning,.bpe-expert-comment,.bpe-correction{position:relative;margin:12px 0;padding:12px 14px;border:1px solid #B9A98A;border-radius:5px;background:#FFF8EA;color:#2E241C;line-height:1.8;font-size:14px}
+.bpe-warning{border-left:5px solid #B07A3C;background:#FFF6E6}
+.bpe-label{display:block;margin:0 0 5px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#7A2434}
+.bpe-fiction-label{display:inline-block;margin:0 0 7px;padding:2px 7px;border:1px dashed #9A6B37;border-radius:3px;background:#FFFDF6;color:#70491F;font-size:11px;font-weight:700}
+.bpe-footnote{margin:8px 0;padding:8px 11px;border:1px dotted #B9A98A;border-radius:4px;background:#FFFDF6;color:#514638;font-size:13px;line-height:1.75}
+.bpe-footnote>summary{cursor:pointer;font-weight:700;color:#7A2434}
+.bpe-footnote[open]>summary{margin-bottom:6px}
+.bpe-expert-comment{border-left:5px solid #55602A;background:#F5F5E9}
+.bpe-expert-comment blockquote{margin:5px 0 0;padding-left:12px;border-left:2px solid #B9A98A}
+.bpe-correction{border-left:5px solid #7A2434;background:#FFF5F2}
+.bpe-correction p{margin:5px 0}
+html[data-bm-oyasumi] .bpe-warning,html[data-bm-oyasumi] .bpe-footnote,html[data-bm-oyasumi] .bpe-expert-comment,html[data-bm-oyasumi] .bpe-correction{background:#211D16;color:#EADFC8;border-color:#8D744C}
+html[data-bm-oyasumi] .bpe-fiction-label{background:#2A251D;color:#EADFC8;border-color:#8D744C}
+html[data-bm-oyasumi] .bpe-label,html[data-bm-oyasumi] .bpe-footnote>summary{color:#E3B66E}
