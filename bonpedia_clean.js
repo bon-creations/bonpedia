@@ -29,7 +29,7 @@ function applyBonpediaLogo(id){
  var names={
   oko:"おこ_Bonpedia_個別ロゴ_透過.png",
   niko:"にこ_Bonpedia_個別ロゴ_透過.png",
-  hyoe:"ひょえ_Bonpedia_個別ロゴ_透過.png",
+  hyoe:"%E3%81%B2%E3%82%87%E3%81%88_Bonpedia_%E5%80%8B%E5%88%A5%E3%83%AD%E3%82%B3%E3%82%99_%E3%81%AF%E3%81%A3%E3%81%8D%E3%82%8A%E9%9D%92%E9%AB%AA.png",
   mogu:"もぐ_Bonpedia_個別ロゴ_透過.png",
   nemu:"ねむ_Bonpedia_個別ロゴ_透過.png",
   tere:"てれ_Bonpedia_個別ロゴ_透過.png",
@@ -41,7 +41,7 @@ function applyBonpediaLogo(id){
  logo.querySelectorAll(".bp-logo-word").forEach(function(n){n.remove()});
  Array.prototype.slice.call(logo.childNodes).forEach(function(n){if(n.nodeType===3&&n.nodeValue.trim())n.remove()});
  img.className="bp-logo-image";
- img.src=encodeURI(file);
+ img.src=(file.indexOf("%")>=0?file.replace(/%/g,"%25"):encodeURI(file))+"?v=1165";
  img.alt=id==="none"?"Bonpedia 共通ロゴ":"Bonpedia "+({oko:"おこボン",niko:"にこボン",hyoe:"ひょえボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"}[id]||"")+"のロゴ";
  img.style.cssText="display:block;width:clamp(190px,32vw,340px);height:auto;max-height:100px;object-fit:contain";
  logo.setAttribute("data-bp-logo-bon",id==="none"?"none":id);
