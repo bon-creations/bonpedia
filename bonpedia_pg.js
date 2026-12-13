@@ -342,3 +342,48 @@ function addArticleTools(){
 function run(){buildDirectory();addArticleTools()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
 }catch(e){if(window.console&&console.warn)console.warn("Bonpedia category/history layer:",e)}})();
+
+
+/* Bonpedia編集部：Sボン（館長）・Nボン（副館長）の共通案内 */
+(function(){try{
+ function addEditorDesk(){
+  var article=document.querySelector(".wp-article");
+  if(!article||document.querySelector(".bpe-desk"))return;
+  var desk=document.createElement("section");
+  desk.className="bpe-desk";
+  desk.setAttribute("aria-labelledby","bpe-desk-title");
+  var details=document.createElement("details");
+  details.className="bpe-details";
+  var summary=document.createElement("summary");
+  summary.id="bpe-desk-title";
+  summary.textContent="Bonpedia編集部";
+  details.appendChild(summary);
+  var intro=document.createElement("p");
+  intro.className="bpe-intro";
+  intro.textContent="この記事を支える、二体の編集部。";
+  details.appendChild(intro);
+  var team=document.createElement("div");
+  team.className="bpe-team";
+  var editors=[
+   {name:"Sボン",role:"館長",task:"記事全体の方針と内容を確認する。"},
+   {name:"Nボン",role:"副館長",task:"注釈・脚注・関連記事など、読み進めるための補助を整える。"}
+  ];
+  editors.forEach(function(item){
+   var card=document.createElement("div");card.className="bpe-member";
+   var name=document.createElement("b");name.className="bpe-name";name.textContent=item.name;
+   var role=document.createElement("span");role.className="bpe-role";role.textContent=item.role;
+   var task=document.createElement("p");task.textContent=item.task;
+   card.appendChild(name);card.appendChild(role);card.appendChild(task);team.appendChild(card);
+  });
+  details.appendChild(team);
+  var note=document.createElement("p");note.className="bpe-policy";
+  note.textContent="編集部の小ネタ・注釈・訂正は、記事の内容に合う場合だけ掲載する。冗談や創作上の演出は、公式設定と混同しないよう区別する。";
+  details.appendChild(note);
+  desk.appendChild(details);
+  var pager=document.querySelector(".wp-pn");
+  if(pager) pager.insertAdjacentElement("beforebegin",desk);
+  else article.insertAdjacentElement("afterend",desk);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addEditorDesk);
+ else addEditorDesk();
+}catch(e){if(window.console&&console.warn)console.warn("Bonpedia editorial desk:",e)}})();
