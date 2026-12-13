@@ -242,3 +242,79 @@ if(!refresh.dataset.bpBound){refresh.dataset.bpBound="1";refresh.addEventListene
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mergeInlineHumor);
  else mergeInlineHumor();
 }catch(e){}})();
+
+/* v1179: 分類階層と記事ごとの編集履歴 */
+(function(){try{
+var rows=Array.isArray(window.BP_INDEX)?window.BP_INDEX:[];
+var topNames=["1. ボン界とは","2. ボンの一生","3. からだ・本能・言葉","4. 暮らしと社会","5. かがくとぎじゅつ","6. 地理と交通","7. 歴史","8. 国際関係とあいさつ","9. しぜん・ふしぎ・さくしゃボン","10. 娯楽"];
+var children={
+"1. ボン界とは":["まわりのボンたち"],
+"2. ボンの一生":["ボンの生まれ方","ほやほやボン","ボンの成長"],
+"3. からだ・本能・言葉":["ボンの本能","体と命","名前と言葉"],
+"4. 暮らしと社会":["暮らしと仕組み","7人の暮らし","ボン界の社会資料"],
+"6. 地理と交通":["梵本の国","場所の一覧"],
+"7. 歴史":["梵本の歴史"],
+"8. 国際関係とあいさつ":["ほかの国の詳しいページ","ひょえボンの世界のノート"]
+};
+function el(tag,cls,txt){var n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
+function link(row){var a=document.createElement("a");a.href=row[0];a.textContent=row[1];return a}
+function buildDirectory(){
+ var host=document.querySelector(".wp-main");if(!host||host.querySelector(".bpc-directory"))return;
+ var box=el("section","bpc-directory");box.setAttribute("aria-labelledby","bpc-title");
+ box.appendChild(el("h3","bpc-title","カテゴリ階層"));
+ box.appendChild(el("p","bpc-intro","分野を選ぶと、その下の分類と記事をたどれる。大きな棚の中に、小さな棚を設けたのである。"));
+ var grid=el("div","bpc-grid");
+ topNames.forEach(function(parent){
+  var section=el("details","bpc-parent");section.open=false;
+  var sum=el("summary","",parent);section.appendChild(sum);
+  var direct=rows.filter(function(r){return r[2]===parent});
+  direct.forEach(function(r){var p=el("p","bpc-direct");p.appendChild(link(r));section.appendChild(p)});
+  (children[parent]||[]).forEach(function(child){
+   var subset=rows.filter(function(r){return r[2]===child});
+   if(!subset.length)return;
+   var sub=el("details","bpc-child");
+   sub.appendChild(el("summary","",child+"（"+subset.length+"）"));
+   var ul=el("ul","bpc-links");
+   subset.forEach(function(r){var li=document.createElement("li");li.appendChild(link(r));ul.appendChild(li)});
+   sub.appendChild(ul);section.appendChild(sub);
+  });
+  grid.appendChild(section);
+ });
+ box.appendChild(grid);host.appendChild(box);
+}
+function addArticleTools(){
+ var file=decodeURIComponent((location.pathname.split("/").pop()||"").split("?")[0]);
+ if(!/^bp_[a-z0-9-]+\.html$/i.test(file))return;
+ var row=rows.find(function(r){return r[0]===file});if(!row)return;
+ var footer=document.querySelector(".bpw-foot .cats");
+ var parent=footer&&footer.querySelector("a")?footer.querySelector("a").textContent.trim():"Bonpedia";
+ var category=row[2]||"";
+ var article=document.querySelector(".wp-article");
+ if(!article)return;
+ if(!document.querySelector(".bpc-crumb")){
+  var nav=el("nav","bpc-crumb");nav.setAttribute("aria-label","カテゴリ階層");
+  var home=document.createElement("a");home.href="bonpedia.html#toc";home.textContent="Bonpedia";nav.appendChild(home);
+  nav.appendChild(document.createTextNode(" › "));
+  var top=document.createElement("a");top.href="bonpedia.html#toc";top.textContent=parent;nav.appendChild(top);
+  if(category&&category!==parent){nav.appendChild(document.createTextNode(" › "));nav.appendChild(el("span","",category))}
+  nav.appendChild(document.createTextNode(" › "));nav.appendChild(el("strong","",row[1]));
+  article.parentNode.insertBefore(nav,article);
+ }
+ if(category){
+  var siblings=rows.filter(function(r){return r[2]===category&&r[0]!==file});
+  if(siblings.length&&!document.querySelector(".bpc-related")){
+   var rel=el("section","bpc-related");rel.appendChild(el("h3","","同じ分類の記事"));
+   var ul=el("ul","bpc-links");siblings.forEach(function(r){var li=document.createElement("li");li.appendChild(link(r));ul.appendChild(li)});rel.appendChild(ul);
+   var pn=document.querySelector(".wp-pn");if(pn)pn.insertAdjacentElement("afterend",rel);else article.insertAdjacentElement("afterend",rel);
+  }
+ }
+ if(!document.querySelector(".bpc-history")){
+  var history=el("section","bpc-history");history.appendChild(el("h3","","この記事の編集履歴"));
+  history.appendChild(el("p","","変更履歴はGitHubのファイル履歴に保存される。各コミットを開くと、変更前後の差分も確認できるぞ。"));
+  var a=document.createElement("a");a.href="https://github.com/bon-creations/bonpedia/commits/main/"+file;a.target="_blank";a.rel="noopener noreferrer";a.textContent="この記事の変更履歴・差分を見る →";history.appendChild(a);
+  var pn=document.querySelector(".wp-pn");if(pn)pn.insertAdjacentElement("afterend",history);else article.insertAdjacentElement("afterend",history);
+ }
+}
+function run(){buildDirectory();addArticleTools()}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+}catch(e){if(window.console&&console.warn)console.warn("Bonpedia category/history layer:",e)}})();
