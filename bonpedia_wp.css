@@ -185,3 +185,23 @@ html[data-bm-oyasumi] .bp-mark-popover{background:#1F1B14;color:#EADFC8}
 /* v1489: 情報ボックスの表とプロフィール画像は本来のレイアウトを維持 */
 .bpw-main .wp-article .bpw-info table{display:table;overflow:visible}
 .bpw-main .wp-article .bpw-info .ib-img img{width:96px;height:96px;max-width:96px;object-fit:cover}
+
+/* v1179: カテゴリ階層・記事編集履歴 */
+.bpc-directory,.bpc-related,.bpc-history{margin:16px 0;padding:12px 14px;border:1px solid #B9A98A;border-left:5px solid #7A2434;border-radius:5px;background:#FFF8EA;color:#2E241C}
+.bpc-title,.bpc-related h3,.bpc-history h3{margin:0 0 8px!important;padding:0!important;border:0!important;font-size:18px!important;color:#2E241C}
+.bpc-intro,.bpc-history p{margin:0 0 10px!important;font-size:13px;line-height:1.8}
+.bpc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bpc-parent,.bpc-child{border:1px solid #B9A98A;border-radius:4px;background:#FFFDF6}
+.bpc-parent>summary,.bpc-child>summary{cursor:pointer;padding:8px 10px;min-height:24px;font-weight:700;color:#7A2434}
+.bpc-child{margin:5px 8px}
+.bpc-direct{margin:0;padding:2px 10px 8px}
+.bpc-links{margin:0;padding:0 12px 10px 30px;line-height:1.8;font-size:13px}
+.bpc-links a,.bpc-direct a,.bpc-crumb a{color:#0645AD}
+.bpc-crumb{margin:8px 0 12px;font-size:13px;line-height:1.7;color:#5B4C3E}
+.bpc-history>a{display:inline-block;margin-top:2px;padding:7px 10px;border:1px solid #7A2434;border-radius:4px;background:#FFFDF6;color:#0645AD;font-weight:700;text-decoration:none}
+.bpc-history>a:hover{background:#F3E6C8;text-decoration:underline}
+@media(max-width:640px){.bpc-grid{grid-template-columns:1fr}.bpc-directory,.bpc-related,.bpc-history{padding:10px}}
+html[data-bm-oyasumi] .bpc-directory,html[data-bm-oyasumi] .bpc-related,html[data-bm-oyasumi] .bpc-history{background:#211D16;color:#EADFC8;border-color:#8D744C}
+html[data-bm-oyasumi] .bpc-parent,html[data-bm-oyasumi] .bpc-child,html[data-bm-oyasumi] .bpc-history>a{background:#2A251D;color:#EADFC8}
+html[data-bm-oyasumi] .bpc-title,html[data-bm-oyasumi] .bpc-related h3,html[data-bm-oyasumi] .bpc-history h3{color:#EADFC8}
+html[data-bm-oyasumi] .bpc-links a,html[data-bm-oyasumi] .bpc-direct a,html[data-bm-oyasumi] .bpc-crumb a,html[data-bm-oyasumi] .bpc-history>a{color:#8AB4F8}
