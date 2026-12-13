@@ -1,12 +1,16 @@
 /* Bonpedia: 全ページ共通の編集方針パネル v1497 */
 (function(){try{
  function addPolicy(){
-  if(document.querySelector(".bpe-global-policy"))return;
+  if(!document.querySelector('link[data-bpe-policy-css="true"]')){
+   var css=document.createElement("link");css.rel="stylesheet";css.href="bonpedia_wp.css";css.setAttribute("data-bpe-policy-css","true");(document.head||document.documentElement).appendChild(css);
+  }
+  if(!document.querySelector(".bpe-global-policy"))return;
   var main=document.querySelector("main")||document.body;
   if(!main)return;
   var panel=document.createElement("details");
   panel.className="bpe-global-policy";
   panel.style.cssText="margin:18px auto;padding:0 14px 12px;max-width:980px;border:1px solid #B9A98A;border-left:5px solid #7A2434;border-radius:7px;background:#FFF8EA;color:#2E241C;line-height:1.8;font-size:14px";
+  var dark=document.createElement("style");dark.textContent='html[data-bm-oyasumi] .bpe-global-policy{background:#211D16!important;color:#EADFC8!important;border-color:#8D744C!important}html[data-bm-oyasumi] .bpe-global-policy summary{color:#E3B66E!important}';document.head.appendChild(dark);
   var summary=document.createElement("summary");
   summary.textContent="Bonpedia共通編集方針";
   summary.style.cssText="cursor:pointer;padding:11px 2px;font-weight:800;color:#7A2434";
