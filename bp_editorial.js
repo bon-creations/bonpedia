@@ -4,7 +4,7 @@
   if(!document.querySelector('link[data-bpe-policy-css="true"]')){
    var css=document.createElement("link");css.rel="stylesheet";css.href="bonpedia_wp.css";css.setAttribute("data-bpe-policy-css","true");(document.head||document.documentElement).appendChild(css);
   }
-  if(!document.querySelector(".bpe-global-policy"))return;
+  if(document.querySelector(".bpe-global-policy"))return;
   var main=document.querySelector("main")||document.body;
   if(!main)return;
   var panel=document.createElement("details");
