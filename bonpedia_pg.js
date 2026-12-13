@@ -392,7 +392,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 /* Bonpedia編集部：記事ごとの注意書き・脚注・専門家コメント・訂正欄 */
 (function(){try{
  function decorateEditorialBlocks(){
-  var article=document.querySelector(".wp-article");if(!article)return;
+  var article=document.querySelector(".wp-article")||document.querySelector("main");if(!article)return;
   var labels={
    "bpe-warning":"注意書き",
    "bpe-footnote":"脚注",
