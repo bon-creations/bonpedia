@@ -205,3 +205,8 @@ html[data-bm-oyasumi] .bpc-directory,html[data-bm-oyasumi] .bpc-related,html[dat
 html[data-bm-oyasumi] .bpc-parent,html[data-bm-oyasumi] .bpc-child,html[data-bm-oyasumi] .bpc-history>a{background:#2A251D;color:#EADFC8}
 html[data-bm-oyasumi] .bpc-title,html[data-bm-oyasumi] .bpc-related h3,html[data-bm-oyasumi] .bpc-history h3{color:#EADFC8}
 html[data-bm-oyasumi] .bpc-links a,html[data-bm-oyasumi] .bpc-direct a,html[data-bm-oyasumi] .bpc-crumb a,html[data-bm-oyasumi] .bpc-history>a{color:#8AB4F8}
+
+
+/* v1490: 記事ナビゲーションを画面上部に配置 */
+#bp-hist{isolation:isolate}
+#bp-hist button:focus-visible{outline:3px solid #7A2434;outline-offset:2px}
