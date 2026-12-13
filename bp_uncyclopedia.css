@@ -1,0 +1,12 @@
+/* BONPEDIA: アンサイクロペディア風の寄り道枠。既存の百科事典レイアウトを尊重する。 */
+.bpu-portal{margin:14px 0 20px;padding:13px 15px;border:1px solid #B9A98A;border-left:6px solid #7A2434;border-radius:5px;background:#FFF8EA;color:#2E241C;line-height:1.8}
+.bpu-kicker{margin:0 0 3px!important;color:#7A2434;font-size:10px;font-weight:800;letter-spacing:.16em}
+.bpu-portal h2{margin:0 0 6px!important;padding:0!important;border:0!important;color:#2E241C;font-family:"Linux Libertine",Georgia,"Yu Mincho",serif;font-size:22px!important}
+.bpu-lead{margin:0 0 8px!important;font-size:14px}
+.bpu-item{display:inline-block;margin:2px 0 8px;padding:7px 12px;border:1px solid #7A2434;border-radius:4px;background:#FFFDF6;color:#0645AD;font-weight:700;text-decoration:none}
+.bpu-item:hover{text-decoration:underline;background:#F3E6C8}
+.bpu-note{margin:0!important;padding-top:7px;border-top:1px dotted #B9A98A;color:#5B4C3E;font-size:12px}
+html[data-bm-oyasumi] .bpu-portal{background:#211D16;color:#EADFC8;border-color:#8D744C}
+html[data-bm-oyasumi] .bpu-portal h2{color:#EADFC8}
+html[data-bm-oyasumi] .bpu-item{background:#2A251D;color:#8AB4F8}
+html[data-bm-oyasumi] .bpu-note{color:#C5B99F}
