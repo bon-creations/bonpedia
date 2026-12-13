@@ -417,3 +417,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",decorateEditorialBlocks);
  else decorateEditorialBlocks();
 }catch(e){if(window.console&&console.warn)console.warn("Bonpedia editorial blocks:",e)}})();
+
+
+/* v1497: 全ページ共通のBonpedia編集方針パネル */
+(function(){try{
+ if(document.querySelector('script[data-bpe-policy-loader="true"]'))return;
+ var s=document.createElement("script");s.src="bp_editorial.js?v=1497";s.setAttribute("data-bpe-policy-loader","true");
+ (document.head||document.body).appendChild(s);
+}catch(e){if(window.console&&console.warn)console.warn("Bonpedia editorial policy loader:",e)}})();
