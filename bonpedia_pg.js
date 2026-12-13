@@ -387,3 +387,33 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addEditorDesk);
  else addEditorDesk();
 }catch(e){if(window.console&&console.warn)console.warn("Bonpedia editorial desk:",e)}})();
+
+
+/* Bonpedia編集部：記事ごとの注意書き・脚注・専門家コメント・訂正欄 */
+(function(){try{
+ function decorateEditorialBlocks(){
+  var article=document.querySelector(".wp-article");if(!article)return;
+  var labels={
+   "bpe-warning":"注意書き",
+   "bpe-footnote":"脚注",
+   "bpe-expert-comment":"ボン界の専門家コメント",
+   "bpe-correction":"記事の訂正・お詫び"
+  };
+  Object.keys(labels).forEach(function(cls){
+   article.querySelectorAll("."+cls).forEach(function(node){
+    if(!node.querySelector(":scope > .bpe-label")){
+     var label=document.createElement("span");label.className="bpe-label";
+     label.textContent=node.getAttribute("data-bpe-label")||labels[cls];
+     node.insertBefore(label,node.firstChild);
+    }
+    if(node.getAttribute("data-bpe-fiction")==="true"&&!node.querySelector(":scope > .bpe-fiction-label")){
+     var fiction=document.createElement("span");fiction.className="bpe-fiction-label";
+     fiction.textContent="創作ネタ・編集上の冗談";
+     node.insertBefore(fiction,node.children[1]||null);
+    }
+   });
+  });
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",decorateEditorialBlocks);
+ else decorateEditorialBlocks();
+}catch(e){if(window.console&&console.warn)console.warn("Bonpedia editorial blocks:",e)}})();
