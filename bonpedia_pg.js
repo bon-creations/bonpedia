@@ -124,7 +124,7 @@ meta("apple-mobile-web-app-title","Bonpedia");meta("apple-mobile-web-app-capable
 
 /* もどる・すすむ ボタン(ホーム画面アプリには ブラウザの もどるが ないので、いつも 画面の したに 出す) */
 (function(){try{if(window.__bpHist||!document.body)return;window.__bpHist=1;
-var st=document.createElement("style");st.textContent="#bp-hist{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;gap:8px;padding:6px;background:#FFF8EA;border:2px solid #B07A3C;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}#bp-hist button{min-width:56px;min-height:44px;padding:0 14px;border:0;border-radius:999px;background:#EAD9B2;color:#2E241C;font:700 20px/1 inherit;font-family:inherit;cursor:pointer}#bp-hist button:active{background:#B07A3C;color:#fff}body{padding-bottom:70px}";document.head.appendChild(st);
+var st=document.createElement("style");st.textContent="#bp-hist{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));right:12px;z-index:10020;display:flex;gap:6px;padding:5px;background:#FFF8EA;border:2px solid #B07A3C;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.25)}#bp-hist button{display:inline-flex;align-items:center;justify-content:center;width:42px;min-width:42px;height:42px;padding:0;border:0;border-radius:50%;background:#EAD9B2;color:#2E241C;font:700 20px/1 inherit;font-family:inherit;cursor:pointer}#bp-hist button:active{background:#B07A3C;color:#fff}@media(max-width:480px){#bp-hist{top:calc(54px + env(safe-area-inset-top,0px));right:8px}#bp-hist button{width:38px;min-width:38px;height:38px}}";document.head.appendChild(st);
 var d=document.createElement("div");d.id="bp-hist";d.setAttribute("role","group");d.setAttribute("aria-label","もどる・すすむ");
 var b=document.createElement("button");b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="rgba(46,36,28,.12)" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16.9 5.5C13.2 8 9.9 10 6.3 12C9.9 14.2 13.2 16.3 17 18.6C17.2 14.3 17 9.8 16.9 5.5Z"/></svg>';b.setAttribute("aria-label","ひとつ まえの ページへ もどる");b.title="ひとつ まえの ページへ もどる";b.onclick=function(){history.back()};
 var f=document.createElement("button");f.type="button";f.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="rgba(46,36,28,.12)" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.1 5.5C10.8 8 14.1 10 17.7 12C14.1 14.2 10.8 16.3 7 18.6C6.8 14.3 7 9.8 7.1 5.5Z"/></svg>';f.setAttribute("aria-label","ひとつ さきの ページへ すすむ");f.title="ひとつ さきの ページへ すすむ";f.onclick=function(){history.forward()};
@@ -171,17 +171,41 @@ if(art&&main&&file!=="bonpedia.html"){
  if(foot&&!foot.querySelector(".wp-refs")){var refs=[],seen={};[].forEach.call(art.querySelectorAll('a[href^="novel"]'),function(a){var href=(a.getAttribute("href")||"").split("#")[0],label=(a.textContent||"").trim();if(href&&!seen[href]){seen[href]=1;refs.push([href,label||href])}});if(refs.length){var box=document.createElement("div");box.className="wp-refs bp-generated-refs";var b=document.createElement("b");b.textContent="参考資料（関連する小説）";box.appendChild(b);var list=document.createElement("ol");refs.forEach(function(r){var li=document.createElement("li"),a=document.createElement("a");a.href=r[0];a.textContent=r[1];li.appendChild(a);list.appendChild(li)});box.appendChild(list);foot.insertBefore(box,foot.firstChild)}}
  function addMarkedGroup(selector,label){var found=[].slice.call(art.querySelectorAll(selector));if(!found.length||!foot)return;var box=document.createElement("div");box.className="wp-refs bp-generated-refs";var b=document.createElement("b");b.textContent=label;box.appendChild(b);var list=document.createElement("ol");found.forEach(function(a){var li=document.createElement("li");li.appendChild(a.cloneNode(true));list.appendChild(li)});box.appendChild(list);foot.insertBefore(box,foot.firstChild)}
  addMarkedGroup("a.bp-source, a[data-bp-source]","出典");addMarkedGroup("a.bp-reference, a[data-bp-reference]","参考資料");
- fetch("bp_koushin.html",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("history unavailable");return r.text()}).then(function(html){
+ function renderUpdated(dateText,dateISO,summary,matches){
+  if(!art.querySelector(".bp-article-meta")){
+   var meta=document.createElement("div");meta.className="bp-article-meta";
+   var p=document.createElement("p"),strong=document.createElement("b");strong.textContent="最終更新日：";p.appendChild(strong);
+   var time=document.createElement("time");if(dateISO)time.dateTime=dateISO;time.textContent=dateText||"更新記録なし";p.appendChild(time);meta.appendChild(p);
+   if(summary){var d=document.createElement("p");d.textContent=summary;meta.appendChild(d)}
+   var link=document.createElement("a");link.href="bp_koushin.html";link.textContent="この記事の更新履歴";meta.appendChild(link);
+   var lead=art.querySelector(".wp-leadp,.wp-lead");if(lead)lead.insertAdjacentElement("afterend",meta);else art.insertBefore(meta,art.firstChild);
+  }
+  if(matches&&matches.length&&foot&&!foot.querySelector(".bp-article-history")){
+   var details=document.createElement("details");details.className="bp-article-history";var sm=document.createElement("summary");sm.textContent="この記事の更新記録";details.appendChild(sm);
+   var ul=document.createElement("ul");matches.forEach(function(e){var li=document.createElement("li"),t=e.querySelector("time");if(t){var st=document.createElement("b");st.textContent=t.textContent.trim()+"：";li.appendChild(st)}var desc=e.querySelector("p");if(desc)li.appendChild(document.createTextNode(desc.textContent.trim()));ul.appendChild(li)});
+   details.appendChild(ul);foot.insertBefore(details,foot.firstChild);
+  }
+ }
+ function dateParts(iso){
+  var d=new Date(iso);if(isNaN(d.getTime()))return {text:"",iso:""};
+  var y=d.getFullYear(),m=d.getMonth()+1,day=d.getDate();
+  return {text:y+"年"+m+"月"+day+"日",iso:y+"-"+String(m).padStart(2,"0")+"-"+String(day).padStart(2,"0")};
+ }
+ var historyPromise=fetch("bp_koushin.html",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("history unavailable");return r.text()}).then(function(html){
   var doc=new DOMParser().parseFromString(html,"text/html"),entries=[].slice.call(doc.querySelectorAll(".bp-history .entry"));
   var matches=entries.filter(function(e){return [].some.call(e.querySelectorAll("a[href]"),function(a){var href=(a.getAttribute("href")||"").split("#")[0].split("?")[0];return href===file})});
-  if(!matches.length)return;
-  var latest=matches[0],tm=latest.querySelector("time"),ps=[].slice.call(latest.querySelectorAll("p")),meta=document.createElement("div");meta.className="bp-article-meta";
-  var p=document.createElement("p"),strong=document.createElement("b");strong.textContent="最終更新日：";p.appendChild(strong);var time=document.createElement("time");if(tm&&tm.getAttribute("datetime"))time.dateTime=tm.getAttribute("datetime");time.textContent=tm?tm.textContent.trim():"更新記録あり";p.appendChild(time);meta.appendChild(p);
-  if(ps.length){var d=document.createElement("p");d.textContent=ps[0].textContent.trim();meta.appendChild(d)}
-  var link=document.createElement("a");link.href="bp_koushin.html";link.textContent="この記事の更新履歴";meta.appendChild(link);
-  var lead=art.querySelector(".wp-leadp,.wp-lead");if(lead)lead.insertAdjacentElement("afterend",meta);else art.insertBefore(meta,art.firstChild);
-  if(foot&&!foot.querySelector(".bp-article-history")){var details=document.createElement("details");details.className="bp-article-history";var sm=document.createElement("summary");sm.textContent="この記事の更新記録";details.appendChild(sm);var ul=document.createElement("ul");matches.forEach(function(e){var li=document.createElement("li"),t=e.querySelector("time");if(t){var st=document.createElement("b");st.textContent=t.textContent.trim()+"：";li.appendChild(st)}var desc=e.querySelector("p");if(desc)li.appendChild(document.createTextNode(desc.textContent.trim()));ul.appendChild(li)});details.appendChild(ul);foot.insertBefore(details,foot.firstChild)}
- }).catch(function(){});
+  var latest=matches[0],tm=latest&&latest.querySelector("time"),ps=latest?[].slice.call(latest.querySelectorAll("p")):[];
+  return {matches:matches,date:tm?dateParts(tm.getAttribute("datetime")||tm.textContent):null,summary:ps.length?ps[0].textContent.trim():""};
+ });
+ fetch("https://api.github.com/repos/bon-creations/bonpedia/commits?path="+encodeURIComponent(file)+"&per_page=1",{headers:{"Accept":"application/vnd.github+json"}})
+  .then(function(r){if(!r.ok)throw new Error("commit date unavailable");return r.json()})
+  .then(function(data){
+   var commit=data&&data[0],iso=commit&&commit.commit&&commit.commit.committer&&commit.commit.committer.date;
+   if(!iso&&commit&&commit.commit&&commit.commit.author)iso=commit.commit.author.date;
+   var dp=iso?dateParts(iso):null;
+   return historyPromise.then(function(h){renderUpdated(dp&&dp.text||h.date&&h.date.text||"更新記録なし",dp&&dp.iso||h.date&&h.date.iso||"",h.summary,h.matches)});
+  })
+  .catch(function(){historyPromise.then(function(h){renderUpdated(h.date&&h.date.text||"更新記録なし",h.date&&h.date.iso||"",h.summary,h.matches)}).catch(function(){renderUpdated("更新記録なし","","",[])})});
 }
 var pop=null,owner=null;function closeMark(){if(pop){pop.remove();pop=null}if(owner){owner.setAttribute("aria-expanded","false");owner=null}}
 document.addEventListener("click",function(e){var mark=e.target.closest&&e.target.closest(".bp-mark");if(!mark){if(pop&&!e.target.closest(".bp-mark-popover"))closeMark();return}e.preventDefault();e.stopPropagation();if(owner===mark){closeMark();return}closeMark();owner=mark;pop=document.createElement("div");pop.className="bp-mark-popover";pop.setAttribute("role","tooltip");pop.textContent=mark.getAttribute("data-bp-tip")||"このマークの説明は、Bonpediaの「Bonpediaについて」で確認できる。";document.body.appendChild(pop);mark.setAttribute("aria-expanded","true");var r=mark.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight,left=Math.max(12,Math.min(r.left,innerWidth-w-12)),top=r.bottom+8;if(top+h>innerHeight-8)top=Math.max(8,r.top-h-8);pop.style.left=left+"px";pop.style.top=top+"px"});
