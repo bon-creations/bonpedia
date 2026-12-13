@@ -27,21 +27,21 @@ document.body.classList.add("bpk-font-"+guide);
 function applyBonpediaLogo(id){
  var logo=document.querySelector(".bpw-bar .logo");if(!logo)return;
  var names={
-  oko:"おこ_Bonpedia_個別ロゴ_透過.png",
-  niko:"にこ_Bonpedia_個別ロゴ_透過.png",
-  hyoe:"%E3%81%B2%E3%82%87%E3%81%88_Bonpedia_%E5%80%8B%E5%88%A5%E3%83%AD%E3%82%B3%E3%82%99_%E3%81%AF%E3%81%A3%E3%81%8D%E3%82%8A%E9%9D%92%E9%AB%AA.png",
-  mogu:"もぐ_Bonpedia_個別ロゴ_透過.png",
-  nemu:"ねむ_Bonpedia_個別ロゴ_透過.png",
-  tere:"てれ_Bonpedia_個別ロゴ_透過.png",
-  niji:"にじ_Bonpedia_個別ロゴ_透過.png"
+  oko:"bonpedia_logo_oko.png",
+  niko:"bonpedia_logo_niko.png",
+  hyoe:"bonpedia_logo_hyoe.png",
+  mogu:"bonpedia_logo_mogu.png",
+  nemu:"bonpedia_logo_nemu.png",
+  tere:"bonpedia_logo_tere.png",
+  niji:"bonpedia_logo_niji.png"
  };
- var file=names[id]?names[id].normalize("NFD"):"bonpedia-default-logo.webp";
+ var file=names[id]||"bonpedia-default-logo.webp";
  var img=logo.querySelector("img");
  if(!img){img=document.createElement("img");logo.insertBefore(img,logo.querySelector(".bp-home-version")||logo.firstChild)}
  logo.querySelectorAll(".bp-logo-word").forEach(function(n){n.remove()});
  Array.prototype.slice.call(logo.childNodes).forEach(function(n){if(n.nodeType===3&&n.nodeValue.trim())n.remove()});
  img.className="bp-logo-image";
- img.src=(file.indexOf("%")>=0?file.replace(/%/g,"%25"):encodeURI(file))+"?v=1500";
+ img.src=encodeURI(file)+"?v=1502";
  img.alt=id==="none"?"Bonpedia 共通ロゴ":"Bonpedia "+({oko:"おこボン",niko:"にこボン",hyoe:"ひょえボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"}[id]||"")+"のロゴ";
  img.style.cssText="display:block;width:clamp(190px,32vw,340px);height:auto;max-height:100px;object-fit:contain";
  logo.setAttribute("data-bp-logo-bon",id==="none"?"none":id);
