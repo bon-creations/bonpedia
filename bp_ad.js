@@ -10,7 +10,14 @@
     { label: "PR", title: "館長より", body: "寄り道は、目的の記事より長くなる場合があります。", co: "ボン界 文化振興会", cta: "寄り道を見る", href: "bonpedia.html" },
     { label: "PR", title: "編集部からのお願い", body: "誤字を見つけたら、そっと教えてください。", co: "ボンペディア友の会", cta: "編集部について", href: "bp_g11-editorial.html" },
     { label: "PR", title: "いろどり幼稚園", body: "いろどり町の 子どもたちが、毎日 元気に あそんでいます。", co: "いろどり町役場 こども課", cta: "いろどり幼稚園の記事へ", href: "bp_m1.html" },
-    { label: "PR", title: "いろどり町へ、ようこそ", body: "町の ひとびとが、いつでも あなたを待っています。", co: "いろどり町観光協会", cta: "いろどり町の記事へ", href: "bp_g20-machi.html" }
+    { label: "PR", title: "いろどり町へ、ようこそ", body: "町の ひとびとが、いつでも あなたを待っています。", co: "いろどり町観光協会", cta: "いろどり町の記事へ", href: "bp_g20-machi.html" },
+  
+    { label: "PR", title: "次の出会いは、ボンの手で。", body: "気になるあの子に、話しかける勇気がない？ 相談はボンボンまで。", co: "株式会社ボンボン縁結び", cta: "お見合いの記事へ", href: "bp_g10-omiai.html" },
+    { label: "PR", title: "ひとりのごはんに、ほっとひと皿。", body: "作るのが面倒な夜は、ほやほや雑炊をお届け。", co: "有限会社ひとりごはん便", cta: "ごはんの記事へ", href: "bp_g10-kodokunobonmeshi.html" },
+    { label: "PR", title: "一度は行きたい、ボンダイル島。", body: "海と町並みの、ゆったりした旅へ。", co: "ボンダイル観光株式会社", cta: "島の記事へ", href: "bp_g9-bondail.html" },
+    { label: "PR", title: "なくしもの、見つけます。", body: "ボンの小物から、大事な約束まで。", co: "なくしもの探偵社", cta: "事件の記事へ", href: "bp_g10-bontopia.html" },
+    { label: "PR", title: "毎日のごはんは、お米から。", body: "ごはんの歴史を、ひと粒から知る。", co: "株式会社こめこめ便", cta: "米文化の記事へ", href: "bp_g3-kome.html" },
+    { label: "PR", title: "あなたの一日を、一行だけ残そう。", body: "書きとめることで、思い出は少しずつ深くなる。", co: "株式会社ボン奥記ノート", cta: "ボン奥記の記事へ", href: "bp_g7-oku.html" }
   ];
   if (document.getElementById("bp-ad-overlay")) return;
   if (Math.random() >= 1 / 5) return; // 5回に1回だけ表示
