@@ -44,6 +44,7 @@
 /* v1498: 記事内容に応じた架空のボン専門家コメント */
 (function(){try{
  function addFictionalExpert(){
+  return;
   var article=document.querySelector(".wp-article");if(!article||article.querySelector(".bpe-expert-auto"))return;
   var title=(document.querySelector("header#top h1")||article.querySelector("h1,h2")||{}).textContent||document.title||"";
   if(/ひょえ/.test(title))return;
