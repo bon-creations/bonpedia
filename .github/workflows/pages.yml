@@ -23,6 +23,38 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Synchronize published assets with canonical Bonpedia version
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          version = Path("version.txt").read_text(encoding="utf-8").strip()
+          if not version.isdigit():
+              raise SystemExit("version.txt must contain one numeric Bonpedia version")
+          today = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y%m%d")
+          for path in Path(".").glob("*.html"):
+              text = path.read_text(encoding="utf-8")
+              text = re.sub(r'(<meta name="site-version" content="\\d{8}-)\\d+(")', rf'\\g<1>{version}\\2', text)
+              text = re.sub(r'(<meta name="bp-version" content=")\\d+(")', rf'\\g<1>{version}\\2', text)
+              text = re.sub(r'(<span class="bp-home-version">v)\\d+(</span>)', rf'\\g<1>{version}\\2', text)
+              text = re.sub(r'([?&]v=)\\d+', rf'\\g<1>{version}', text)
+              path.write_text(text, encoding="utf-8")
+          for name in ("manifest.webmanifest", "manifest-bonpedia.webmanifest"):
+              path = Path(name)
+              if path.exists():
+                  text = path.read_text(encoding="utf-8")
+                  text = re.sub(r'([?&]v=)\\d+', rf'\\g<1>{version}', text)
+                  path.write_text(text, encoding="utf-8")
+          for name, pattern, replacement in (
+              ("bp_sw.js", r'bonpedia-pwa-v\\d+', f"bonpedia-pwa-v{version}"),
+              ("sw.js", r'bonpedia-shell-v\\d+', f"bonpedia-shell-v{version}"),
+          ):
+              path = Path(name)
+              if path.exists():
+                  text = path.read_text(encoding="utf-8")
+                  path.write_text(re.sub(pattern, replacement, text), encoding="utf-8")
+          print(f"Published Bonpedia assets synchronized to v{version}")
+          PY
       - name: Generate patrol page list
         run: |
           python3 - <<'PY'
@@ -41,27 +73,29 @@ jobs:
       - name: Inject Bonpedia reader tools
         run: |
           python3 - <<'PY'
+          import re
           from pathlib import Path
+          version = Path("version.txt").read_text(encoding="utf-8").strip()
           scripts = [
-              '<script src="bp_reader.js?v=1154"></script>',
-              '<script src="bp_related.js?v=1154"></script>',
-              '<script src="bp_terms.js?v=1154"></script>',
-              '<script src="bp_search.js?v=1154"></script>',
-              '<script src="bp_speaker.js?v=1154"></script>',
+              f'<script src="bp_reader.js?v={version}"></script>',
+              f'<script src="bp_related.js?v={version}"></script>',
+              f'<script src="bp_terms.js?v={version}"></script>',
+              f'<script src="bp_search.js?v={version}"></script>',
+              f'<script src="bp_speaker.js?v={version}"></script>',
           ]
           targets = list(Path(".").glob("bp_*.html")) + [Path("bonpedia.html")]
           changed = 0
           for path in targets:
               text = path.read_text(encoding="utf-8")
-              text = text.replace('href="bonpedia_clean.css"', 'href="bonpedia_clean.css?v=1154"')
-              if "</body>" not in text:
-                  continue
+              text = re.sub(r'href="bonpedia_clean.css(?:\\?v=\\d+)?"', f'href="bonpedia_clean.css?v={version}"', text)
               for script in scripts:
-                  if script not in text:
-                      text = text.replace("</body>", script + "\n</body>")
+                  name = script.split('src="', 1)[1].split('"', 1)[0].split("?", 1)[0]
+                  text, count = re.subn(r'<script src="' + re.escape(name) + r'(?:\\?v=\\d+)?"></script>', script, text)
+                  if count == 0 and "</body>" in text:
+                      text = text.replace("</body>", script + "\\n</body>")
                       changed += 1
               path.write_text(text, encoding="utf-8")
-          print(f"Injected reader and related-article tools into {len(targets)} pages; added {changed} scripts")
+          print(f"Injected reader tools into {len(targets)} pages at v{version}; added {changed} scripts")
           PY
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
