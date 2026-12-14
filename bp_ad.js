@@ -16,7 +16,7 @@
     { label: "PR", title: "今日の一行を、残しておこう。", body: "書きとめるほど、思い出は深くなる。", co: "株式会社ボン奥記ノート", cta: "ボン奥記の記事へ", href: "bp_g7-oku.html" },
     { label: "PR", title: "湯けむりの町、ひと休み。", body: "ぬくぬく温泉、いよいよ開業。", co: "株式会社ぬくぬく温泉企画", cta: "くわしく見る" },
     { label: "PR", title: "迷ったら、まず地図。", body: "町の場所と道のりを、一枚にまとめました。", co: "株式会社ボンマップ", cta: "地図を見る" },
-    { label: "PR", title: "いろどり幼稚園、入園受付中。", body: "手作りの工作と季節の行事で、毎日がにぎやか。", co: "いろどり町役場 こども課", cta: "くわしく見る" },
+    { label: "PR", title: "いろどり幼稚園、入園受付中。", body: "手作りの工作と季節の行事で、毎日がにぎやか。", co: "いろどり町役場 こども課", cta: "くわしく見る", img: "bp_ad-iroodori.jpg" },
     { label: "PR", title: "ボンボン、あそびにいこう。", body: "ルールはかんたん。ボンの手でも、すぐにはじめられる。", co: "ボンボン遊戯株式会社", cta: "ボンボンの記事へ", href: "bp_g10-bonbon.html" },
     { label: "PR", title: "外あそび、はじめよう。", body: "広場でも、公園でも。走れば、もっと楽しい。", co: "株式会社そとあそび社", cta: "外あそびの記事へ", href: "bp_g10-game.html" },
     { label: "PR", title: "ほんとうにあった（かもしれない）話、毎週放送。", body: "ボンの話を、ていねいに追いかけます。", co: "ボン界放送局", cta: "番組の記事へ", href: "bp_g10-nonfiction.html" }
@@ -36,6 +36,12 @@
     '<span class="bp-ad-label"></span>' +
     '<h2 id="bp-ad-title"></h2><p class="bp-ad-body"></p><p class="bp-ad-note"></p>' +
     '<a class="bp-ad-cta" href="#"></a></div>';
+  if (ad.img) {
+    var im = document.createElement("img");
+    im.src = ad.img; im.alt = ""; im.loading = "lazy";
+    im.style.cssText = "display:block;width:100%;height:auto;border-radius:8px;margin:0 0 10px";
+    ov.querySelector("#bp-ad-box").insertBefore(im, ov.querySelector(".bp-ad-label"));
+  }
   ov.querySelector(".bp-ad-label").textContent = ad.label;
   ov.querySelector("h2").textContent = ad.title;
   ov.querySelector(".bp-ad-body").textContent = ad.body;
