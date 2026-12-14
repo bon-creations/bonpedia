@@ -293,8 +293,6 @@ document.body.appendChild(b);document.body.appendChild(bx);
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 })();
 
-/* v491: つづきから・ガイドツアー・来館カード・バックアップ */
-(function(){var s=document.createElement("script");s.src="bmplus.js?v=492";document.head.appendChild(s)})();
 
 /* v639: 読んだ小説・あそんだゲームの記録(この端末のブラウザだけ) */
 (function(){try{
