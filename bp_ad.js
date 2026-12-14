@@ -7,7 +7,8 @@
     { label: "PR", title: "お茶わんの上の、ひと粒から。", body: "ごはんの歴史をたどると、毎日がちょっと特別になります。", co: "株式会社こめこめ便", cta: "米文化の記事へ", href: "bp_g3-kome.html", img: "bp_ad-kome.jpg" },
     { label: "PR", title: "今日の一行を、残しておこう。", body: "書きとめるほど、思い出は深くなる。", co: "株式会社ボン奥記ノート", cta: "ボン奥記の記事へ", href: "bp_g7-oku.html", img: "bp_ad-oku.jpg" },
     { label: "PR", title: "いろどり幼稚園、入園受付中。", body: "手作りの工作と季節の行事で、毎日がにぎやか。", co: "いろどり町役場 こども課", cta: "くわしく見る", img: "bp_ad-iroodori.jpg" },
-    { label: "PR", title: "夕方は、やっぱり湯どころ。", body: "地下の天然温泉と、露天風呂。いろどり町の、にじのゆ。", co: "株式会社にじのゆ", cta: "にじのゆの記事へ", href: "bp_g20-machi.html", img: "bp_ad-nijinoyu.jpg" }
+    { label: "PR", title: "夕方は、やっぱり湯どころ。", body: "地下の天然温泉と、露天風呂。いろどり町の、にじのゆ。", co: "株式会社にじのゆ", cta: "にじのゆの記事へ", href: "bp_g20-machi.html", img: "bp_ad-nijinoyu.jpg" },
+    { label: "PR", title: "迷ったら、まず地図。", body: "町の場所と道のりを、一枚にまとめました。", co: "株式会社ボンマップ", cta: "地図を見る", href: "bp_m1.html", img: "bp_ad-map.jpg" }
   ];
   if (document.getElementById("bp-ad-overlay")) return;
   if (Math.random() >= 1 / 5) return; // 5回に1回だけ表示
