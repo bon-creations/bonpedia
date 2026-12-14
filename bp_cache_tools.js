@@ -15,7 +15,7 @@ button.addEventListener("click",function(){
  }):Promise.resolve([]);
  Promise.all([clearCaches,removeWorkers]).then(function(){
   var url=new URL(location.href);
-  url.searchParams.set("__bonpedia_cache_clear","1505");
+  url.searchParams.set("__bonpedia_cache_clear","1532");
   url.searchParams.set("__bonpedia_cache_time",String(Date.now()));
   location.replace(url.toString());
  }).catch(function(){

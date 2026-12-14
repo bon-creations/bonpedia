@@ -3,7 +3,7 @@
 if(window.BM_AU||window.BM_NO_AUTOUPDATE||!window.fetch||location.protocol==="file:")return;
 window.BM_AU=1;
 var RK="bm-auto-reload-version",TK="bm-auto-reload-time";
-var busy=false,last=0,pending=0,INTERVAL=120000;
+var busy=false,last=0,pending=0,INTERVAL=300000,MIN_CHECK_GAP=30000;
 function number(v){var a=String(v||"").trim().split("-");return Number(a[a.length-1])||0}
 function pageVersion(doc){var m=doc.querySelector('meta[name="bp-version"]');return number(m&&m.content)}
 function getPublishedVersion(now){
@@ -70,7 +70,7 @@ function reload(latest){
 }
 function check(force){
  if(busy||document.hidden)return;
- var now=Date.now();if(!force&&now-last<15000)return;last=now;
+ var now=Date.now();if(!force&&now-last<MIN_CHECK_GAP)return;last=now;
  fetch("./version.txt?auto_update="+now,{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw Error("version check failed");return r.text()}).then(function(t){
   var latest=number(t),current=pageVersion(document);if(!latest)return;
   if(current>=latest){try{sessionStorage.removeItem(RK);sessionStorage.removeItem(TK)}catch(e){}if(pending&&!active()){var p=pending;pending=0;reload(p)}return}
@@ -81,10 +81,10 @@ function check(force){
  }).catch(function(){});
 }
 window.BM_CHECK_UPDATE=function(){check(true)};
-window.addEventListener("load",function(){check(true)});
-window.addEventListener("pageshow",function(){check(true)});
-window.addEventListener("focus",function(){check(true)});
-document.addEventListener("visibilitychange",function(){if(!document.hidden)check(true)});
+window.addEventListener("load",function(){check(false)});
+window.addEventListener("pageshow",function(){check(false)});
+window.addEventListener("focus",function(){check(false)});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)check(false)});
 document.addEventListener("focusout",function(){if(pending)setTimeout(function(){check(true)},1200)});
 setInterval(function(){check(false)},INTERVAL);
 })();
