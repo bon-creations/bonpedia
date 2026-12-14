@@ -30,7 +30,7 @@ function pane(id,html){var d=document.createElement("section");d.className="wp-p
 var note=pane("wp-note",'<h2 class="wp-ph">ノート:'+esc(title)+'</h2><p class="wp-pl">この項目を 読んで 気づいたこと、感想、「こうだったら うれしい」を 書きとめる ところだぞ。ひとこと 送ってくれると、作者の 励みに なる。</p>'
  +'<p class="wp-pbtn"><a class="wp-xb" target="_blank" rel="noopener" href="'+xl("【Bonpedia ノート】"+title+"\n"+url+"\n#BONCREATIONS")+'">Xで この項目の ノートを 送る</a> <a class="wp-xb" target="_blank" rel="noopener" href="https://www.instagram.com/bon__creations/">Instagram</a></p>'
  +(refs?'<h3 class="wp-ph3">出典(小説)</h3><ul>'+refs+'</ul>':'')+(relh?'<h3 class="wp-ph3">この項目から つながる 項目</h3><ul class="wp-ul2">'+relh+'</ul>':'')+(heads?'<h3 class="wp-ph3">この項目の 見出し</h3><ul>'+heads+'</ul>':'')
- +'<p class="wp-pl small">※ ここに 送った ひとことは、公開の ノートには ならないぞ。X(旧Twitter)で 作者に 届くだけだ。</p>');
+ +'<p class="wp-pl small">※ ここに 送った ひとことは、公開の ノートには ならないぞ。X(旧Twitter)で 編集部に 届くだけだ。</p>');
 var fix=pane("wp-fix",'<h2 class="wp-ph">修正案:'+esc(title)+'</h2><p class="wp-pl">まちがい、ぬけ、わかりにくい 所を 見つけたら 教えてくれ。「ここが こうなってた」と ひとこと 書いてくれるだけで よいぞ。</p>'
  +'<p class="wp-pbtn"><a class="wp-xb" target="_blank" rel="noopener" href="'+xl("【Bonpedia 修正案】"+title+"\n"+url+"\n直してほしい所：")+'">Xで 修正案を 送る</a></p>'
  +'<h3 class="wp-ph3">この項目の 更新の 履歴</h3><div id="wp-fixlog" class="wp-fixlog">しらべて いるぞ…</div><p class="wp-pl small"><a href="koushin.html">すべての 更新の 履歴を 見る</a></p>');
