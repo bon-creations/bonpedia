@@ -13,7 +13,7 @@
     { label: "PR", title: "島へ行く前に、地図を一枚。", body: "海と町並みを、ゆっくり歩く旅のはじまり。", co: "ボンダイル観光株式会社", cta: "島の記事へ", href: "bp_g9-bondail.html", img: "bp_ad-bondail.jpg" },
     { label: "PR", title: "その小さな落とし物、探します。", body: "ボンの小物から、大事な約束まで。受付は年中無休です。", co: "なくしもの探偵社", cta: "事件の記事へ", href: "bp_g10-bontopia.html", img: "bp_ad-bontopia.jpg" },
     { label: "PR", title: "お茶わんの上の、ひと粒から。", body: "ごはんの歴史をたどると、毎日がちょっと特別になります。", co: "株式会社こめこめ便", cta: "米文化の記事へ", href: "bp_g3-kome.html", img: "bp_ad-kome.jpg" },
-    { label: "PR", title: "今日の一行を、残しておこう。", body: "書きとめるほど、思い出は深くなる。", co: "株式会社ボン奥記ノート", cta: "ボン奥記の記事へ", href: "bp_g7-oku.html" },
+    { label: "PR", title: "今日の一行を、残しておこう。", body: "書きとめるほど、思い出は深くなる。", co: "株式会社ボン奥記ノート", cta: "ボン奥記の記事へ", href: "bp_g7-oku.html", img: "bp_ad-oku.jpg" },
     { label: "PR", title: "湯けむりの町、ひと休み。", body: "ぬくぬく温泉、いよいよ開業。", co: "株式会社ぬくぬく温泉企画", cta: "くわしく見る" },
     { label: "PR", title: "迷ったら、まず地図。", body: "町の場所と道のりを、一枚にまとめました。", co: "株式会社ボンマップ", cta: "地図を見る" },
     { label: "PR", title: "いろどり幼稚園、入園受付中。", body: "手作りの工作と季節の行事で、毎日がにぎやか。", co: "いろどり町役場 こども課", cta: "くわしく見る", img: "bp_ad-iroodori.jpg" },
