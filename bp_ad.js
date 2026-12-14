@@ -13,7 +13,7 @@
     { label: "いろどり町の おしらせ", title: "いろどり町へ、ようこそ", body: "町の ひとびとが、いつでも あなたを待っています。（この広告は ボンペディアの ネタ広告です）", cta: "いろどり町の記事へ", href: "bp_g20-machi.html" }
   ];
   if (document.getElementById("bp-ad-overlay")) return;
-  if (Math.random() >= 1 / 10) return; // 10回に1回だけ表示
+  if (Math.random() >= 1 / 5) return; // 5回に1回だけ表示
   var ad = ADS[Math.floor(Math.random() * ADS.length)];
   var link = document.createElement("link");
   link.rel = "stylesheet"; link.href = "bp_ad.css";

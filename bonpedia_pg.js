@@ -315,7 +315,7 @@ function addArticleTools(){
  var category=row[2]||"";
  var article=document.querySelector(".wp-article");
  if(!article)return;
- if(!document.querySelector(".bpc-crumb")){
+ if(!document.querySelector(".bpc-crumb")&&!document.querySelector(".wp-bc")){
   var nav=el("nav","bpc-crumb");nav.setAttribute("aria-label","カテゴリ階層");
   var home=document.createElement("a");home.href="bonpedia.html#toc";home.textContent="Bonpedia";nav.appendChild(home);
   nav.appendChild(document.createTextNode(" › "));
