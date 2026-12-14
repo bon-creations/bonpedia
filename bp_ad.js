@@ -17,7 +17,10 @@
     { label: "PR", title: "一度は行きたい、ボンダイル島。", body: "海と町並みの、ゆったりした旅へ。", co: "ボンダイル観光株式会社", cta: "島の記事へ", href: "bp_g9-bondail.html" },
     { label: "PR", title: "なくしもの、見つけます。", body: "ボンの小物から、大事な約束まで。", co: "なくしもの探偵社", cta: "事件の記事へ", href: "bp_g10-bontopia.html" },
     { label: "PR", title: "毎日のごはんは、お米から。", body: "ごはんの歴史を、ひと粒から知る。", co: "株式会社こめこめ便", cta: "米文化の記事へ", href: "bp_g3-kome.html" },
-    { label: "PR", title: "あなたの一日を、一行だけ残そう。", body: "書きとめることで、思い出は少しずつ深くなる。", co: "株式会社ボン奥記ノート", cta: "ボン奥記の記事へ", href: "bp_g7-oku.html" }
+    { label: "PR", title: "あなたの一日を、一行だけ残そう。", body: "書きとめることで、思い出は少しずつ深くなる。", co: "株式会社ボン奥記ノート", cta: "ボン奥記の記事へ", href: "bp_g7-oku.html" },
+    { label: "PR", title: "ボンボン、あそびにいこう。", body: "ルールはかんたん。ボンの手でも、すぐにはじめられる。", co: "ボンボン遊戯株式会社", cta: "ボンボンの記事へ", href: "bp_g10-bonbon.html" },
+    { label: "PR", title: "外あそび、いこう。", body: "広場でも、公園でも。走れば、もっと楽しい。", co: "株式会社そとあそび社", cta: "外あそびの記事へ", href: "bp_g10-game.html" },
+    { label: "PR", title: "ザ・ボンフィクション、毎週放送中！", body: "ほんとうにあった（かもしれない）ボンの話を、ていねいに追いかけます。", co: "ボン界放送局", cta: "番組の記事へ", href: "bp_g10-nonfiction.html" }
   ];
   if (document.getElementById("bp-ad-overlay")) return;
   if (Math.random() >= 1 / 5) return; // 5回に1回だけ表示
