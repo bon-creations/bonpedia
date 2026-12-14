@@ -1,5 +1,4 @@
-
-  if(/ひょえ/.test(title))return;/* Bonpedia: 全ページ共通の編集方針パネル v1498 */
+/* Bonpedia: 全ページ共通の編集方針パネル v1498 */
 (function(){try{
  function addPolicy(){
   if(!document.querySelector('link[data-bpe-policy-css="true"]')){
@@ -47,6 +46,7 @@
  function addFictionalExpert(){
   var article=document.querySelector(".wp-article");if(!article||article.querySelector(".bpe-expert-auto"))return;
   var title=(document.querySelector("header#top h1")||article.querySelector("h1,h2")||{}).textContent||document.title||"";
+  if(/ひょえ/.test(title))return;
   var text=(title+" "+(article.innerText||"").slice(0,2600)).toLowerCase();
   var experts=[
    {keys:["ごはん","米","雑炊","おにぎり","牛丼","食べ","料理","食文化","食事"],name:"モチモチボン博士",role:"ボン界食文化研究所・主任研究員",quote:"食卓の問題を軽く見てはならない。何を食べるか、誰と食べるか、そしておかわりがあるか。これらはすべて重要な研究対象である。",tag:"食文化"},
