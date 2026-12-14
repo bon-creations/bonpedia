@@ -425,3 +425,71 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
  var s=document.createElement("script");s.src="bp_editorial.js?v=1498";s.setAttribute("data-bpe-policy-loader","true");
  (document.head||document.body).appendChild(s);
 }catch(e){if(window.console&&console.warn)console.warn("Bonpedia editorial policy loader:",e)}})();
+
+
+/* v1514: 記事ページのロゴをトップページと統一 */
+(function(){
+ try{
+  var ids=["oko","niko","hyoe","mogu","nemu","tere","niji"];
+  var files={
+   oko:"bonpedia_logo_oko.png",niko:"bonpedia_logo_niko.png",
+   hyoe:"bonpedia_logo_hyoe.png",mogu:"bonpedia_logo_mogu.png",
+   nemu:"bonpedia_logo_nemu.png",tere:"bonpedia_logo_tere.png",
+   niji:"bonpedia_logo_niji.png"
+  };
+  var labels={oko:"おこボン",niko:"にこボン",hyoe:"ひょえボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"};
+  var version="1514";
+  function selected(){
+   try{
+    if(localStorage.getItem("bp-logo-setting")==="none")return "none";
+    var a=JSON.parse(localStorage.getItem("bm-oshis")||"[]");
+    var id=(Array.isArray(a)&&a[0])||localStorage.getItem("bm-oshi")||localStorage.getItem("bp-favorite-bon")||"none";
+    return ids.indexOf(id)>=0?id:"none";
+   }catch(e){return "none"}
+  }
+  function installStyle(){
+   if(document.getElementById("bp-article-logo-style"))return;
+   var s=document.createElement("style");s.id="bp-article-logo-style";
+   s.textContent=
+    "body.bpw-article-logo-ready .bpw-bar{transition:background-color .18s ease;background:#55602A}" +
+    "body.bpw-article-logo-ready .bpw-bar a.logo{gap:7px;min-width:0;font-size:0;letter-spacing:0}" +
+    "body.bpw-article-logo-ready .bpw-bar .bp-logo-image{display:block;width:clamp(112px,22vw,170px);height:auto;max-height:58px;object-fit:contain;background:#fff;padding:4px;border:3px solid var(--bp-logo-frame,#B07A3C);box-sizing:border-box;border-radius:3px;flex:none}" +
+    "body.bpw-article-logo-ready .bpw-bar .bp-home-version{display:inline-flex;align-items:center;padding:2px 5px;border:1px solid currentColor;border-radius:5px;color:inherit;font:700 9px/1.2 system-ui,sans-serif;white-space:nowrap;opacity:.9}" +
+    ".bpw-bar[data-bp-logo-bon=oko]{background:#C8402F!important;--bp-logo-frame:#C8402F}" +
+    ".bpw-bar[data-bp-logo-bon=niko]{background:#E0A21F!important;--bp-logo-frame:#E0A21F}" +
+    ".bpw-bar[data-bp-logo-bon=hyoe]{background:#2F6FCB!important;--bp-logo-frame:#2F6FCB}" +
+    ".bpw-bar[data-bp-logo-bon=mogu]{background:#3F7B4C!important;--bp-logo-frame:#3F7B4C}" +
+    ".bpw-bar[data-bp-logo-bon=nemu]{background:#7A4DB0!important;--bp-logo-frame:#7A4DB0}" +
+    ".bpw-bar[data-bp-logo-bon=tere]{background:#D4527F!important;--bp-logo-frame:#D4527F}" +
+    ".bpw-bar[data-bp-logo-bon=niji]{background:linear-gradient(90deg,#E94B4B,#E99B36,#E6CF43,#55A86B,#428BCB,#8662B8)!important;--bp-logo-frame:#8A8A8A}" +
+    ".bpw-bar[data-bp-logo-bon=none]{background:#55602A!important;--bp-logo-frame:#B07A3C}" +
+    "@media(max-width:520px){body.bpw-article-logo-ready .bpw-bar .bp-logo-image{width:clamp(96px,25vw,145px);max-height:54px;padding:3px;border-width:3px}body.bpw-article-logo-ready .bpw-bar .bp-home-version{font-size:8px;padding:2px 3px}}";
+   document.head.appendChild(s);
+  }
+  function apply(){
+   var bar=document.querySelector(".bpw-bar"),logo=bar&&bar.querySelector("a.logo");
+   if(!bar||!logo)return;
+   var id=selected();
+   bar.setAttribute("data-bp-logo-bon",id);
+   logo.setAttribute("data-bp-logo-bon",id);
+   if(logo.querySelector("img.bp-logo-image"))return;
+   installStyle();
+   document.body.classList.add("bpw-article-logo-ready");
+   logo.textContent="";
+   var img=document.createElement("img");
+   img.className="bp-logo-image";
+   img.src=(files[id]||"bonpedia-default-logo.webp")+"?v="+version;
+   img.alt=id==="none"?"Bonpedia 共通ロゴ":"Bonpedia "+labels[id]+"のロゴ";
+   img.decoding="async";
+   logo.appendChild(img);
+   var ver=document.createElement("span");
+   ver.className="bp-home-version";ver.textContent="v"+version;
+   logo.appendChild(ver);
+   logo.setAttribute("aria-label","Bonpedia トップページへ");
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply);
+  else apply();
+  window.addEventListener("storage",function(e){if(!e||["bm-oshis","bm-oshi","bp-favorite-bon","bp-logo-setting"].indexOf(e.key)>=0)apply()});
+  window.addEventListener("bm:oshi-change",apply);
+ }catch(e){if(window.console&&console.warn)console.warn("Bonpedia article logo:",e)}
+})();
