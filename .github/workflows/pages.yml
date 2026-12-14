@@ -53,6 +53,21 @@ jobs:
               if path.exists():
                   text = path.read_text(encoding="utf-8")
                   path.write_text(re.sub(pattern, replacement, text), encoding="utf-8")
+          def version_local_asset(match):
+              url = match.group(2)
+              if url.startswith(("http://", "https://", "//", "data:", "#")):
+                  return match.group(0)
+              if not re.search(r"\\.(?:js|css)(?:[?#]|$)", url):
+                  return match.group(0)
+              url = re.sub(r"([?&]v=)\\d+", rf"\\g<1>{version}", url)
+              if not re.search(r"[?&]v=", url):
+                  url += ("&" if "?" in url else "?") + f"v={version}"
+              return match.group(1) + url + match.group(3)
+          for path in Path(".").glob("*.html"):
+              text = path.read_text(encoding="utf-8")
+              text = re.sub(r'(<script\\b[^>]*\\bsrc=")([^"]+)(")', version_local_asset, text)
+              text = re.sub(r'(<link\\b(?=[^>]*\\brel="stylesheet")[^>]*\\bhref=")([^"]+)(")', version_local_asset, text)
+              path.write_text(text, encoding="utf-8")
           print(f"Published Bonpedia assets synchronized to v{version}")
           PY
       - name: Generate patrol page list
