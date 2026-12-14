@@ -68,7 +68,7 @@ var favNames={oko:"おこボン",hyoe:"ひょえボン",niko:"にこボン",mogu
 var fav=document.createElement("section");fav.className="bp-favorite";fav.setAttribute("aria-label","推しボン選択");
 var favOptions=[["niji","にじ"],["oko","おこ"],["hyoe","ひょえ"],["niko","にこ"],["mogu","もぐ"],["nemu","ねむ"],["tere","てれ"],["none","設定しない"]];
 function updateFavoriteNote(){var n=fav.querySelector(".bp-favorite-note");if(!n)return;n.textContent=selectedFavorite==="none"?"推しボンは設定していません。共通のデフォルトロゴで表示しています。": "現在の案内担当："+favNames[guide]+"。にじボンは副館長、ほかの6人はおためしバイトなのだ。"}
-fav.innerHTML='<div class="bp-favorite-head"><b>推しボン</b><span>案内担当を選ぶ</span></div><div class="bp-favorite-options" role="group" aria-label="推しボンを選択">'+favOptions.map(function(x){return '<button type="button" data-bp-fav="'+x[0]+'" aria-pressed="'+(selectedFavorite===x[0]?'true':'false')+'"><i aria-hidden="true"></i><span>'+x[1]+'</span></button>'}).join("")+'</div><p class="bp-favorite-note" aria-live="polite"></p>';
+fav.innerHTML='<details class="bp-favorite-fold" open><summary class="bp-favorite-head"><b>推しボン</b><span>案内担当を選ぶ</span></summary><div class="bp-favorite-options" role="group" aria-label="推しボンを選択">'+favOptions.map(function(x){return '<button type="button" data-bp-fav="'+x[0]+'" aria-pressed="'+(selectedFavorite===x[0]?'true':'false')+'"><i aria-hidden="true"></i><span>'+x[1]+'</span></button>'}).join("")+'</div><p class="bp-favorite-note" aria-live="polite"></p></details>';
 updateFavoriteNote();
 var mainHeader=document.querySelector(".bpw-main header#top");if(mainHeader)mainHeader.insertAdjacentElement("afterend",fav);
 var homeGuide=document.createElement("section");homeGuide.className="bp-home-guide";homeGuide.setAttribute("aria-label","推しボンからの案内");

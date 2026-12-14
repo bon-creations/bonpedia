@@ -24,7 +24,7 @@ function init(){
  var p=document.createElement("p");p.className="bpu-lead";p.textContent="目的の記事を探していたはずなのに、別の記事が気になり始める。百科事典ではよくある現象である。";
  var a=document.createElement("a");a.className="bpu-item";a.href=item[0];a.textContent=item[1]+" を読んでみる";
  var note=document.createElement("p");note.className="bpu-note";note.textContent=notes[((day%notes.length)+notes.length)%notes.length];
- box.append(kicker,h,p,a,note);
+ var det=document.createElement("details");det.open=true;det.className="bpu-fold";var sm=document.createElement("summary");sm.appendChild(h);det.append(sm,p,a,note);box.append(kicker,det);
  head.parentNode.insertBefore(box,head.nextSibling);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
