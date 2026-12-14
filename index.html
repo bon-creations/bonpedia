@@ -21,7 +21,7 @@ iframe{display:block;width:100%;height:100%;border:0;background:#FFFBF0}
 <script id="bonpedia-launch-update">(function(){if(window.__bonpediaLaunchUpdate)return;window.__bonpediaLaunchUpdate=true;var meta=document.querySelector('meta[name="site-version"]');var m=meta&&meta.content.match(/-(\d+)$/);var current=m?Number(m[1]):0;var checking=false;function check(){if(checking||!navigator.onLine)return;checking=true;fetch("./version.txt?launch_check="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error("version check failed");return r.text()}).then(function(t){var latest=parseInt(t.trim(),10);if(Number.isFinite(latest)&&latest>current){var u=new URL(location.href);u.searchParams.set("__bonpedia_update",String(latest));u.searchParams.set("__bonpedia_time",String(Date.now()));location.replace(u.toString())}}).catch(function(){}).finally(function(){checking=false})}check();window.addEventListener("pageshow",function(e){if(e.persisted)check()});document.addEventListener("visibilitychange",function(){if(!document.hidden)check()})})();</script>
 </head>
 <body>
-<main><iframe title="Bonpedia" src="./bonpedia.html?v=1504&app=1" allow="fullscreen"></iframe></main>
+<main><iframe title="Bonpedia" src="./bonpedia.html?v=1505&app=1" allow="fullscreen"></iframe></main>
 <!-- Service Worker registration is handled by bonpedia.html to avoid duplicate registrations -->
 </body>
 </html>
