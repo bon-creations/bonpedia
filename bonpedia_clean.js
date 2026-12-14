@@ -84,6 +84,8 @@ var homeGuideCopy={
 function renderHomeGuide(id){homeGuide.className="bp-home-guide bon-font-"+id;homeGuide.innerHTML='<b class="bp-home-guide-name">'+favNames[id]+'からの案内</b><p></p>';homeGuide.querySelector("p").textContent=homeGuideCopy[id]||homeGuideCopy.niji}
 renderHomeGuide(guide);
 if(mainHeader)mainHeader.insertAdjacentElement("afterend",homeGuide);
+/* 「10分野から探す」を、推しボンのセリフの真下へ移す */
+(function(){try{var t=document.querySelector(".bp-home-section-title"),cats=document.querySelector(".bp-home-categories");if(t&&homeGuide.parentNode){homeGuide.insertAdjacentElement("afterend",t);if(cats)t.insertAdjacentElement("afterend",cats)}}catch(e){}})();
 
 function setFavorite(id){
  if(id==="none"){selectedFavorite="none";guide="niji";saveGuide("none")}
