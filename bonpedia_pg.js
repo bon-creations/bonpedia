@@ -472,19 +472,23 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
    var id=selected();
    bar.setAttribute("data-bp-logo-bon",id);
    logo.setAttribute("data-bp-logo-bon",id);
-   if(logo.querySelector("img.bp-logo-image"))return;
-   installStyle();
-   document.body.classList.add("bpw-article-logo-ready");
-   logo.textContent="";
-   var img=document.createElement("img");
-   img.className="bp-logo-image";
+   var img=logo.querySelector("img.bp-logo-image");
+   if(!img){
+    installStyle();
+    document.body.classList.add("bpw-article-logo-ready");
+    logo.textContent="";
+    img=document.createElement("img");
+    img.className="bp-logo-image";
+    img.decoding="async";
+    logo.appendChild(img);
+   }else if(!document.body.classList.contains("bpw-article-logo-ready")){
+    return;
+   }
    img.src=(files[id]||"bonpedia-default-logo.webp")+"?v="+version;
    img.alt=id==="none"?"Bonpedia 共通ロゴ":"Bonpedia "+labels[id]+"のロゴ";
-   img.decoding="async";
-   logo.appendChild(img);
-   var ver=document.createElement("span");
-   ver.className="bp-home-version";ver.textContent="v"+version;
-   logo.appendChild(ver);
+   var ver=logo.querySelector(".bp-home-version");
+   if(!ver){ver=document.createElement("span");ver.className="bp-home-version";logo.appendChild(ver)}
+   ver.textContent="v"+version;
    logo.setAttribute("aria-label","Bonpedia トップページへ");
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",apply);
