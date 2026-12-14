@@ -1,4 +1,5 @@
-/* Bonpedia: 全ページ共通の編集方針パネル v1498 */
+
+  if(/ひょえ/.test(title))return;/* Bonpedia: 全ページ共通の編集方針パネル v1498 */
 (function(){try{
  function addPolicy(){
   if(!document.querySelector('link[data-bpe-policy-css="true"]')){
