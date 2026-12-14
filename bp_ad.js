@@ -5,6 +5,7 @@
     { label: "PR", title: "お手紙は ふみボンに おまかせ", body: "今日の気持ちを、ていねいに 届けます。（この広告は ボンペディアの ネタ広告です）", cta: "手紙の記事へ", href: "bp_g5-tegami.html" }
   ];
   if (document.getElementById("bp-ad-overlay")) return;
+  if (Math.random() >= 1 / 3) return; // 3回に1回だけ表示
   var ad = ADS[Math.floor(Math.random() * ADS.length)];
   var link = document.createElement("link");
   link.rel = "stylesheet"; link.href = "bp_ad.css";
