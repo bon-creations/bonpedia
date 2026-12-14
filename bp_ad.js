@@ -10,7 +10,7 @@
     { label: "PR", title: "いろどり町へ、ようこそ", body: "町の ひとびとが、いつでも あなたを待っています。", co: "いろどり町観光協会", cta: "いろどり町の記事へ", href: "bp_g20-machi.html" },
     { label: "PR", title: "今夜も、ひとりで。でも、ほっとする。", body: "作る気がない夜は、ほやほや雑炊をお届けします。", co: "有限会社ひとりごはん便", cta: "ごはんの記事へ", href: "bp_g10-kodokunobonmeshi.html" },
     { label: "PR", title: "次の出会いは、ボンの手で。", body: "ひと言が出ないあなたへ。いつもの帰り道、もう一歩だけ前へ。", co: "株式会社ボンボン縁結び", cta: "お見合いの記事へ", href: "bp_g10-omiai.html" },
-    { label: "PR", title: "島へ行く前に、地図を一枚。", body: "海と町並みを、ゆっくり歩く旅のはじまり。", co: "ボンダイル観光株式会社", cta: "島の記事へ", href: "bp_g9-bondail.html" },
+    { label: "PR", title: "島へ行く前に、地図を一枚。", body: "海と町並みを、ゆっくり歩く旅のはじまり。", co: "ボンダイル観光株式会社", cta: "島の記事へ", href: "bp_g9-bondail.html", img: "bp_ad-bondail.jpg" },
     { label: "PR", title: "その小さな落とし物、探します。", body: "ボンの小物から、大事な約束まで。受付は年中無休です。", co: "なくしもの探偵社", cta: "事件の記事へ", href: "bp_g10-bontopia.html" },
     { label: "PR", title: "お茶わんの上の、ひと粒から。", body: "ごはんの歴史をたどると、毎日がちょっと特別になります。", co: "株式会社こめこめ便", cta: "米文化の記事へ", href: "bp_g3-kome.html" },
     { label: "PR", title: "今日の一行を、残しておこう。", body: "書きとめるほど、思い出は深くなる。", co: "株式会社ボン奥記ノート", cta: "ボン奥記の記事へ", href: "bp_g7-oku.html" },
