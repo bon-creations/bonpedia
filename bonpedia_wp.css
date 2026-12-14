@@ -91,6 +91,7 @@ a.wp-ai:hover{background:rgba(45,95,163,.1)}
 html[data-bm-oyasumi] a.wp-ai{color:#8fb4ea}
 /* 見出しの折りたたみ */
 details.wp-fold{margin:10px 0;border-bottom:1px solid rgba(0,0,0,.14)}
+details.wp-fold:not([open])>*:not(summary){display:none!important}
 details.wp-fold>summary{cursor:pointer;list-style:none;padding:6px 0;display:flex;align-items:center;gap:6px}
 details.wp-fold>summary::-webkit-details-marker{display:none}
 details.wp-fold>summary::before{content:"▸";flex:none;opacity:.6;font-size:.9em;transition:transform .15s}
