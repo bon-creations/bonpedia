@@ -34,7 +34,7 @@ jobs:
           today = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).strftime("%Y%m%d")
           for path in Path(".").glob("*.html"):
               text = path.read_text(encoding="utf-8")
-              text = re.sub(r'(<meta name="site-version" content="\d{8}-)\d+(")', rf'\g<1>{version}\2', text)
+              text = re.sub(r'(<meta name="site-version" content=")\d{8}-\d+(")', rf'\g<1>{today}-{version}\2', text)
               text = re.sub(r'(<meta name="bp-version" content=")\d+(")', rf'\g<1>{version}\2', text)
               text = re.sub(r'(<span class="bp-home-version">v)\d+(</span>)', rf'\g<1>{version}\2', text)
               text = re.sub(r'([?&]v=)\d+', rf'\g<1>{version}', text)
