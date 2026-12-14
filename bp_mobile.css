@@ -1,0 +1,11 @@
+/* スマホで読みやすく・触りやすく */
+#bp-pgq{font-size:16px}
+@media (max-width:640px){
+  .mtoc a,.bpw-side nav a{min-height:40px;padding:8px 0;display:flex;align-items:center}
+  .mtoc .lvl2,.mtoc a[style*="padding-left"]{padding-left:12px}
+  .bpw-rand,.menu{min-height:44px}
+  .wp-pn a{display:block;min-height:44px;line-height:44px}
+  .wp-article{font-size:16px;line-height:1.8}
+  .wp-mh{scroll-margin-top:72px}
+  img{max-width:100%;height:auto}
+}
