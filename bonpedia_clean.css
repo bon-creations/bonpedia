@@ -228,3 +228,21 @@ body.bpw-on .bpw-bar .logo[data-bp-logo-bon="oko"] .bp-logo-word{font-family:"M 
 .bpw-bar .logo[data-bp-logo-bon="niji"]{--bp-logo-frame:#8A8A8A}
 .bpw-bar .logo[data-bp-logo-bon="none"]{--bp-logo-frame:#B07A3C}
 @media(max-width:899px){.bpw-bar .logo .bp-logo-image{padding:6px!important;border-width:4px!important}}
+
+
+/* v1513: ロゴの外側に残るオリーブ色を推しボン色で全面塗り */
+.bpw-bar{
+  background:var(--bp-logo-surround,#55602A)!important;
+  transition:background-color .2s ease,background-image .2s ease;
+}
+.bpw-bar[data-bp-logo-bon="oko"]{--bp-logo-surround:#C8402F}
+.bpw-bar[data-bp-logo-bon="niko"]{--bp-logo-surround:#E0A21F}
+.bpw-bar[data-bp-logo-bon="hyoe"]{--bp-logo-surround:#2F6FCB}
+.bpw-bar[data-bp-logo-bon="mogu"]{--bp-logo-surround:#3F7B4C}
+.bpw-bar[data-bp-logo-bon="nemu"]{--bp-logo-surround:#7A4DB0}
+.bpw-bar[data-bp-logo-bon="tere"]{--bp-logo-surround:#D4527F}
+.bpw-bar[data-bp-logo-bon="niji"]{
+  background:linear-gradient(90deg,#E94B4B 0%,#E99B36 20%,#E6CF43 40%,#55A86B 60%,#428BCB 80%,#8662B8 100%)!important;
+}
+.bpw-bar[data-bp-logo-bon="none"]{background:#55602A!important}
+@media(prefers-reduced-motion:reduce){.bpw-bar{transition:none}}
