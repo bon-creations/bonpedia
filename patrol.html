@@ -187,6 +187,6 @@ renderHistory();
 document.getElementById("filterActions").addEventListener("click",function(event){var button=event.target.closest("button[data-filter]");if(!button)return;activeFilter=button.getAttribute("data-filter");document.querySelectorAll("#filterActions button").forEach(function(b){var selected=b===button;b.classList.toggle("active",selected);b.setAttribute("aria-pressed",selected?"true":"false")});renderResults()});
 })();
 </script>
-<script src="bp_editorial.js?v=1498"></script>
+<script src="bp_editorial.js?v=1499"></script>
 </body>
 </html>
