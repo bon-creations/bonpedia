@@ -24,13 +24,11 @@
     return cur === 'none' ? '推しボンは設定していません。' : '推しボン：' + names[cur] + '。';
   }
   function render() {
-    box.innerHTML = '<b>推しボン</b><p class="bp-oshi-note">' + note() + '</p><div class="bp-oshi-opts" role="group" aria-label="推しボンを選択">' +
-      order.map(function (id) {
-        return '<button type="button" data-oshi="' + id + '" aria-pressed="' + (cur === id ? 'true' : 'false') + '"><i style="background:' + colors[id] + '"></i>' + names[id] + '</button>';
-      }).join('') + '</div>';
+    box.innerHTML = '<b>推しボン</b><p class="bp-oshi-note">' + note() + '</p><div class="bp-oshi-opts"><button type="button" data-oshi-diag="1">推しボン診断をする</button></div><div class="bp-diag-host"></div>';
   }
   render();
   box.addEventListener('click', function (e) {
+    var d = e.target.closest('button[data-oshi-diag]'); if (d) { if (window.bpDiagStart) window.bpDiagStart(box.querySelector('.bp-diag-host')); return; }
     var b = e.target.closest('button[data-oshi]'); if (!b) return;
     cur = b.getAttribute('data-oshi');
     try {
