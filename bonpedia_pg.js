@@ -270,7 +270,7 @@ if(!refresh.dataset.bpBound){refresh.dataset.bpBound="1";refresh.addEventListene
 /* v1179: 分類階層と記事ごとの編集履歴 */
 (function(){try{
 var rows=Array.isArray(window.BP_INDEX)?window.BP_INDEX:[];
-var topNames=["1. ボン界とは","2. ボンの一生","3. からだ・本能・言葉","4. 暮らしと社会","5. かがくとぎじゅつ","6. 地理と交通","7. 歴史","8. 国際関係とあいさつ","9. しぜん・ふしぎ・さくしゃボン","10. 娯楽"];
+var topNames=["1. ボン界とは","2. ボンの一生","3. からだ・本能・言葉","4. 暮らしと社会","5. かがくとぎじゅつ","6. 地理と交通","7. 歴史","8. 国際関係とあいさつ","9. しぜん・ふしぎ","10. 娯楽"];
 var children={
 "1. ボン界とは":["まわりのボンたち","ぷに(ボン界)","博士の索引(ボン界)"],
 "2. ボンの一生":["生まれ方(ボン界)","ほやほやボン","成長(ボン界)"],
@@ -422,7 +422,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 /* v1497: 全ページ共通のBonpedia編集方針パネル */
 (function(){try{
  if(document.querySelector('script[data-bpe-policy-loader="true"]'))return;
- var s=document.createElement("script");s.src="bp_editorial.js?v=1716";s.setAttribute("data-bpe-policy-loader","true");
+ var s=document.createElement("script");s.src="bp_editorial.js?v=1717";s.setAttribute("data-bpe-policy-loader","true");
  (document.head||document.body).appendChild(s);
 }catch(e){if(window.console&&console.warn)console.warn("Bonpedia editorial policy loader:",e)}})();
 
