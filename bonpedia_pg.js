@@ -497,3 +497,5 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   window.addEventListener("bm:oshi-change",apply);
  }catch(e){if(window.console&&console.warn)console.warn("Bonpedia article logo:",e)}
 })();
+
+;(function(){try{fetch("version.txt?label="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var n=String(t||"").trim();if(!/^[0-9]+$/.test(n))return;document.querySelectorAll(".bp-home-version").forEach(function(el){el.textContent="v"+n})}).catch(function(){})}catch(e){}})();
