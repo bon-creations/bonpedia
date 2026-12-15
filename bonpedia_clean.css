@@ -246,3 +246,4 @@ body.bpw-on .bpw-bar .logo[data-bp-logo-bon="oko"] .bp-logo-word{font-family:"M 
 }
 .bpw-bar[data-bp-logo-bon="none"]{background:#55602A!important}
 @media(prefers-reduced-motion:reduce){.bpw-bar{transition:none}}
+.bp-favorite-fold>summary.bp-favorite-head{cursor:pointer;list-style:none;margin-bottom:0}.bp-favorite-fold>summary.bp-favorite-head::-webkit-details-marker{display:none}.bp-favorite-fold>summary.bp-favorite-head::after{content:"▾";margin-left:auto;font-size:14px;color:#665744;line-height:1}.bp-favorite-fold:not([open])>summary.bp-favorite-head::after{content:"▸"}.bp-favorite-fold[open]>summary.bp-favorite-head{margin-bottom:8px}
