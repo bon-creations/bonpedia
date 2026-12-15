@@ -10,7 +10,8 @@
     { label: "PR", title: "夕方は、やっぱり湯どころ。", body: "地下の天然温泉と、露天風呂。いろどり町の、にじのゆ。", co: "株式会社にじのゆ", cta: "にじのゆの記事へ", href: "bp_g20-machi.html", img: "bp_ad-nijinoyu.jpg" },
     { label: "PR", title: "迷ったら、まず地図。", body: "町の場所と道のりを、一枚にまとめました。", co: "株式会社ボンマップ", cta: "地図を見る", href: "bp_m1.html", img: "bp_ad-map.jpg" },
     { label: "PR", title: "ボンボン、あそびにいこう。", body: "ルールはかんたん。ボンの手でも、すぐにはじめられる。", co: "ボンボン遊戯株式会社", cta: "ボンボンの記事へ", href: "bp_g10-bonbon.html", img: "bp_ad-bonbon.jpg" },
-    { label: "PR", title: "ほんとうにあった（かもしれない）話、毎週放送。", body: "ボンの話を、ていねいに追いかけます。", co: "ボン界放送局", cta: "番組の記事へ", href: "bp_g10-nonfiction.html", img: "bp_ad-nonfiction.jpg" }
+    { label: "PR", title: "ほんとうにあった（かもしれない）話、毎週放送。", body: "ボンの話を、ていねいに追いかけます。", co: "ボン界放送局", cta: "番組の記事へ", href: "bp_g10-nonfiction.html", img: "bp_ad-nonfiction.jpg" },
+    { label: "PR", title: "幻想の歌声、ボイルランドから。", body: "聴いているうちに、心がほどけていく。", co: "bonya事務所", cta: "歌手の記事へ", href: "bp_g3-bunka.html", img: "bp_ad-bonya.jpg" }
   ];
   if (document.getElementById("bp-ad-overlay")) return;
   if (Math.random() >= 1 / 5) return; // 5回に1回だけ表示
