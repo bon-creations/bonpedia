@@ -41,7 +41,7 @@ function applyBonpediaLogo(id){
  logo.querySelectorAll(".bp-logo-word").forEach(function(n){n.remove()});
  Array.prototype.slice.call(logo.childNodes).forEach(function(n){if(n.nodeType===3&&n.nodeValue.trim())n.remove()});
  img.className="bp-logo-image";
- img.src=encodeURI(file)+"?v=1734";
+ img.src=encodeURI(file)+"?v=1735";
  img.alt=id==="none"?"Bonpedia 共通ロゴ":"Bonpedia "+({oko:"おこボン",niko:"にこボン",hyoe:"ひょえボン",mogu:"もぐボン",nemu:"ねむボン",tere:"てれボン",niji:"にじボン"}[id]||"")+"のロゴ";
  img.style.cssText="display:block;width:clamp(190px,32vw,340px);height:auto;max-height:100px;object-fit:contain";
  logo.setAttribute("data-bp-logo-bon",id==="none"?"none":id);var bar=document.querySelector(".bpw-bar");if(bar)bar.setAttribute("data-bp-logo-bon",id==="none"?"none":id);
