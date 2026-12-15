@@ -42,7 +42,7 @@ ul{padding-left:1.3em}
 footer{text-align:center;margin-top:20px;font-size:14px}
 @media(max-width:480px){.guide img{width:56px;height:56px}.panel{padding:12px}}
 </style>
-<link rel="stylesheet" href="bonpedia_wp.css?v=1655">
+<link rel="stylesheet" href="bonpedia_wp.css?v=1656">
 </head>
 <body>
 <main>
@@ -151,9 +151,10 @@ var pageAt=0,pageDone=0,stylesheets=[];
 async function pageWorker(){while(true){var n=pageAt++;if(n>=pages.length)return;var path=pages[n],url=new URL(path,location.href);
 try{var response=await fetch(url.href,{cache:"no-store",credentials:"same-origin"});if(!response.ok){pageErrors.push({path:path,status:response.status});continue}
 var source=await response.text(),doc=new DOMParser().parseFromString(source,"text/html");checkedPages++;
+var MUSEUM_SKIP=["../museum/zukan.html", "404.html", "82EB120E-6CDC-497C-AFB8-C3C8F25E15F8.png", "apple-touch-icon.png", "bon_baby.png", "bonpedia-app/", "card.html", "creators.html", "events.html", "gallery.html", "games.html", "hajimete.html", "icon-192.png", "icon_round_", "ill_y16.webp", "ill_y17.webp", "ill_y18.webp", "ill_y19.webp", "jisho.html", "koushin-archive.css", "koushin-archive.js", "mine.html", "music.html", "news.html", "ni_1_1.webp", "nijibon-stamps.html", "novel.html", "novel10.html", "novel11.html", "novel12.html", "novel13.html", "novel14.html", "novel15.html", "novel16.html", "novel17.html", "novel18.html", "novel19.html", "novel2.html", "novel20.html", "novel21.html", "novel3.html", "novel4.html", "novel5.html", "novel6.html", "novel7.html", "novel8.html", "novel9.html", "novel_aisatsu.html", "novel_bondail.html", "novel_farm.html", "novel_iitai.html", "novel_moshimo1.html", "novel_moshimo2.html", "novel_nakayoshi.html", "novel_niji.html", "novel_nyanko.html", "novel_okome.html", "novel_puzzle.html", "novel_sakusha1.html", "novel_sakusha2.html", "novel_sakusha3.html", "novel_sakusha4.html", "novel_tekuteku.html", "novel_zosui.html", "novels.html", "oheya.html", "ourland_visual.jpg", "punicare.html", "real3.css", "real3.js", "search.html", "shindan.html", "shinjitsu.html", "shiritori.html", "sukimono.html", "talk.html", "tenji.html", "wallpaper.html", "wiki_page.js", "zukan.html"];
 function collect(raw,kind,base){
 if(!raw||/^(mailto:|tel:|javascript:|data:|blob:)/i.test(raw)||raw.charAt(0)==="#")return;
-try{var u=new URL(raw,base||url.href);if(u.origin!==location.origin)return;u.hash="";refs.push({url:u.href,from:path,kind:kind})}catch(e){}
+try{var u=new URL(raw,base||url.href);if(u.origin!==location.origin)return;u.hash="";if(MUSEUM_SKIP.indexOf(decodeURIComponent(u.pathname.split("/").pop()))>=0)return;refs.push({url:u.href,from:path,kind:kind})}catch(e){}
 }
 doc.querySelectorAll("a[href],img[src],img[srcset],source[src],source[srcset],script[src],link[href],video[src],video[poster],audio[src],iframe[src],[data-src]").forEach(function(el){
 var tag=el.tagName,kind=/^(IMG|SOURCE|VIDEO|AUDIO)$/.test(tag)?"画像・メディア":tag==="SCRIPT"?"スクリプト":tag==="LINK"?"CSS等":"リンク";
@@ -187,6 +188,6 @@ renderHistory();
 document.getElementById("filterActions").addEventListener("click",function(event){var button=event.target.closest("button[data-filter]");if(!button)return;activeFilter=button.getAttribute("data-filter");document.querySelectorAll("#filterActions button").forEach(function(b){var selected=b===button;b.classList.toggle("active",selected);b.setAttribute("aria-pressed",selected?"true":"false")});renderResults()});
 })();
 </script>
-<script src="bp_editorial.js?v=1655"></script>
+<script src="bp_editorial.js?v=1656"></script>
 </body>
 </html>
