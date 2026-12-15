@@ -267,7 +267,7 @@ var tries=0;(function add(){var row=document.getElementById("bmcopylink");if(!ro
  function fm(v){v=String(v||"").trim();var p=v.split("-");var n=+p[p.length-1];return n>0?"v"+n:""}
  var m=(f==="index.html"||f==="")?document.querySelector('meta[name="site-version"]'):null;
  if(m)sm.textContent=fm(m.content);
- else{try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var n=parseInt(t,10);if(n>0)sm.textContent="v"+n}).catch(function(){})}catch(e){}}
+ try{fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var n=parseInt(t,10);if(n>0)sm.textContent="v"+n}).catch(function(){})}catch(e){}
  /* ひみつ: ロゴの バージョンを 1.5秒いないに 7回 押す */
  var n=0,nt=0,el=null,tm=0;
  sm.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var now=Date.now();n=(now-nt<1500)?n+1:1;nt=now;
