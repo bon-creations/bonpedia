@@ -106,7 +106,7 @@ if ("serviceWorker" in navigator) {
 <script src="bp_reader.js?v=1756"></script>
 <script src="bp_related.js?v=1756"></script>
 <script src="bp_terms.js?v=1756"></script>
-<script src="bp_search.js?v=1756"></script>
+<script src="bp_search.js?v=1756"></script><script src="bp_extra.js?v=1756"></script>
 <script src="bp_speaker.js?v=1756"></script>
 <script>(function(){fetch("bp_koushin.html",{cache:"no-cache"}).then(function(r){return r.text()}).then(function(t){var d=new DOMParser().parseFromString(t,"text/html");var es=[].slice.call(d.querySelectorAll(".entry")).slice(0,5);var ul=document.getElementById("bp-recent-auto");if(!ul||!es.length)return;ul.innerHTML="";es.forEach(function(e){var time=e.querySelector("time"),p=e.querySelector("p"),ver=p&&p.querySelector("b"),txt=p?p.textContent.replace(/\s+/g," ").trim():"";var li=document.createElement("li"),a=document.createElement("a");a.href="bp_koushin.html";a.textContent=(ver?ver.textContent+" ":"")+(time?time.textContent:"");var sp=document.createElement("span");sp.textContent=txt.replace(/^v\d+\s*/,"").slice(0,90);li.appendChild(a);li.appendChild(sp);ul.appendChild(li)})}).catch(function(){})})();</script>
 <script src="bp_diag.js?v=1756"></script><script src="bp_oshi.js?v=1756"></script></body>
