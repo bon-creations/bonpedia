@@ -26,7 +26,7 @@ var isBP=document.body.classList.contains("bpw-on")||document.body.classList.con
 function image(b){return root+b.img}
 function save(id){try{localStorage.setItem("bm-oshis",JSON.stringify([id]));localStorage.setItem("bm-oshi",id);localStorage.setItem("bp-favorite-bon",id);localStorage.removeItem("bm-trial-guide-once")}catch(e){}}
 function openQuiz(){
-if(isBP){location.href=root+"diagnostics.html#oshi";return;}
+if(isBP){location.href=root+"bon-test.html#oshi";return;}
 if(document.getElementById("bonOshiQuizOverlay"))return;
 var ov=document.createElement("div");ov.id="bonOshiQuizOverlay";ov.innerHTML='<section id="bonOshiQuiz" role="dialog" aria-modal="true" aria-labelledby="boqTitle"><button type="button" class="boq-close" aria-label="診断を閉じる">×</button><p class="boq-kicker">BON CREATIONS / 推しボン発見室</p><h2 id="boqTitle">あなたにぴったりのボンを見つけよう！</h2><div class="boq-body"><p>9つの質問で性格や好みを診断するよ。最後は7人の自画像から、直感で好きなボンを選んでね。</p><p>正解・不正解はないから、気楽に答えてね。</p><button type="button" class="boq-result-action boq-start">診断をはじめる</button></div></section>';document.body.appendChild(ov);
 var panel=ov.querySelector("#bonOshiQuiz"),body=panel.querySelector(".boq-body"),focus=document.activeElement,step=0,answers=[],portrait=null;
