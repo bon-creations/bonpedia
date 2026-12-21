@@ -10,7 +10,7 @@ var TH=[
 ['赤いアタシ','ハンドルネームも、ちゃんとあるのよね。アタシのは赤いのよ！'],
 ['ななしボン','ななしは自由。'],
 ['そでかくし','>>7 本名ではなく、ペンネームのようなものですね。……少し恥ずかしいですが、気に入っています。'],
-['町の記者さん','管理人は「さくしゃボン」さんと書いてありますね！'],
+['町の記者さん','管理人は「かんづめボン」さんと書いてありますね！'],
 ['副館長さん','うむ。管理人どのは、いつも静かに見守っておられるのである。'],
 ['おにぎりやさん','>>11 見守ってくれてるんだね〜。ほかほかの気持ちになるよ〜。']]},
 {id:2,t:'おにぎりの具、最終的に何に落ち着く？',tag:'ごはん',p:[
@@ -171,7 +171,7 @@ function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;
 function pad(n){return n<10?'0'+n:''+n}
 var root=document.getElementById('bbs-root');if(!root)return;
 function list(){
- var h='<div style="margin:0 0 12px;padding:10px 14px;border:2px solid #7A2434;border-radius:8px;background:#FFF1F0;line-height:1.8"><b style="color:#7A2434">【お知らせ】</b> 管理人：<b style="color:#2E7D32">さくしゃボン</b> <span style="color:#75634D;font-size:.82em">★ ID:Admin</span><br>ここは、ボンたちの会話を読むための、みる専用の掲示板です。名前はハンドルネーム。なければ「ななしボン」。新機能や小説の話題も、これから増えていきます。</div><ul style="list-style:none;margin:0;padding:0">';
+ var h='<div style="margin:0 0 12px;padding:10px 14px;border:2px solid #7A2434;border-radius:8px;background:#FFF1F0;line-height:1.8"><b style="color:#7A2434">【お知らせ】</b> 管理人：<b style="color:#2E7D32">かんづめボン</b> <span style="color:#75634D;font-size:.82em">★ ID:Sakusha</span><br>ここは、ボンたちの会話を読むための、みる専用の掲示板です。名前はハンドルネーム。なければ「ななしボン」。新機能や小説の話題も、これから増えていきます。</div><ul style="list-style:none;margin:0;padding:0">';
  TH.forEach(function(t){h+='<li style="margin:0 0 8px;padding:8px 12px;border:1px solid #D8C7A3;border-radius:8px;background:#FFF8EA"><a href="#t'+t.id+'" style="color:#2E241C"><b>'+t.id+'. '+esc(t.t)+'</b></a> <span style="color:#75634D;font-size:.85em">('+t.p.length+') #'+esc(t.tag)+'</span></li>'});
  root.innerHTML=h+'</ul>'}
 function show(id){
