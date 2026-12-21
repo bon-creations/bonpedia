@@ -42,7 +42,7 @@ ul{padding-left:1.3em}
 footer{text-align:center;margin-top:20px;font-size:14px}
 @media(max-width:480px){.guide img{width:56px;height:56px}.panel{padding:12px}}
 </style>
-<link rel="stylesheet" href="bonpedia_wp.css?v=1747">
+<link rel="stylesheet" href="bonpedia_wp.css?v=1748">
 </head>
 <body>
 <main>
@@ -188,6 +188,6 @@ renderHistory();
 document.getElementById("filterActions").addEventListener("click",function(event){var button=event.target.closest("button[data-filter]");if(!button)return;activeFilter=button.getAttribute("data-filter");document.querySelectorAll("#filterActions button").forEach(function(b){var selected=b===button;b.classList.toggle("active",selected);b.setAttribute("aria-pressed",selected?"true":"false")});renderResults()});
 })();
 </script>
-<script src="bp_editorial.js?v=1747"></script>
+<script src="bp_editorial.js?v=1748"></script>
 </body>
 </html>
