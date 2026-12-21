@@ -17,6 +17,14 @@
  '<div style="'+cs+'"><b style="color:#7A2434">記事サイコロ</b><div id="bpx-dice" aria-live="polite" style="margin:6px 0;min-height:3.6em">ふると、記事がひとつ出るよ。</div><button type="button" id="bpx-roll" style="padding:6px 12px;min-height:36px;border:1px solid #B07A3C;border-radius:8px;background:#fff;cursor:pointer">🎲 ふる</button></div>';
  anchor.parentNode.insertBefore(box,anchor.nextSibling);
  function show(el,x){el.innerHTML='<a href="'+esc(x[0])+'" style="color:#2E241C"><b>'+esc(x[1])+'</b></a><br><span style="font-size:.92em;color:#75634D">'+esc(cut(x[3],70))+'</span>'}
+
+ var rc=document.createElement('div');rc.style.cssText=cs;
+ rc.innerHTML='<b style="color:#7A2434">最近の更新</b><ul id="bpx-recent" style="margin:6px 0;padding-left:1.2em;font-size:.92em"><li>読み込み中…</li></ul><a href="bp_koushin.html" style="color:#2E241C">更新の履歴を見る</a>';
+ box.appendChild(rc);
+ try{fetch('bp_koushin.html').then(function(r){return r.text()}).then(function(t){
+  var doc=new DOMParser().parseFromString(t,'text/html'),es=[].slice.call(doc.querySelectorAll('article.entry')).slice(0,5),ul=document.getElementById('bpx-recent');
+  ul.innerHTML=es.map(function(e){var tm=e.querySelector('time'),p=e.querySelector('p');return '<li>'+esc((tm?tm.textContent.replace(/^\d+年/,''):'')+' '+cut(p?p.textContent:'',46))+'</li>'}).join('')||'<li>まだありません</li>';
+ }).catch(function(){document.getElementById('bpx-recent').innerHTML='<li>読み込めませんでした</li>'})}catch(e){}
  var t=document.getElementById('bpx-today');show(t,pool[idx]);
  document.getElementById('bpx-next').addEventListener('click',function(){idx=(idx+1+Math.floor(Math.random()*(pool.length-1)))%pool.length;show(t,pool[idx])});
  var dice=document.getElementById('bpx-dice'),busy=false;
