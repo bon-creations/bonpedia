@@ -39,7 +39,7 @@
  if(!hit.length)hit=[TL[(title.length+location.pathname.length)%8]];
  var sec=document.createElement('section');sec.className='bp-thread-link';sec.setAttribute('aria-label','関連スレ');
  sec.style.cssText='margin:16px 0;padding:10px 14px;border:2px dashed #B07A3C;border-radius:10px;background:#FFF8EA;line-height:1.9;font-size:.95em';
- sec.innerHTML='<b style="color:#7A2434">掲示板で話題になっています</b><ul style="margin:6px 0 0;padding-left:1.2em">'+hit.map(function(t){return '<li><a href="bp_bbs.html#t'+t[0]+'" style="color:#2E241C">'+t[1]+'</a></li>'}).join('')+'</ul><a href="bp_bbs.html" style="color:#7A2434;font-size:.9em">掲示板の一覧を見る</a>';
+ sec.innerHTML='<b style="color:#7A2434">ぼんちゃんねるで話題になっています</b><ul style="margin:6px 0 0;padding-left:1.2em">'+hit.map(function(t){return '<li><a href="https://bon-creations.github.io/bon-bbs/#t'+t[0]+'" style="color:#2E241C">'+t[1]+'</a></li>'}).join('')+'</ul><a href="https://bon-creations.github.io/bon-bbs/" style="color:#7A2434;font-size:.9em">ぼんちゃんねるの一覧を見る</a>';
  var pn=document.querySelector('.wp-pn');(pn?pn:art).insertAdjacentElement(pn?'beforebegin':'afterend',sec);
 })();
 (function(){
