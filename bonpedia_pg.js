@@ -47,7 +47,7 @@ if(location.hash==="#note")show("note");else if(location.hash==="#fix")show("fix
 /* 上の タブを 目次みたいに たたんで しまう */
 (function(){var tabs=document.querySelector(".wp-tabs"),art=document.querySelector(".wp-article");if(!tabs)return;
 var d=document.createElement("details"),s=document.createElement("summary");d.className="wp-menu";s.textContent="目次・ノート・修正案";
-tabs.parentNode.insertBefore(d,tabs);d.appendChild(s);d.appendChild(tabs);
+tabs.parentNode.insertBefore(d,tabs);d.appendChild(s);d.appendChild(tabs);var bb=document.createElement("p");bb.className="wp-tocl";bb.innerHTML='<a href="bp_bbs.html" style="color:#7A2434;font-weight:bold">💬 掲示板(ボンたちの会話)</a> ／ <a href="bp_tags.html" style="color:#2E241C">タグ</a> ／ <a href="bp_hyo.html" style="color:#2E241C">一覧表</a>';d.appendChild(bb);
 var hs=art?[].slice.call(art.querySelectorAll("details.wp-fold>summary h3, details.wp-fold>summary h4")):[];
 if(hs.length){var ol=document.createElement("ol");ol.className="wp-toc";
  hs.forEach(function(h,i){h.id=h.id||"wp-h"+i;var li=document.createElement("li"),a=document.createElement("a");a.href="#"+h.id;a.textContent=h.textContent.trim();if(h.tagName==="H4")li.className="l2";
