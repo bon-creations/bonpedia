@@ -164,6 +164,8 @@ var TH=[
 ['そでかくし','>>10 ……ありがとうございます。少しだけ、ありがたいです。'],
 ['町の記者さん','皆さんのご要望、しっかりメモしておきます！']]}
 ];
+var IDS={'赤いアタシ':'PunPunOk','ハッピーアンテナ':'LalalaNi','ころころリス':'HyoeHyoe','おにぎりやさん':'mogUmogU','ひなたぼっこ':'nemuZzzN','そでかくし':'KakushiT','副館長さん':'RainbowU','切手あつめ':'fumiStmp','番台のあねご':'MugiYuge','本のしおり':'shioriBk','早起き駅員':'IchibanH','焼きたて試食係':'AtsuAtsu','おまけ多め':'KorokkeH','心配性さん':'odaiJiOd','やわらか先生':'DrShiro','商店街のおれ':'kabuShop','ハンコまっすぐ':'madoKaHn','町の記者さん':'memoKish','見まわり係':'IjouNasi','ジニーのおじいちゃん':'Will_N','赤ずきん':'CordeliA','金はないけどリッチだぜ':'RichDaze','ディガーの嫁':'RichLove','ディガー見習い':'GinnyDig','鋼':'13seiGus','一人遊び':'HitoriMk','酒場の歌い手':'Isis_musik','めらめら':'MeraMera','置き物':'JittoMoi','野生の勘':'TowaKanX','指図は受けない':'BolsSama'};
+function idOf(n,i,tid){return IDS[n]||hid(n,'t'+tid+'p'+i)}
 function hid(n,t){var h=0,s=t+n;for(var i=0;i<s.length;i++)h=(h*131+s.charCodeAt(i))%1679616;var r=h.toString(36);while(r.length<4)r='0'+r;return r}
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function pad(n){return n<10?'0'+n:''+n}
@@ -178,7 +180,7 @@ function show(id){
  t.p.forEach(function(p,i){
   var min=2+i*3;
   if(p[1]==='#del'){h+='<div id="r'+(i+1)+'" style="margin:0 0 8px;padding:6px 10px;border-bottom:1px dotted #D8C7A3"><b style="color:#7A2434">'+(i+1)+'：</b><span style="color:#999">この発言は削除されました。</span></div>';return}
-  h+='<div id="r'+(i+1)+'" style="margin:0 0 8px;padding:6px 10px;border-bottom:1px dotted #D8C7A3"><b style="color:#7A2434">'+(i+1)+'：</b><b style="color:#2E7D32">'+esc(p[0])+'</b><span style="color:#75634D;font-size:.82em"> 2026/12/22 '+pad(9+Math.floor(min/60))+':'+pad(min%60)+' ID:'+hid(p[0],'t'+t.id)+'</span><br><span style="padding-left:1.6em">'+esc(p[1]).replace(/&gt;&gt;(\d+)/g,'<a href="#r$1" style="color:#2E5BA8">&gt;&gt;$1</a>')+'</span></div>'});
+  h+='<div id="r'+(i+1)+'" style="margin:0 0 8px;padding:6px 10px;border-bottom:1px dotted #D8C7A3"><b style="color:#7A2434">'+(i+1)+'：</b><b style="color:#2E7D32">'+esc(p[0])+'</b><span style="color:#75634D;font-size:.82em"> 2026/12/22 '+pad(9+Math.floor(min/60))+':'+pad(min%60)+' ID:'+idOf(p[0],i,t.id)+'</span><br><span style="padding-left:1.6em">'+esc(p[1]).replace(/&gt;&gt;(\d+)/g,'<a href="#r$1" style="color:#2E5BA8">&gt;&gt;$1</a>')+'</span></div>'});
  root.innerHTML=h+'<p style="margin:10px 0 0;color:#75634D;font-size:.9em">※このスレッドは、みる専用です。</p>'}
 function route(){var m=location.hash.match(/^#t(\d+)$/);if(m)show(m[1]);else if(/^#r\d+$/.test(location.hash)){}else list()}
 window.addEventListener('hashchange',route);route();
