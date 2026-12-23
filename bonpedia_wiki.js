@@ -24,12 +24,12 @@ btn.addEventListener("click",function(){var o=wrap.classList.toggle("open");btn.
 side.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^='#']");if(a&&innerWidth<900){wrap.classList.remove("open");btn.setAttribute("aria-expanded","false")}});
 /* 固定バーの 分だけ アンカーを ずらす */
 var st=document.createElement("style");st.textContent="html{scroll-padding-top:70px}";document.head.appendChild(st);
-/* 7人の ボン: じょうほう ボックス */
+/* 7体の ボン: じょうほう ボックス */
 var D={oko:["おこボン","アタシ","みんなの名前を呼び捨て","10月29日","おにぎり 5こぶん","赤い ボブカット"],niko:["にこボン","わたし","名前+ちゃん(「おこちゃん」)","10月29日","おにぎり 5こぶん","黄色い ボブカット"],hyoe:["ひょえボン","ボン","名前+さん(にこだけ「にこちゃん」)","3月10日","おにぎり 4こぶん","青い ボブカット"],mogu:["もぐボン","うち","名前+っち(ひょえだけ呼び捨て)","10月29日","おにぎり 5こぶん","緑の ボブカット"],nemu:["ねむボン","僕","みんなの名前を呼び捨て","10月29日","おにぎり 5こぶん","紫の ボブカット"],tere:["てれボン","私","名前+さん(ひょえとみのだけ「ちゃん」)","10月29日","おにぎり 5こぶん","ピンクの ボブカット"],niji:["にじボン","我輩","名前+ボン(「ひょえボン」)","9月15日","おにぎり 6こぶん","白い ボブカット"]};
 var L=["一人称","呼び方","誕生日","身長","髪"];
 var s8=document.getElementById("w8");
 if(s8){var sec=s8.closest("section")||s8.parentNode;var h2=s8.closest("h2")||s8;
- var box=document.createElement("aside");box.className="bpw-info";box.setAttribute("aria-label","7人の ボン(情報ボックス)");
+ var box=document.createElement("aside");box.className="bpw-info";box.setAttribute("aria-label","7体の ボン(情報ボックス)");
  var ids=["oko","niko","hyoe","mogu","nemu","tere","niji"];
  function draw(id){var d=D[id];box.querySelector(".ib-h").textContent=d[0];box.querySelector(".ib-img").innerHTML='<img src="icon_round_'+id+'.png" alt="'+d[0]+'" width="96" height="96">';
   var t="";for(var i=0;i<5;i++)t+="<tr><th>"+L[i]+"</th><td>"+d[i+1]+"</td></tr>";box.querySelector("tbody").innerHTML=t;
