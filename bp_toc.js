@@ -37,6 +37,24 @@
  var tx=(title||'')+(art.textContent||'').slice(0,4000);
  var hit=TL.filter(function(t){return t[2].test(tx)}).slice(0,2);
  if(!hit.length)hit=[TL[(title.length+location.pathname.length)%8]];
+ var BBS='https://bon-creations.github.io/bon-bbs/';
+ function score(t){var ws=(t[1].match(/[\u3041-\u3096\u30A1-\u30FF\u4E00-\u9FFF]{2,}/g)||[]).filter(function(w){if(/^[\u3041-\u3096]+$/.test(w)&&w.length<3&&w!=='ぴよ')return false;return !/^(あの|ここ|これ|それ|どこ|なんで|ってのは|ですか)$/.test(w)&&!/^(ボン|ボンたち|ボン界|ボンペディア|お知らせ|新機能|速報|取材中|うわさ|今日|今夜|ふしぎ|仮説|会議|記事|小説|掲示板|みんな|最近|記録)$/.test(w)}),sc=0,seen={};ws.forEach(function(w){if(seen[w])return;seen[w]=1;if((title||'').indexOf(w)>=0)sc+=3;else if(tx.indexOf(w)>=0)sc+=1});return sc}
+ function render(list){
+  var sec=document.createElement('section');sec.className='bp-thread-link';sec.setAttribute('aria-label','関連スレ');
+  sec.style.cssText='margin:16px 0;padding:10px 14px;border:2px dashed #B07A3C;border-radius:10px;background:#FFF8EA;line-height:1.9;font-size:.95em';
+  sec.innerHTML='<b style="color:#7A2434">ぼんちゃんねるで話題になっています</b><ul style="margin:6px 0 0;padding-left:1.2em">'+list.map(function(t){return '<li><a href="'+BBS+'#t'+t[0]+'" style="color:#2E241C">'+t[1]+'</a></li>'}).join('')+'</ul><a href="'+BBS+'" style="color:#7A2434;font-size:.9em">ぼんちゃんねるの一覧を見る</a><a href="'+BBS+'" style="display:block;margin-top:8px"><img src="assets/bonchannel-promo.webp" alt="ぼんちゃんねる ボンたちの声、あつまってます" loading="lazy" style="display:block;width:100%;max-width:420px;height:auto;border-radius:8px;border:1px solid #D8C7A3"></a>';
+  var pn=document.querySelector('.wp-pn');(pn?pn:art).insertAdjacentElement(pn?'beforebegin':'afterend',sec);
+ }
+ var done=false;
+ function go(list){if(done)return;done=true;render(list)}
+ var tm=setTimeout(function(){go(hit)},2500);
+ fetch(BBS+'bbs.js',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(js){
+  var all=[],re=/\{id:(\d+),t:'((?:[^'\\]|\\.)*)',tag:'([^']*)'/g,m;
+  while((m=re.exec(js)))all.push([+m[1],m[2].replace(/\\'/g,"'"),m[3]]);
+  var cand=all.filter(function(t){return !/お知らせ/.test(t[2])}).map(function(t){return {t:t,s:score(t)}}).filter(function(x){return x.s>=3}).sort(function(a,b){return b.s-a.s||b.t[0]-a.t[0]}).slice(0,2).map(function(x){return x.t});
+  clearTimeout(tm);go(cand.length?cand:hit);
+ }).catch(function(){clearTimeout(tm);go(hit)});
+ return;
  var sec=document.createElement('section');sec.className='bp-thread-link';sec.setAttribute('aria-label','関連スレ');
  sec.style.cssText='margin:16px 0;padding:10px 14px;border:2px dashed #B07A3C;border-radius:10px;background:#FFF8EA;line-height:1.9;font-size:.95em';
  sec.innerHTML='<b style="color:#7A2434">ぼんちゃんねるで話題になっています</b><ul style="margin:6px 0 0;padding-left:1.2em">'+hit.map(function(t){return '<li><a href="https://bon-creations.github.io/bon-bbs/#t'+t[0]+'" style="color:#2E241C">'+t[1]+'</a></li>'}).join('')+'</ul><a href="https://bon-creations.github.io/bon-bbs/" style="color:#7A2434;font-size:.9em">ぼんちゃんねるの一覧を見る</a><a href="https://bon-creations.github.io/bon-bbs/" style="display:block;margin-top:8px"><img src="assets/bonchannel-promo.webp" alt="ぼんちゃんねる ボンたちの声、あつまってます" loading="lazy" style="display:block;width:100%;max-width:420px;height:auto;border-radius:8px;border:1px solid #D8C7A3"></a>';
