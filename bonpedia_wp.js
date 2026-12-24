@@ -49,7 +49,7 @@ else if(next){var ns=[next[0]];for(var k=2;k<next.length;k++)ns.push(next[k]);
  wh+='<p>つぎの たんじょうびは '+ns[0][1]+'月'+ns[0][2]+'日(あと'+next[1]+'日)の '+(ns.length>1?'おこ・にこ・もぐ・ねむ・てれの5人':ns[0][0])+'。</p>'}
 wh+='<p class="wp-sm"><a href="zukan.html">ずかん</a>に 7体の 誕生日が 載っている。</p></div>';
 /* 分野から探す */
-var cat='<div class="wp-box wp-ct"><h3>分野から探す</h3><p>'+h2s.map(function(h){return '<a href="#'+h.id+'">'+esc(txt(h.querySelector(".t")))+'</a>'}).join(" ・ ")+'</p></div>';
+var cat='<div class="wp-box wp-ct"><h3>目次</h3><p>'+h2s.map(function(h){return '<a href="#'+h.id+'">'+esc(txt(h.querySelector(".t")))+'</a>'}).join(" ・ ")+'</p></div>';
 /* 最近の更新(koushin から) */
 var rc='<div class="wp-box wp-rc"><h3>最近の更新</h3><p class="wp-rcb">…</p><p class="wp-sm"><a href="koushin.html">すべての 履歴を 見る</a></p></div>';
 mp.innerHTML=intro+'<div class="wp-grid">'+fa+wh+cat+rc+'</div>';
