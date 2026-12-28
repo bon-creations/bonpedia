@@ -12,7 +12,9 @@ addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e});
 function show(){
  if(inApp){msg.textContent="アプリの 中からは ついか できないんだ。Safariか Chromeで この URLを ひらいてね。";
   act.innerHTML='<button type="button" id="bpCopy">URLを コピー</button>';
-  act.firstChild.onclick=function(){try{navigator.clipboard.writeText(URLH).then(function(){msg.textContent="コピーしたよ！ ブラウザに はって ひらいてね。"},function(){msg.textContent=URLH})}catch(e){msg.textContent=URLH}};
+  act.firstChild.onclick=function(){var b=this;function done(ok){if(window.bpCopyFlash)window.bpCopyFlash(b,ok);msg.textContent=ok?"ブラウザに はって ひらいてね。":URLH}
+   function old(){var t=document.createElement("textarea");t.value=URLH;t.setAttribute("readonly","");t.style.cssText="position:fixed;opacity:0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();done(ok)}
+   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(URLH).then(function(){done(true)},old);else old()};
  }else if(dp){msg.textContent="ボタンを おすと、ホームに ついかの かくにんが でるよ。";
   act.innerHTML='<button type="button" id="bpGo">ホームに ついか</button>';
   act.firstChild.onclick=function(){dp.prompt();dp=null;sel.hidden=true};

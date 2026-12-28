@@ -126,7 +126,7 @@ html[data-bm-oyasumi] details.wp-menu{background:rgba(255,255,255,.06);border-co
 /* サイト共通ボタンを 目次メニューの 中へ */
 details.wp-menu #bmcopylink{position:static!important;background:none!important;padding:4px 0!important;justify-content:flex-start!important;flex-wrap:wrap;z-index:auto!important}
 details.wp-menu #topTabs{position:static!important;margin:6px 0 4px!important;z-index:auto!important}
-details.wp-menu #bmcopylink button{min-height:40px}
+details.wp-menu #bmcopylink button{min-height:44px}
 
 /* v1156: 題名の 折り返しを やさしく */
 .bpw-main h1,header#top h1{word-break:auto-phrase;overflow-wrap:anywhere;line-break:strict}

@@ -65,6 +65,24 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 try{if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}catch(e){}
 })();
 
+/* コピーした あとの おしらせ(ボタンの文字を 1.8秒だけ 変える＋下に 読み上げつきの 表示) */
+(function(){
+var toast,tt;
+function box(){if(toast)return toast;toast=document.createElement("div");toast.id="bp-copy-toast";toast.setAttribute("role","status");toast.setAttribute("aria-live","polite");
+var st=document.createElement("style");st.textContent="#bp-copy-toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 68px);transform:translateX(-50%);z-index:2147483647;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:10px 18px;border:2px solid #55602A;border-radius:999px;background:#FFF8EA;color:#2E241C;font:700 15px/1.5 system-ui,sans-serif;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.22);pointer-events:none}#bp-copy-toast:empty{opacity:0;border:0;padding:0}";
+document.head.appendChild(st);document.body.appendChild(toast);return toast}
+if(document.body)box();else document.addEventListener("DOMContentLoaded",box);
+window.bpCopyFlash=function(b,ok){var t=ok?"コピーしたよ！":"コピーできなかったよ";
+if(!b._bpOrig)b._bpOrig={h:b.innerHTML,c:b.style.cssText};clearTimeout(b._bpTimer);
+var css=[["width","auto"],["min-width","44px"],["min-height","44px"],["padding","0 12px"],["border-radius","999px"],["font-size","13px"],["font-weight","700"],["white-space","nowrap"]];
+if(b.id==="bp-copy-link"){/* 上のバーは 隣のボタンが ずれないように、重ねて 出す */
+b.textContent="";b.style.position="relative";var p=document.createElement("span");p.textContent=t;p.style.cssText="position:absolute;left:-2px;top:-2px;z-index:30;display:flex;align-items:center;box-sizing:border-box;height:44px;padding:0 14px;border:2px solid #2F5238;border-radius:999px;background:#FFF8EA;color:#2F5238;font:700 13px/1 sans-serif;white-space:nowrap";b.appendChild(p)}
+else{b.textContent=t;css.forEach(function(p){b.style.setProperty(p[0],p[1],"important")})}
+box().textContent=t;clearTimeout(tt);
+b._bpTimer=setTimeout(function(){b.innerHTML=b._bpOrig.h;b.style.cssText=b._bpOrig.c;b._bpOrig=null},1800);
+tt=setTimeout(function(){toast.textContent=""},1800)};
+})();
+
 /* 全ページの上部に「リンクをコピー」。今のページの アドレスを コピーする */
 (function(){
 function init(){
@@ -74,9 +92,8 @@ row.style.cssText="display:flex;justify-content:flex-end;align-items:center;gap:
 var b=document.createElement("button");b.type="button";b.innerHTML=bmIco("link")+" リンクをコピー";
 b.setAttribute("aria-label","このページのリンクをコピー");
 b.style.cssText="min-height:44px;padding:0 14px;border-radius:999px;border:2px solid var(--ink,#2E241C);background:var(--card,#FFF8EA);color:var(--ink,#2E241C);font:700 14px/1 sans-serif;cursor:pointer;box-shadow:0 2px 0 rgba(46,36,28,.25)";
-var msg=document.createElement("span");msg.setAttribute("role","status");msg.style.cssText="font-size:13px;color:var(--ink,#2E241C)";
 function url(){var u=location.href.replace(/([?&])btn=1(&|$)/,function(m,a,c){return c?a:""}).replace(/[?&]$/,"");return u}
-function done(ok){msg.textContent=ok?"コピーしたよ！":"コピーできなかったぞ";b.innerHTML=ok?bmIco("check")+" コピーしたよ":bmIco("link")+" リンクをコピー";setTimeout(function(){msg.textContent="";b.innerHTML=bmIco("link")+" リンクをコピー"},2200)}
+function done(ok){window.bpCopyFlash(b,ok)}
 function fallback(t){try{var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,t.length);var ok=document.execCommand("copy");document.body.removeChild(ta);done(ok)}catch(e){done(false)}}
 b.addEventListener("click",function(){var t=url();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true)},function(){fallback(t)})}else fallback(t)});
 var gb=document.createElement("button");gb.type="button";gb.id="bmgear";gb.innerHTML=bmIco("gear");gb.setAttribute("aria-label","せってい(BGM・見やすさ・いろ)");gb.setAttribute("aria-expanded","false");
@@ -93,7 +110,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!pn.hidden)
 document.body.appendChild(pn);
 var sl=document.createElement("a");sl.href="search.html";sl.setAttribute("aria-label","さがす");sl.innerHTML=bmIco("search");sl.style.cssText="min-width:44px;min-height:44px;padding:0;border-radius:50%;border:2px solid var(--ink,#2E241C);background:var(--card,#FFF8EA);color:var(--ink,#2E241C);font:700 22px/1 sans-serif;cursor:pointer;box-shadow:0 2px 0 rgba(46,36,28,.25);display:inline-flex;align-items:center;justify-content:center;text-decoration:none";
 var rc=document.createElement("a");rc.href="mine.html";rc.setAttribute("aria-label","じぶんの きろく");rc.innerHTML=bmIco("book");rc.style.cssText="min-width:44px;min-height:44px;padding:0;border-radius:50%;border:2px solid var(--ink,#2E241C);background:var(--card,#FFF8EA);color:var(--ink,#2E241C);font:700 22px/1 sans-serif;cursor:pointer;box-shadow:0 2px 0 rgba(46,36,28,.25);display:inline-flex;align-items:center;justify-content:center;text-decoration:none";
-row.appendChild(msg);row.appendChild(b);if(!/search\.html$/.test(location.pathname))row.appendChild(sl);if(!/mine\.html$/.test(location.pathname))row.appendChild(rc);row.appendChild(gb);
+row.appendChild(b);if(!/search\.html$/.test(location.pathname))row.appendChild(sl);if(!/mine\.html$/.test(location.pathname))row.appendChild(rc);row.appendChild(gb);
 document.body.insertBefore(row,document.body.firstChild);var spc=document.createElement("div");spc.setAttribute("aria-hidden","true");row.parentNode.insertBefore(spc,row.nextSibling);
 function place(){var lb=document.querySelector("[data-bmsb]"),bar=lb&&lb.parentNode,h=bar&&bar!==row?bar.offsetHeight:0;row.style.top=h+"px";spc.style.height=row.offsetHeight+"px"}
 place();[200,600,1500].forEach(function(t){setTimeout(place,t)});window.addEventListener("resize",place);
@@ -257,7 +274,7 @@ setTimeout(go,900)})();
 var f=(location.pathname.split("/").pop()||"index.html").toLowerCase();
 var st=document.createElement("style");
 st.textContent='#bmlogo{display:flex;flex-direction:column;align-items:center;justify-content:center;margin-right:auto;flex:none;text-decoration:none;color:#7a6a58;min-width:44px;min-height:44px}#bmlogo img{width:34px;height:34px;display:block;border-radius:50%}#bmlogo small{font:700 9px/1.1 sans-serif;letter-spacing:.03em;min-height:10px;margin-top:1px}'
-+'@media(max-width:430px){#bmcopylink button[aria-label="このページのリンクをコピー"]:not(#bmgear):not(#bmx){font-size:0!important;width:40px;min-width:40px!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center}#bmcopylink button[aria-label="このページのリンクをコピー"]:not(#bmgear):not(#bmx) svg{width:22px!important;height:22px!important}}';
++'@media(max-width:430px){#bmcopylink button[aria-label="このページのリンクをコピー"]:not(#bmgear):not(#bmx){font-size:0!important;width:44px;min-width:44px!important;min-height:44px!important;padding:0!important;display:inline-flex!important;align-items:center;justify-content:center}#bmcopylink button[aria-label="このページのリンクをコピー"]:not(#bmgear):not(#bmx) svg{width:22px!important;height:22px!important}}';
 document.head.appendChild(st);
 var tries=0;(function add(){var row=document.getElementById("bmcopylink");if(!row){if(tries++<60)setTimeout(add,100);return}
  if(document.getElementById("bmlogo"))return;
