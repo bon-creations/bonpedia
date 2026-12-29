@@ -2,7 +2,7 @@
 html.bonfu body{background-color:#EFE3CB!important;background-image:radial-gradient(rgba(138,90,46,.16) 1px,transparent 1.5px)!important;background-size:14px 14px!important}
 html.bonfu main{background:transparent!important;border:0!important;box-shadow:none!important}
 html.bonfu .corner{display:none!important}
-html.bonfu .bpw-main{background:#FFFDF4 repeating-linear-gradient(transparent 0 31px,#D5E3EF 31px 32px)!important;border:0!important;border-radius:6px 16px 16px 6px!important;box-shadow:0 4px 12px rgba(80,50,20,.25)!important;padding:18px 14px 24px 34px!important;position:relative}
+html.bonfu .bpw-main{background:#FFFDF4!important;border:0!important;border-radius:6px 16px 16px 6px!important;box-shadow:0 4px 12px rgba(80,50,20,.25)!important;padding:18px 14px 24px 34px!important;position:relative}
 html.bonfu .bpw-main::before{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:14px;background:radial-gradient(circle,#EFE3CB 0 5px,#B59A72 5px 6px,transparent 7px) 0 0/14px 34px;pointer-events:none}
 html.bonfu .bpw-main,html.bonfu .bpw-main p,html.bonfu .bpw-main li{font-family:"Yomogi","Zen Kurenaido",cursive!important}
 html.bonfu .bpw-main p,html.bonfu .bpw-main li{color:#3E2F22!important;line-height:32px!important}
@@ -31,7 +31,7 @@ html.bonfu .bpw-bar .back,html.bonfu .bpw-bar .menu{color:#3E2410!important;bord
 .bf-switchrow{text-align:center;width:100%;flex-basis:100%;grid-column:1/-1}
 /* 暗い画面 */
 html.bonfu[data-bm-theme="dark"] body{background-color:#1F1A14!important;background-image:none!important}
-html.bonfu[data-bm-theme="dark"] .bpw-main{background:#2A241C repeating-linear-gradient(transparent 0 31px,#3A4450 31px 32px)!important}
+html.bonfu[data-bm-theme="dark"] .bpw-main{background:#2A241C!important}
 html.bonfu[data-bm-theme="dark"] .bpw-main p,html.bonfu[data-bm-theme="dark"] .bpw-main li,html.bonfu[data-bm-theme="dark"] .bpw-main h3.wp-mh{color:#F4E7D2!important}
 html.bonfu[data-bm-theme="dark"] .bpw-main h1,html.bonfu[data-bm-theme="dark"] .bp-aside{color:#3E2F22!important}
 html.bonfu[data-bm-theme="dark"] .bpw-bar{filter:brightness(.7)}
@@ -42,3 +42,10 @@ html.bonfu[data-bm-theme="dark"] .bpw-bar{filter:brightness(.7)}
 .bf-fusen{display:none}
 html.bonfu .bf-fusen{display:block;width:max-content;max-width:82%;margin:10px 4px 6px auto;padding:8px 14px;font-size:15px;line-height:1.6;color:#3E2F22;background:#E5E0F8;box-shadow:2px 4px 8px rgba(0,0,0,.18);transform:rotate(1.4deg)}
 .bf-fusen b{display:block;font-size:11px;opacity:.7}
+
+/* 罫線は、本文の行ごとに引く(文字と線がずれないように) */
+html.bonfu .wp-article p,html.bonfu .wp-article li{line-height:32px!important;padding-top:0!important;padding-bottom:0!important;background-image:repeating-linear-gradient(transparent 0 31px,#D5E3EF 31px 32px);background-origin:content-box;background-clip:content-box}
+html.bonfu .wp-article li li,html.bonfu .wp-article li p{background-image:none}
+html.bonfu .wp-article p *,html.bonfu .wp-article li *:not(ul):not(ol):not(li){line-height:inherit}
+html.bonfu .wp-article p.wp-from,html.bonfu .wp-article .bp-aside{background-image:none}
+html.bonfu[data-bm-theme="dark"] .wp-article p,html.bonfu[data-bm-theme="dark"] .wp-article li{background-image:repeating-linear-gradient(transparent 0 31px,#3A4450 31px 32px)}

@@ -368,11 +368,11 @@ if(document.readyState!=='loading')init();else document.addEventListener('DOMCon
 /* ボン風(図鑑ノート)と元ネタ風(百科事典)の切りかえ。最初は元ネタ風 */
 (function(){var K="bpStyle",R=document.documentElement,on=false;try{on=localStorage.getItem(K)==="bon"}catch(e){}
 if(on)R.classList.add("bonfu");
-var l=document.createElement("link");l.rel="stylesheet";l.href="bp_bonfu.css?v=1763";(document.head||R).appendChild(l);
+var l=document.createElement("link");l.rel="stylesheet";l.href="bp_bonfu.css?v=1767";(document.head||R).appendChild(l);
 function ready(){var h=document.querySelectorAll(".bpw-main h3.wp-mh");for(var i=0;i<h.length;i++)h[i].classList.add("bf"+(i%7));
 /* 付箋「〇〇が お手伝いしたよ」。ガタリさんが選んだ記事だけ(ファイル名:担当)。
    分類の担当: ボンについて・一生=ひょえ/からだ・自然=ねむ/暮らし=もぐ/地理・娯楽=おこ/音楽・国際=にこ/歴史=てれ/科学・Bonpedia=にじ */
-var MEMO={"bp_w1.html":"ひょえ","bp_w8.html":"ひょえ","bp_w20.html":"ひょえ","bp_g1-puni.html":"ひょえ","bp_g3-bon.html":"ひょえ","bp_g3-piyo.html":"ひょえ"},who=MEMO[location.pathname.split("/").pop()];
+var MEMO={"bp_g2-life.html":"ひょえ","bp_w2.html":"ひょえ","bp_w13.html":"ひょえ","bp_g3-okurumi.html":"ひょえ","bp_w1.html":"ひょえ","bp_w8.html":"ひょえ","bp_w20.html":"ひょえ","bp_g1-puni.html":"ひょえ","bp_g3-bon.html":"ひょえ","bp_g3-piyo.html":"ひょえ"},who=MEMO[location.pathname.split("/").pop()];
 var at0=h.length?(h[0].closest("details")||h[0]):(document.querySelector(".wp-article")||{}).firstChild;
 if(who&&at0){var at=at0,f=document.createElement("div"),C={"ひょえ":"#CFE1FA","おこ":"#FFD0C8","にこ":"#FFF0A0","もぐ":"#D5F0C8","ねむ":"#E5D8F8","てれ":"#FFD6E8","にじ":"#E5E0F8"};f.className="bf-fusen";f.style.background=C[who];f.innerHTML="<b>"+who+"の メモ</b>お手伝いしたよ";at.parentNode.insertBefore(f,at)}
 var b=document.createElement("button");b.type="button";b.className="bf-switch";
