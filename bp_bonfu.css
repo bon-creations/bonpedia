@@ -35,3 +35,5 @@ html.bonfu[data-bm-theme="dark"] .bpw-main{background:#2A241C repeating-linear-g
 html.bonfu[data-bm-theme="dark"] .bpw-main p,html.bonfu[data-bm-theme="dark"] .bpw-main li,html.bonfu[data-bm-theme="dark"] .bpw-main h3.wp-mh{color:#F4E7D2!important}
 html.bonfu[data-bm-theme="dark"] .bpw-main h1,html.bonfu[data-bm-theme="dark"] .bp-aside{color:#3E2F22!important}
 html.bonfu[data-bm-theme="dark"] .bpw-bar{filter:brightness(.7)}
+/* 切りかえボタンは目立つ黄色で */
+.bf-switch{font-size:15px!important;min-height:44px;padding:8px 18px;border:2px solid #722F37!important;background:#FFE58A!important;color:#5a2a10!important;box-shadow:0 2px 0 #722F37}
