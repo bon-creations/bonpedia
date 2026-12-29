@@ -364,3 +364,16 @@ function conv(root){if(!root)return;var w=document.createTreeWalker(root,NodeFil
 var q=false;function run(){if(q)return;q=true;setTimeout(function(){q=false;conv(document.body)},60)}
 function init(){conv(document.body);try{new MutationObserver(run).observe(document.body,{childList:true,subtree:true})}catch(e){}}
 if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init)})();
+
+/* ボン風(図鑑ノート)と元ネタ風(百科事典)の切りかえ。最初はボン風 */
+(function(){var K="bpStyle",R=document.documentElement,on=true;try{on=localStorage.getItem(K)!=="moto"}catch(e){}
+if(on)R.classList.add("bonfu");
+var l=document.createElement("link");l.rel="stylesheet";l.href="bp_bonfu.css?v=1760";(document.head||R).appendChild(l);
+function ready(){var h=document.querySelectorAll(".bpw-main h3.wp-mh");for(var i=0;i<h.length;i++)h[i].classList.add("bf"+(i%7));
+var b=document.createElement("button");b.type="button";b.className="bf-switch";
+function label(){b.textContent=R.classList.contains("bonfu")?"📖 元ネタ風にする":"📒 ボン風にする"}
+b.addEventListener("click",function(){var v=R.classList.toggle("bonfu");try{localStorage.setItem(K,v?"bon":"moto")}catch(e){}label()});label();
+var row=document.createElement("div");row.className="bf-switchrow";row.appendChild(b);
+var bar=document.querySelector(".bpw-bar"),m=document.querySelector("main")||document.body;
+if(bar&&bar.parentNode)bar.parentNode.insertBefore(row,bar.nextSibling);else m.insertBefore(row,m.firstChild)}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(ready,0)});else setTimeout(ready,0)})();

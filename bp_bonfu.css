@@ -1,0 +1,37 @@
+/* ボン風(手作りの図鑑ノート)。html.bonfu のときだけ効く */
+html.bonfu body{background-color:#EFE3CB!important;background-image:radial-gradient(rgba(138,90,46,.16) 1px,transparent 1.5px)!important;background-size:14px 14px!important}
+html.bonfu main{background:transparent!important;border:0!important;box-shadow:none!important}
+html.bonfu .corner{display:none!important}
+html.bonfu .bpw-main{background:#FFFDF4 repeating-linear-gradient(transparent 0 31px,#D5E3EF 31px 32px)!important;border:0!important;border-radius:6px 16px 16px 6px!important;box-shadow:0 4px 12px rgba(80,50,20,.25)!important;padding:18px 14px 24px 34px!important;position:relative}
+html.bonfu .bpw-main::before{content:"";position:absolute;left:8px;top:14px;bottom:14px;width:14px;background:radial-gradient(circle,#EFE3CB 0 5px,#B59A72 5px 6px,transparent 7px) 0 0/14px 34px;pointer-events:none}
+html.bonfu .bpw-main,html.bonfu .bpw-main p,html.bonfu .bpw-main li{font-family:"Yomogi","Zen Kurenaido",cursive!important}
+html.bonfu .bpw-main p,html.bonfu .bpw-main li{color:#3E2F22!important;line-height:32px!important}
+html.bonfu .bpw-main h1{display:inline-block;background:#fff!important;color:#3E2F22!important;padding:6px 18px;border:2px solid #7A5A3A!important;border-radius:14px 6px 16px 8px;box-shadow:3px 3px 0 #D9B98A;transform:rotate(-1.2deg);font-family:"Yomogi",cursive!important}
+/* マスキングテープの見出し(色はじゅんばん) */
+html.bonfu .bpw-main h3.wp-mh{--tp:rgba(150,190,240,.7);position:relative;display:inline-block;min-width:70%;border:0!important;background:var(--tp)!important;padding:6px 58px 6px 22px!important;margin:18px 0 10px!important;transform:rotate(-1.2deg);font-family:"Yomogi",cursive!important;color:#3E2F22!important}
+html.bonfu .bpw-main h3.wp-mh.bf1{--tp:rgba(244,160,150,.7);transform:rotate(1deg)}
+html.bonfu .bpw-main h3.wp-mh.bf2{--tp:rgba(250,214,110,.8)}
+html.bonfu .bpw-main h3.wp-mh.bf3{--tp:rgba(160,212,165,.8);transform:rotate(1deg)}
+html.bonfu .bpw-main h3.wp-mh.bf4{--tp:rgba(198,172,232,.75)}
+html.bonfu .bpw-main h3.wp-mh.bf5{--tp:rgba(246,178,208,.75);transform:rotate(1deg)}
+html.bonfu .bpw-main h3.wp-mh.bf6{--tp:linear-gradient(90deg,rgba(244,160,150,.65),rgba(250,214,110,.7),rgba(160,212,165,.7),rgba(150,190,240,.65),rgba(198,172,232,.65))}
+/* ボンのシール */
+html.bonfu .bpw-main h3.wp-mh::after{content:"";position:absolute;right:6px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:3px solid #fff;box-shadow:1px 2px 5px rgba(0,0,0,.25);background:#fff url(icon_round_hyoe.png) center/cover;transform:rotate(9deg)}
+html.bonfu .bpw-main h3.bf1::after{background-image:url(icon_round_oko.png)}
+html.bonfu .bpw-main h3.bf2::after{background-image:url(icon_round_niko.png)}
+html.bonfu .bpw-main h3.bf3::after{background-image:url(icon_round_mogu.png)}
+html.bonfu .bpw-main h3.bf4::after{background-image:url(icon_round_nemu.png)}
+html.bonfu .bpw-main h3.bf5::after{background-image:url(icon_round_tere.png)}
+html.bonfu .bpw-main h3.bf6::after{background-image:url(icon_round_niji.png)}
+html.bonfu .bpw-main .bp-aside{display:block;background:#FFF3A8!important;color:#3E2F22!important;padding:8px 12px;margin:12px 4px;box-shadow:2px 4px 8px rgba(0,0,0,.15);transform:rotate(1deg);line-height:1.7}
+/* 上の帯: ノートの表紙 */
+html.bonfu .bpw-bar{position:relative;background:#C99B63 repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 6px,transparent 6px 12px)!important;border:2px solid #8A5A2E!important;border-radius:8px 18px 18px 8px!important;box-shadow:inset 0 0 0 5px #C99B63,inset 0 0 0 7px rgba(255,248,230,.85),0 4px 8px rgba(80,50,20,.3)!important}
+html.bonfu .bpw-bar .back,html.bonfu .bpw-bar .menu{color:#3E2410!important;border-color:#6B4424!important;font-weight:700}
+.bf-switch{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;margin:6px auto;border:2px dashed #8A5A2E;border-radius:999px;background:#FFF8EA;color:#5A3A1A;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.bf-switchrow{text-align:center;width:100%;flex-basis:100%;grid-column:1/-1}
+/* 暗い画面 */
+html.bonfu[data-bm-theme="dark"] body{background-color:#1F1A14!important;background-image:none!important}
+html.bonfu[data-bm-theme="dark"] .bpw-main{background:#2A241C repeating-linear-gradient(transparent 0 31px,#3A4450 31px 32px)!important}
+html.bonfu[data-bm-theme="dark"] .bpw-main p,html.bonfu[data-bm-theme="dark"] .bpw-main li,html.bonfu[data-bm-theme="dark"] .bpw-main h3.wp-mh{color:#F4E7D2!important}
+html.bonfu[data-bm-theme="dark"] .bpw-main h1,html.bonfu[data-bm-theme="dark"] .bp-aside{color:#3E2F22!important}
+html.bonfu[data-bm-theme="dark"] .bpw-bar{filter:brightness(.7)}
