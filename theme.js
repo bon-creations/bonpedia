@@ -372,8 +372,9 @@ var l=document.createElement("link");l.rel="stylesheet";l.href="bp_bonfu.css?v=1
 function ready(){var h=document.querySelectorAll(".bpw-main h3.wp-mh");for(var i=0;i<h.length;i++)h[i].classList.add("bf"+(i%7));
 /* 付箋「〇〇が お手伝いしたよ」。ガタリさんが選んだ記事だけ(ファイル名:担当)。
    分類の担当: ボンについて・一生=ひょえ/からだ・自然=ねむ/暮らし=もぐ/地理・娯楽=おこ/音楽・国際=にこ/歴史=てれ/科学・Bonpedia=にじ */
-var MEMO={},who=MEMO[location.pathname.split("/").pop()];
-if(who&&h.length){var at=h[0].closest("details")||h[0],f=document.createElement("div"),C={"ひょえ":"#CFE1FA","おこ":"#FFD0C8","にこ":"#FFF0A0","もぐ":"#D5F0C8","ねむ":"#E5D8F8","てれ":"#FFD6E8","にじ":"#E5E0F8"};f.className="bf-fusen";f.style.background=C[who];f.innerHTML="<b>"+who+"の メモ</b>お手伝いしたよ";at.parentNode.insertBefore(f,at)}
+var MEMO={"bp_g3-bon.html":"ひょえ","bp_g3-piyo.html":"ひょえ"},who=MEMO[location.pathname.split("/").pop()];
+var at0=h.length?(h[0].closest("details")||h[0]):(document.querySelector(".wp-article")||{}).firstChild;
+if(who&&at0){var at=at0,f=document.createElement("div"),C={"ひょえ":"#CFE1FA","おこ":"#FFD0C8","にこ":"#FFF0A0","もぐ":"#D5F0C8","ねむ":"#E5D8F8","てれ":"#FFD6E8","にじ":"#E5E0F8"};f.className="bf-fusen";f.style.background=C[who];f.innerHTML="<b>"+who+"の メモ</b>お手伝いしたよ";at.parentNode.insertBefore(f,at)}
 var b=document.createElement("button");b.type="button";b.className="bf-switch";
 function label(){b.textContent=R.classList.contains("bonfu")?"📖 元ネタ風にする":"📒 ボン風にする"}
 b.addEventListener("click",function(){var v=R.classList.toggle("bonfu");try{localStorage.setItem(K,v?"bon":"moto")}catch(e){}label()});label();
