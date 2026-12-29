@@ -19,3 +19,28 @@ function init(){if(page()==="bonpedia.html"){renderShelf();return}if(/^bp_.*\.ht
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 window.addEventListener("storage",function(e){if(e.key===F||e.key===R)renderShelf()});
 })();
+/* 読みかけの 記事は、つづきから 読めるように する(この端末だけに 保存) */
+(function(){try{
+var file=location.pathname.split("/").pop()||"";
+if(!/^bp_.*\.html$/.test(file)||file==="bp_koushin.html")return;
+var K="bp-reader-pos",all={};try{all=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+var saved=all[file],timer=0,moved=false;
+function max(){return document.documentElement.scrollHeight-innerHeight}
+function save(){try{var m=max(),r=m>0?scrollY/m:0;try{all=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+if(r>0.12&&r<0.92)all[file]={r:r,t:Date.now()};else delete all[file];
+var ks=Object.keys(all).sort(function(a,b){return all[b].t-all[a].t});ks.slice(60).forEach(function(k){delete all[k]});
+localStorage.setItem(K,JSON.stringify(all))}catch(e){}}
+function start(){
+ addEventListener("scroll",function(){moved=true;clearTimeout(timer);timer=setTimeout(save,400)},{passive:true});
+ addEventListener("pagehide",function(){if(moved)save()});
+ if(!saved||location.hash||scrollY>100||document.getElementById("bmNotice"))return;
+ var b=document.createElement("button");b.type="button";b.id="bp-resume";b.textContent="📖 前に読んだところから読む";
+ b.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));z-index:99991;white-space:nowrap;padding:11px 18px;border:2px solid #7A2434;border-radius:24px;background:#FFF8EA;color:#7A2434;font:bold 14px/1.3 system-ui,sans-serif;box-shadow:0 3px 12px #0003";
+ b.addEventListener("click",function(){
+  [].forEach.call(document.querySelectorAll(".wp-article details"),function(d){d.open=true});
+  scrollTo(0,max()*saved.r);b.remove()});
+ document.body.appendChild(b);
+ setTimeout(function(){b.remove()},12000);
+}
+var go=function(){setTimeout(start,700)};if(document.readyState==="complete")go();else addEventListener("load",go);
+}catch(e){}})();
