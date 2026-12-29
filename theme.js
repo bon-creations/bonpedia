@@ -368,8 +368,9 @@ if(document.readyState!=='loading')init();else document.addEventListener('DOMCon
 /* ボン風(図鑑ノート)と元ネタ風(百科事典)の切りかえ。最初は元ネタ風 */
 (function(){var K="bpStyle",R=document.documentElement,on=false;try{on=localStorage.getItem(K)==="bon"}catch(e){}
 if(on)R.classList.add("bonfu");
-var l=document.createElement("link");l.rel="stylesheet";l.href="bp_bonfu.css?v=1762";(document.head||R).appendChild(l);
+var l=document.createElement("link");l.rel="stylesheet";l.href="bp_bonfu.css?v=1763";(document.head||R).appendChild(l);
 function ready(){var h=document.querySelectorAll(".bpw-main h3.wp-mh");for(var i=0;i<h.length;i++)h[i].classList.add("bf"+(i%7));
+if(h.length){var at=h[0].closest("details")||h[0],f=document.createElement("div");f.className="bf-fusen";f.innerHTML="<b>にじの メモ</b>我輩が 監修したのである";at.parentNode.insertBefore(f,at)}
 var b=document.createElement("button");b.type="button";b.className="bf-switch";
 function label(){b.textContent=R.classList.contains("bonfu")?"📖 元ネタ風にする":"📒 ボン風にする"}
 b.addEventListener("click",function(){var v=R.classList.toggle("bonfu");try{localStorage.setItem(K,v?"bon":"moto")}catch(e){}label()});label();
