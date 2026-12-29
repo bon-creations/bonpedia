@@ -86,3 +86,17 @@ if(ob){OB.forEach(function(x){var b=document.createElement("button"),on=oc===x[0
 b.addEventListener("click",function(){try{if(x[0]){localStorage.setItem("bm-oshi",x[0]);localStorage.setItem("bm-oshis",JSON.stringify([x[0]]))}else{localStorage.removeItem("bm-oshi");localStorage.removeItem("bm-oshis")}}catch(e){}location.reload()});ob.appendChild(b)})}
 if(ob){var hp=document.createElement("p");hp.style.cssText="margin:10px 0 0;font-size:14px;line-height:1.7";hp.textContent="※ えらんだボンは、ときどき 画面を 走り抜けるよ。いまは ひょえボンと おこボンと にこボンだけ。ほかの子も……どこかで こっそり 走る れんしゅうを しているらしい。";ob.parentNode.appendChild(hp)}
 })();
+
+/* ボンペディアだけの小ネタ: 夜の編集部 / 「ボーン」で検索 */
+(function(){
+var f=location.pathname.split("/").pop()||"index.html";
+if(!/^(bp_|bonpedia|index\.html)/.test(f))return;
+var h=new Date().getHours();
+if(h>=22||h<5){var n=document.createElement("div");n.textContent="編集部は寝ています。記事は起きています";n.style.cssText="padding:6px 10px;text-align:center;font-size:13px;line-height:1.6;background:#2E241C;color:#FFF6E3";document.body.insertBefore(n,document.body.firstChild)}
+var last=0;
+document.addEventListener("input",function(e){var t=e.target;if(!t||t.tagName!=="INPUT"||t.value.indexOf("ボーン")<0||Date.now()-last<4000)return;last=Date.now();
+var m=document.createElement("div");m.setAttribute("role","status");m.textContent="ごはんの時間ですか？";m.style.cssText="position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:9999;padding:14px 20px;border:2px solid #2E241C;border-radius:16px;background:#FFF8EA;color:#2E241C;font:700 16px/1.6 sans-serif;white-space:nowrap";document.body.appendChild(m);setTimeout(function(){m.remove()},3500);
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+for(var i=0;i<24;i++){var o=document.createElement("span");o.textContent="🍙";o.setAttribute("aria-hidden","true");o.style.cssText="position:fixed;top:-40px;left:"+Math.random()*92+"vw;z-index:9998;font-size:"+(20+Math.random()*16)+"px;pointer-events:none";document.body.appendChild(o);
+o.animate([{transform:"translateY(0) rotate(0)"},{transform:"translateY("+(innerHeight+80)+"px) rotate(360deg)"}],{duration:1800+Math.random()*1400,delay:Math.random()*700,fill:"forwards"}).onfinish=(function(x){return function(){x.remove()}})(o)}});
+})();
