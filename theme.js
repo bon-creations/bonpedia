@@ -365,8 +365,8 @@ var q=false;function run(){if(q)return;q=true;setTimeout(function(){q=false;conv
 function init(){conv(document.body);try{new MutationObserver(run).observe(document.body,{childList:true,subtree:true})}catch(e){}}
 if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init)})();
 
-/* ボン風(図鑑ノート)と元ネタ風(百科事典)の切りかえ。最初はボン風 */
-(function(){var K="bpStyle",R=document.documentElement,on=true;try{on=localStorage.getItem(K)!=="moto"}catch(e){}
+/* ボン風(図鑑ノート)と元ネタ風(百科事典)の切りかえ。最初は元ネタ風 */
+(function(){var K="bpStyle",R=document.documentElement,on=false;try{on=localStorage.getItem(K)==="bon"}catch(e){}
 if(on)R.classList.add("bonfu");
 var l=document.createElement("link");l.rel="stylesheet";l.href="bp_bonfu.css?v=1760";(document.head||R).appendChild(l);
 function ready(){var h=document.querySelectorAll(".bpw-main h3.wp-mh");for(var i=0;i<h.length;i++)h[i].classList.add("bf"+(i%7));
