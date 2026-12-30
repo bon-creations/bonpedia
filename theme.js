@@ -371,7 +371,7 @@ var MEMO={"bp_g7-sakusha.html":"にじ","bp_g3-kankyo.html":"みんな","bp_w14-
 var at0=h.length?(h[0].closest("details")||h[0]):((document.querySelector(".wp-article")||{}).firstChild||document.querySelector(".bpw-main h2,.bpw-main h3")||document.querySelector("body>h2"));
 if(who&&at0){var at=at0,f=document.createElement("div"),C={"ひょえ":"#CFE1FA","おこ":"#FFD0C8","にこ":"#FFF0A0","もぐ":"#D5F0C8","ねむ":"#E5D8F8","てれ":"#FFD6E8","にじ":"#E5E0F8","みんな":"#FFF3D6"};f.className="bf-fusen";var ws=who.split("・");f.style.background=ws.length>1?"linear-gradient(100deg,"+ws.map(function(w){return C[w]}).join(",")+")":C[who];var T={"おこ":"知ってること、おしえたわよ","もぐ":"知ってること、おしえたよ〜","てれ":"知ってること、おしえました……","にじ":"知ってること、おしえたのである"};f.innerHTML="<b>"+who+"の メモ</b>"+(T[who]||"知ってること、おしえたよ");at.parentNode.insertBefore(f,at);var out=function(){var d;while((d=f.parentNode&&f.parentNode.closest("details")))d.parentNode.insertBefore(f,d)};out();setTimeout(out,400);window.addEventListener("load",out)}
 var b=document.createElement("button");b.type="button";b.className="bf-switch";
-function label(){b.textContent=R.classList.contains("bonfu")?"📖 元ネタ風にする":"📒 ボン風にする"}
+function label(){b.textContent=R.classList.contains("bonfu")?"📖 百科事典風にする":"📒 ノート風にする"}
 b.addEventListener("click",function(){var v=R.classList.toggle("bonfu");try{localStorage.setItem(K,v?"bon":"moto")}catch(e){}label()});label();
 var row=document.createElement("div");row.className="bf-switchrow";row.appendChild(b);
 var bar=document.querySelector(".bpw-bar"),m=document.querySelector("main")||document.body;
