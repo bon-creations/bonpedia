@@ -257,3 +257,26 @@ html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .bp-home-recent{
  background:#fff!important;box-shadow:none!important;
 }
 html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .bp-home-welcome>img{border-radius:0!important;border:1px solid #a2a9b1!important}
+
+
+/* v2901: Wikipedia風の百科事典モード。ロゴとブランド装飾を外し、中立的な紙面へ */
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on{background:#fff!important;color:#202122!important}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;padding:6px max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));background:#f8f9fa!important;color:#202122!important;border-bottom:1px solid #a2a9b1!important;box-shadow:none!important}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-bar a.logo{display:none!important}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-bar .menu{min-height:36px;min-width:44px;border:1px solid #a2a9b1;background:#fff;color:#202122;border-radius:2px;font:14px Arial,sans-serif;box-shadow:none}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-bar #bp-copy-link,html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-bar #bp-refresh-page,html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-bar #bp-clear-cache{border:1px solid #a2a9b1!important;border-radius:2px!important;background:#fff!important;color:#202122!important;box-shadow:none!important}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-bar .back{color:#0645ad!important}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main{background:#fff!important;color:#202122!important;font-family:Arial,Helvetica,sans-serif}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main header#top{border:0!important;background:transparent!important;box-shadow:none!important}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main header#top h1{color:#202122!important;font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(30px,5vw,40px);font-weight:400!important;border-bottom:1px solid #a2a9b1!important;padding-bottom:7px}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main header#top h1::after{display:none!important}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .wp-tabs{border-bottom:1px solid #a2a9b1!important}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .wp-tabs a,html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main a{color:#0645ad!important}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main a:visited{color:#0b0080!important}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main h2{color:#202122!important;border-bottom:1px solid #a2a9b1!important;font-family:Georgia,"Times New Roman",serif!important;font-weight:400}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .sheet,html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .sheet.plain,html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main article.sheet,html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .wp-main,html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .wp-box{background:#fff!important;border:1px solid #a2a9b1!important;border-radius:2px!important;box-shadow:none!important;color:#202122!important}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .wp-box h3{background:#eaecf0!important;color:#202122!important;border-color:#a2a9b1!important}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .bpw-info{background:#f8f9fa!important;border:1px solid #a2a9b1!important;color:#202122!important;border-radius:0!important}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .bpw-info .ib-h,html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .bpw-info th{background:#eaecf0!important;color:#202122!important;font-family:Arial,sans-serif!important}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .bp-home-welcome,html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .bp-home-recent{border:1px solid #a2a9b1!important;border-radius:2px!important;background:#fff!important;box-shadow:none!important}
+html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .bp-home-welcome>img{border-radius:0!important;border:1px solid #a2a9b1!important}
