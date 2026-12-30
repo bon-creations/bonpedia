@@ -277,3 +277,43 @@ html.bp-category-mode[data-bp-category="bonpedia"]{--bp-bar-bg:linear-gradient(1
  html.bp-category-mode .bpw-bar a.logo img.bp-logo-image{max-height:clamp(100px,25vw,145px)!important}
  html.bp-category-mode .bpw-bar::after{font-size:8px}
 }
+
+
+/* v2906: category header combines a compact shared Bonpedia logo with a category symbol */
+html.bp-category-mode .bpw-bar a.logo{
+  min-height:76px!important;padding:8px 58px!important;
+  border-radius:10px 18px 10px 18px!important;
+  background:var(--bp-logo-bg,#fffdf8)!important;
+}
+html.bp-category-mode .bpw-bar a.logo::before{
+  content:var(--bp-cat-symbol,"📚");
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  display:grid;place-items:center;width:42px;height:42px;
+  border:1.5px solid var(--bp-bar-edge,#ddd);
+  border-radius:50%;background:var(--bp-bar-button,#fff8ea);
+  color:var(--bp-bar-text,#39352e);
+  font:24px/1 system-ui,sans-serif;
+  box-shadow:0 2px 0 rgba(35,30,24,.12);
+}
+html.bp-category-mode .bpw-bar a.logo img.bp-logo-image{
+  max-width:min(100%,270px)!important;max-height:86px!important;
+}
+html.bp-category-mode[data-bp-category="profile"]{--bp-cat-symbol:"👤"}
+html.bp-category-mode[data-bp-category="life"]{--bp-cat-symbol:"🌱"}
+html.bp-category-mode[data-bp-category="body"]{--bp-cat-symbol:"🫀"}
+html.bp-category-mode[data-bp-category="living"]{--bp-cat-symbol:"🏠"}
+html.bp-category-mode[data-bp-category="recipe"]{--bp-cat-symbol:"🍲"}
+html.bp-category-mode[data-bp-category="science"]{--bp-cat-symbol:"🔬"}
+html.bp-category-mode[data-bp-category="travel"]{--bp-cat-symbol:"🧭"}
+html.bp-category-mode[data-bp-category="history"]{--bp-cat-symbol:"🏛️"}
+html.bp-category-mode[data-bp-category="music"]{--bp-cat-symbol:"🎼"}
+html.bp-category-mode[data-bp-category="international"]{--bp-cat-symbol:"🌐"}
+html.bp-category-mode[data-bp-category="nature"]{--bp-cat-symbol:"🍃"}
+html.bp-category-mode[data-bp-category="entertainment"]{--bp-cat-symbol:"🎭"}
+html.bp-category-mode[data-bp-category="game"]{--bp-cat-symbol:"🧩"}
+html.bp-category-mode[data-bp-category="bonpedia"]{--bp-cat-symbol:"📚"}
+@media(max-width:640px){
+ html.bp-category-mode .bpw-bar a.logo{min-height:66px!important;padding:7px 52px!important}
+ html.bp-category-mode .bpw-bar a.logo::before{left:7px;width:36px;height:36px;font-size:21px}
+ html.bp-category-mode .bpw-bar a.logo img.bp-logo-image{max-width:min(100%,230px)!important;max-height:72px!important}
+}
