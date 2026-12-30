@@ -1,0 +1,60 @@
+/* カテゴリ別デザインモード。既存の百科事典風・ノート風には干渉しない */
+html.bp-category-mode body{background:#e9e4d8!important;background-image:linear-gradient(90deg,rgba(90,70,40,.035) 1px,transparent 1px),linear-gradient(rgba(90,70,40,.035) 1px,transparent 1px)!important;background-size:22px 22px!important}
+html.bp-category-mode .bpw-main{background:#fffdf8!important;border:1px solid #d8cfbd!important;border-radius:5px!important;box-shadow:0 8px 24px rgba(54,43,27,.13)!important;color:#302c26!important}
+html.bp-category-mode .bpw-main h1{font-family:Georgia,"Yu Mincho",serif!important;letter-spacing:.04em;border-bottom:3px double var(--bp-accent,#7a6b54)!important;padding-bottom:12px!important;color:#302c26!important}
+html.bp-category-mode .bpw-main h3.wp-mh{font-family:Georgia,"Yu Mincho",serif!important;border-left:5px solid var(--bp-accent,#7a6b54)!important;border-bottom:1px solid var(--bp-accent,#7a6b54)!important;padding:8px 12px!important;background:var(--bp-panel,#f3f0e8)!important;color:#302c26!important;transform:none!important}
+html.bp-category-mode .bpw-main p,html.bp-category-mode .bpw-main li{color:#39352e!important;line-height:1.95!important}
+html.bp-category-mode .bpw-main .bp-aside{display:block;background:var(--bp-note,#f4edcf)!important;border-left:3px solid var(--bp-accent,#7a6b54)!important;padding:10px 14px!important;color:#39352e!important}
+html.bp-category-mode .bpw-main a{color:var(--bp-link,#315b70)!important}
+html.bp-category-mode .bpw-bar{background:var(--bp-accent,#6f7058)!important;border-color:var(--bp-accent,#6f7058)!important}
+html.bp-category-mode .bf-switch{background:#fffdf8!important;border:2px solid #625b4e!important;color:#39352e!important}
+html.bp-category-mode .bf-fusen{display:none!important}
+/* 1. プロフィール帳 */
+html[data-bp-category="profile"]{--bp-accent:#b66d86;--bp-panel:#fff0f4;--bp-note:#fff0b9;--bp-link:#8d4760}
+html[data-bp-category="profile"] .bpw-main{background:linear-gradient(135deg,#fffdf8,#fff4f7)!important}
+html[data-bp-category="profile"] .bpw-main h3.wp-mh{border:2px dashed var(--bp-accent)!important;border-radius:14px!important}
+/* 2. 成長手帳 */
+html[data-bp-category="life"]{--bp-accent:#8b9b70;--bp-panel:#f0f4e8;--bp-note:#fff1c9;--bp-link:#58734c}
+html[data-bp-category="life"] .bpw-main{background:repeating-linear-gradient(#fffdf8 0 31px,#e8eee2 32px)!important}
+html[data-bp-category="life"] .bpw-main h3.wp-mh{border-radius:4px 14px 4px 4px!important}
+/* 3. 研究ノート */
+html[data-bp-category="body"]{--bp-accent:#4d8790;--bp-panel:#eaf4f4;--bp-note:#e3f1ee;--bp-link:#28646b}
+html[data-bp-category="body"] .bpw-main{background-color:#fbfefd!important;background-image:linear-gradient(rgba(77,135,144,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(77,135,144,.07) 1px,transparent 1px)!important;background-size:20px 20px!important}
+html[data-bp-category="body"] .bpw-main h3.wp-mh{border-left-style:dashed!important}
+/* 4. 生活情報誌・レシピ */
+html[data-bp-category="living"]{--bp-accent:#b77b45;--bp-panel:#f8eee1;--bp-note:#fff0cf;--bp-link:#8b512a}
+html[data-bp-category="recipe"]{--bp-accent:#b65c42;--bp-panel:#fff0e7;--bp-note:#f8e1c9;--bp-link:#8b3e2c}
+html[data-bp-category="recipe"] .bpw-main h1:before{content:"RECIPE";display:block;font:700 11px/1.4 sans-serif;letter-spacing:.2em;color:var(--bp-accent)}
+/* 5. 研究論文 */
+html[data-bp-category="science"]{--bp-accent:#536d91;--bp-panel:#edf1f7;--bp-note:#e8edf5;--bp-link:#38577f}
+html[data-bp-category="science"] .bpw-main{font-family:Georgia,"Yu Mincho",serif!important}
+html[data-bp-category="science"] .bpw-main h3.wp-mh{border-bottom:2px solid var(--bp-accent)!important}
+/* 6. 旅行ガイド */
+html[data-bp-category="travel"]{--bp-accent:#4d8c91;--bp-panel:#eaf4f2;--bp-note:#fff0c9;--bp-link:#276b72}
+html[data-bp-category="travel"] .bpw-main h1{border-bottom:0!important}
+html[data-bp-category="travel"] .bpw-main h3.wp-mh{border-radius:20px 4px 20px 4px!important}
+/* 7. 歴史教科書 */
+html[data-bp-category="history"]{--bp-accent:#8b6a4d;--bp-panel:#f3eee5;--bp-note:#eee3d1;--bp-link:#765136}
+html[data-bp-category="history"] .bpw-main{background:#faf7f0!important}
+html[data-bp-category="history"] .bpw-main h3.wp-mh{border-bottom:3px double var(--bp-accent)!important}
+/* 8. 音楽ブックレット */
+html[data-bp-category="music"]{--bp-accent:#725b87;--bp-panel:#f1edf6;--bp-note:#f8e8f1;--bp-link:#634c7a}
+html[data-bp-category="music"] .bpw-main{background:linear-gradient(145deg,#fffdfd,#f3eff7)!important}
+html[data-bp-category="music"] .bpw-main h3.wp-mh{border-left:0!important;border-bottom:2px solid var(--bp-accent)!important;text-align:center!important}
+/* 9. 旅行会話ブック */
+html[data-bp-category="international"]{--bp-accent:#438b9c;--bp-panel:#eaf5f8;--bp-note:#fff1c9;--bp-link:#286b7c}
+html[data-bp-category="international"] .bpw-main h3.wp-mh{border-radius:5px 18px 5px 18px!important}
+/* 10. 自然科学図鑑 */
+html[data-bp-category="nature"]{--bp-accent:#65834f;--bp-panel:#eef4e9;--bp-note:#f4f0d5;--bp-link:#4c703e}
+html[data-bp-category="nature"] .bpw-main{background:#fcfdf8!important}
+html[data-bp-category="nature"] .bpw-main h3.wp-mh{border-left:7px solid var(--bp-accent)!important}
+/* 11. エンタメ・ゲーム雑誌 */
+html[data-bp-category="entertainment"]{--bp-accent:#b65b55;--bp-panel:#fff0eb;--bp-note:#ffedc4;--bp-link:#98443d}
+html[data-bp-category="game"]{--bp-accent:#536f9e;--bp-panel:#edf2fb;--bp-note:#fff0bd;--bp-link:#365887}
+html[data-bp-category="game"] .bpw-main h1{font-family:system-ui,sans-serif!important;font-weight:900!important;letter-spacing:.02em!important}
+html[data-bp-category="game"] .bpw-main h3.wp-mh{border:2px solid var(--bp-accent)!important;box-shadow:3px 3px 0 var(--bp-accent)!important}
+/* 12. 編集室 */
+html[data-bp-category="bonpedia"]{--bp-accent:#756a57;--bp-panel:#f0eee8;--bp-note:#f6edcf;--bp-link:#5e584b}
+html[data-bp-category="bonpedia"] .bpw-main{background:linear-gradient(90deg,#f4f1e8 0 32px,#fffdf8 32px)!important}
+html[data-bp-category="bonpedia"] .bpw-main h3.wp-mh{border-left:3px double var(--bp-accent)!important}
+@media(max-width:600px){html.bp-category-mode .bpw-main{padding:16px 13px!important}html.bp-category-mode .bpw-main h1{font-size:1.55rem!important}}
