@@ -49,3 +49,8 @@ html.bonfu .wp-article li li,html.bonfu .wp-article li p{background-image:none}
 html.bonfu .wp-article p *,html.bonfu .wp-article li *:not(ul):not(ol):not(li){line-height:inherit}
 html.bonfu .wp-article p.wp-from,html.bonfu .wp-article .bp-aside{background-image:none}
 html.bonfu[data-bm-theme="dark"] .wp-article p,html.bonfu[data-bm-theme="dark"] .wp-article li{background-image:repeating-linear-gradient(transparent 0 31px,#3A4450 31px 32px)}
+
+/* 暗い画面で読みにくかったところ: クリーム色の箱は濃い字、本文のリンクは明るい青 */
+html.bonfu[data-bm-theme="dark"] .bpw-main .wp-article a{color:#9CC3FF!important}
+html.bonfu[data-bm-theme="dark"] .bpw-main .bp-article-meta,html.bonfu[data-bm-theme="dark"] .bpw-main .bp-article-meta :is(p,b,time){color:#3E2F22!important}
+html.bonfu[data-bm-theme="dark"] .bpw-main .bp-article-meta a,html.bonfu[data-bm-theme="dark"] .bpw-main .bp-aside a{color:#0645AD!important}
