@@ -191,11 +191,11 @@
   html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="bonpedia"] summary{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.bpw-main .bp-home-cat{transition:none}.bpw-main .bp-home-cat:hover{transform:none}}
- html.bp-category-mode[data-bm-oyasumi]html[data-bm-oyasumi] .bpw-main header#top{background:linear-gradient(125deg,#101E1B,#1B3028 55%,#263427);color:#F3E6C8}
- html.bp-category-mode[data-bm-oyasumi]html[data-bm-oyasumi] .bpw-main .bp-home-cat{background:#211F1A}
- html.bp-category-mode[data-bm-oyasumi]html[data-bm-oyasumi] .bpw-main .bp-home-cat-desc, html.bp-category-mode[data-bm-oyasumi]html[data-bm-oyasumi] .bpw-main .bp-home-cat li span{color:#D9D0BC}
- html.bp-category-mode[data-bm-oyasumi]html[data-bm-oyasumi] .bpw-main .bp-home-cat li a{color:#E8DDBF}
- html.bp-category-mode[data-bm-oyasumi]html[data-bm-oyasumi] .bpw-main .bp-home-recent-fold, html.bp-category-mode[data-bm-oyasumi]html[data-bm-oyasumi] .bpw-main .wp-lead{background:#211F1A;color:#E8DDBF}
+ html.bp-category-mode[data-bm-oyasumi] .bpw-main header#top{background:linear-gradient(125deg,#101E1B,#1B3028 55%,#263427);color:#F3E6C8}
+ html.bp-category-mode[data-bm-oyasumi] .bpw-main .bp-home-cat{background:#211F1A}
+ html.bp-category-mode[data-bm-oyasumi] .bpw-main .bp-home-cat-desc, html.bp-category-mode[data-bm-oyasumi] .bpw-main .bp-home-cat li span{color:#D9D0BC}
+ html.bp-category-mode[data-bm-oyasumi] .bpw-main .bp-home-cat li a{color:#E8DDBF}
+ html.bp-category-mode[data-bm-oyasumi] .bpw-main .bp-home-recent-fold, html.bp-category-mode[data-bm-oyasumi] .bpw-main .wp-lead{background:#211F1A;color:#E8DDBF}
 
 
 /* v2892: カテゴリ別トップを「色違いカード」から、展示室ごとの造形へ */
