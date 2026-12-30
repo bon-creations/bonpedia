@@ -58,3 +58,137 @@ html[data-bp-category="bonpedia"]{--bp-accent:#756a57;--bp-panel:#f0eee8;--bp-no
 html[data-bp-category="bonpedia"] .bpw-main{background:linear-gradient(90deg,#f4f1e8 0 32px,#fffdf8 32px)!important}
 html[data-bp-category="bonpedia"] .bpw-main h3.wp-mh{border-left:3px double var(--bp-accent)!important}
 @media(max-width:600px){html.bp-category-mode .bpw-main{padding:16px 13px!important}html.bp-category-mode .bpw-main h1{font-size:1.55rem!important}}
+
+
+/* v2892: 個別記事もカテゴリごとに資料室の造作を切り替える */
+html.bp-category-mode .bpw-main{position:relative;isolation:isolate;overflow:hidden}
+html.bp-category-mode .bpw-main header#top{border-bottom:0}
+html.bp-category-mode .bpw-main header#top h1{position:relative;z-index:1}
+html.bp-category-mode .bpw-main .wp-article{position:relative;z-index:1}
+html.bp-category-mode .bpw-main .wp-article h3.wp-mh{display:block;position:relative;margin:24px 0 12px;padding:11px 15px;border:0;border-radius:0;background:var(--bp-panel)!important;color:var(--bp-ink,#302c26)!important;font-family:var(--bp-heading,"Shippori Mincho",serif)!important;font-size:clamp(18px,4vw,22px);letter-spacing:.04em;box-shadow:none;transform:none}
+html.bp-category-mode .bpw-main .wp-article h3.wp-mh::before{content:var(--bp-section-mark,"SECTION");display:block;margin-bottom:4px;color:var(--bp-accent);font:700 9px/1.3 ui-monospace,monospace;letter-spacing:.2em}
+html.bp-category-mode .bpw-main .wp-article h3.wp-mh::after{display:none}
+html.bp-category-mode .bpw-main .wp-article blockquote,html.bp-category-mode .bpw-main .bp-aside{background:var(--bp-note)!important;border-color:var(--bp-accent)!important}
+html.bp-category-mode .bpw-main .wp-article table{border-color:var(--bp-edge,var(--bp-accent))}
+html.bp-category-mode .bpw-main .wp-article th{background:var(--bp-panel)!important;color:var(--bp-ink,#302c26)!important}
+html.bp-category-mode .bpw-main .wp-article td{background:rgba(255,255,255,.52)}
+html.bp-category-mode .bpw-main .wp-article a{color:var(--bp-link)!important;text-decoration-thickness:1px;text-underline-offset:3px}
+html.bp-category-mode .bpw-main .wp-article-toc,html.bp-category-mode .bpw-main .bp-article-meta,html.bp-category-mode .bpw-main .bp-article-history,html.bp-category-mode .bpw-main .wp-subs,html.bp-category-mode .bpw-main .wp-subcard{border-color:var(--bp-edge,var(--bp-accent))!important;background:var(--bp-panel)!important}
+html.bp-category-mode .bpw-main .wp-pn a{border-color:var(--bp-accent)!important;background:var(--bp-panel)!important;color:var(--bp-link)!important}
+html.bp-category-mode .bpw-main .wp-article h4{border-color:var(--bp-accent)!important;color:var(--bp-accent)!important}
+html.bp-category-mode .bpw-main .wp-article hr{border-top:2px dotted var(--bp-accent)!important}
+
+/* 人物ファイル：顔写真・プロフィール欄・ピンクのファイルタブ */
+html.bp-category-mode[data-bp-category="profile"]{--bp-accent:#B45F7A;--bp-panel:#FFF0F4;--bp-note:#FFF0BD;--bp-link:#87445B;--bp-edge:#D9A1B1;--bp-heading:"Kiwi Maru",sans-serif;--bp-section-mark:"PERSONAL FILE"}
+html.bp-category-mode[data-bp-category="profile"] body{background-color:#F4DDE5!important;background-image:radial-gradient(#D9A1B1 1px,transparent 1.5px)!important;background-size:18px 18px!important}
+html.bp-category-mode[data-bp-category="profile"] .bpw-main{background:linear-gradient(135deg,#FFF9FA,#FFF0F4)!important;border:2px solid #D9A1B1!important;border-radius:18px 4px 18px 4px!important}
+html.bp-category-mode[data-bp-category="profile"] .bpw-main header#top h1{padding:12px 16px!important;border:2px dashed #B45F7A!important;border-radius:12px;background:#FFF!important}
+html.bp-category-mode[data-bp-category="profile"] .bpw-main .bpw-info{border:2px solid #D9A1B1!important;border-radius:12px;background:#FFF8FA!important;overflow:hidden}
+html.bp-category-mode[data-bp-category="profile"] .bpw-info .ib-h{background:#B45F7A!important}
+html.bp-category-mode[data-bp-category="profile"] .bpw-info th{background:#F9DDE5!important}
+html.bp-category-mode[data-bp-category="profile"] .wp-article h3.wp-mh{border:2px dashed #D9A1B1!important;border-radius:14px!important}
+
+/* 成長記録：背表紙・年譜・成長の節目 */
+html.bp-category-mode[data-bp-category="life"]{--bp-accent:#8B9B70;--bp-panel:#F0F4E8;--bp-note:#FFF1C9;--bp-link:#58734C;--bp-edge:#B6C39D;--bp-heading:"Yomogi",cursive;--bp-section-mark:"GROWTH RECORD"}
+html.bp-category-mode[data-bp-category="life"] body{background:#E7EAD9!important;background-image:repeating-linear-gradient(0deg,rgba(95,120,75,.09) 0 1px,transparent 1px 24px)!important}
+html.bp-category-mode[data-bp-category="life"] .bpw-main{background:repeating-linear-gradient(0deg,#FFFEF8 0 31px,#E8EEE1 32px)!important;border-left:12px solid #82936A!important;border-radius:3px!important}
+html.bp-category-mode[data-bp-category="life"] .bpw-main header#top h1{border-bottom:4px double #8B9B70!important}
+html.bp-category-mode[data-bp-category="life"] .wp-article h3.wp-mh{padding-left:34px!important;border-left:3px solid #8B9B70!important}
+html.bp-category-mode[data-bp-category="life"] .wp-article h3.wp-mh::after{content:"";display:block;position:absolute;left:10px;top:50%;width:11px;height:11px;margin-top:-6px;border-radius:50%;background:#8B9B70;border:3px solid #FFFEF8}
+html.bp-category-mode[data-bp-category="life"] .wp-article p{line-height:2.05}
+
+/* からだ・本能：観察カルテと方眼の研究台 */
+html.bp-category-mode[data-bp-category="body"]{--bp-accent:#397D83;--bp-panel:#E8F4F3;--bp-note:#DDEFEA;--bp-link:#21636B;--bp-edge:#A7CFCA;--bp-heading:ui-monospace,monospace;--bp-section-mark:"OBSERVATION / BODY"}
+html.bp-category-mode[data-bp-category="body"] body{background:#E5F0EE!important;background-image:linear-gradient(rgba(57,125,131,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(57,125,131,.12) 1px,transparent 1px)!important;background-size:20px 20px!important}
+html.bp-category-mode[data-bp-category="body"] .bpw-main{background-color:#FBFEFD!important;background-image:linear-gradient(rgba(57,125,131,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(57,125,131,.055) 1px,transparent 1px)!important;background-size:18px 18px!important;border:1px solid #A7CFCA!important}
+html.bp-category-mode[data-bp-category="body"] .wp-article h3.wp-mh{border-left:6px solid #397D83!important;border-bottom:1px solid #A7CFCA!important}
+html.bp-category-mode[data-bp-category="body"] .bpw-info{border:2px solid #397D83!important;background:#F2FAF8!important}
+html.bp-category-mode[data-bp-category="body"] .bpw-info .ib-h{background:#397D83!important}
+
+/* 暮らし：月刊生活誌の誌面 */
+html.bp-category-mode[data-bp-category="living"]{--bp-accent:#A96D3F;--bp-panel:#F8EEE1;--bp-note:#FFF0CF;--bp-link:#804923;--bp-edge:#D6B38C;--bp-heading:"Shippori Mincho",serif;--bp-section-mark:"LIVING / CULTURE"}
+html.bp-category-mode[data-bp-category="living"] body{background:#EDE4D8!important}
+html.bp-category-mode[data-bp-category="living"] .bpw-main{background:#FFFCF6!important;border-top:8px solid #A96D3F!important;border-bottom:4px solid #A96D3F!important}
+html.bp-category-mode[data-bp-category="living"] .bpw-main header#top h1{font-size:clamp(34px,7vw,52px)!important;letter-spacing:.02em!important}
+html.bp-category-mode[data-bp-category="living"] .wp-article h3.wp-mh{border-top:1px solid #A96D3F!important;border-bottom:3px double #A96D3F!important;background:transparent!important;padding-left:0!important}
+html.bp-category-mode[data-bp-category="living"] .wp-article p{max-width:72ch}
+
+/* 科学：学術論文・実験記録 */
+html.bp-category-mode[data-bp-category="science"]{--bp-accent:#536D91;--bp-panel:#EDF1F7;--bp-note:#E8EDF5;--bp-link:#38577F;--bp-edge:#AEBBD0;--bp-heading:Georgia,serif;--bp-section-mark:"RESEARCH PAPER"}
+html.bp-category-mode[data-bp-category="science"] body{background:#E5EAF1!important;background-image:linear-gradient(90deg,rgba(83,109,145,.08) 1px,transparent 1px)!important;background-size:28px 28px!important}
+html.bp-category-mode[data-bp-category="science"] .bpw-main{background:#FCFDFE!important;border-top:5px solid #536D91!important;border-bottom:5px solid #536D91!important}
+html.bp-category-mode[data-bp-category="science"] .bpw-main header#top h1{font-family:Georgia,"Yu Mincho",serif!important;font-weight:500!important;border-bottom:1px solid #536D91!important}
+html.bp-category-mode[data-bp-category="science"] .wp-article h3.wp-mh{border-bottom:2px solid #536D91!important;background:linear-gradient(90deg,#EDF1F7,transparent)!important}
+html.bp-category-mode[data-bp-category="science"] .wp-article p{font-family:Georgia,"Yu Mincho",serif}
+
+/* 地理：地図帳・地形図の等高線 */
+html.bp-category-mode[data-bp-category="travel"]{--bp-accent:#3F8985;--bp-panel:#EAF4F2;--bp-note:#FFF0C9;--bp-link:#276B72;--bp-edge:#A6D0CA;--bp-heading:"Kiwi Maru",sans-serif;--bp-section-mark:"ATLAS / ROUTE"}
+html.bp-category-mode[data-bp-category="travel"] body{background-color:#E0EFEB!important;background-image:repeating-radial-gradient(ellipse at 20% 30%,transparent 0 24px,rgba(63,137,133,.1) 25px 26px,transparent 27px 44px)!important}
+html.bp-category-mode[data-bp-category="travel"] .bpw-main{background:#F8FCFA!important;border:2px solid #A6D0CA!important}
+html.bp-category-mode[data-bp-category="travel"] .bpw-main header#top h1{border:0!important;border-bottom:3px solid #3F8985!important}
+html.bp-category-mode[data-bp-category="travel"] .wp-article h3.wp-mh{border-radius:18px 4px 18px 4px!important;border-left:5px solid #3F8985!important}
+html.bp-category-mode[data-bp-category="travel"] .wp-article figure img{border-radius:2px!important;border:4px solid #fff;box-shadow:0 2px 10px rgba(39,107,114,.2)}
+
+/* 歴史：古文書の綴じ本・朱印 */
+html.bp-category-mode[data-bp-category="history"]{--bp-accent:#806044;--bp-panel:#F2EBDD;--bp-note:#EDE1CC;--bp-link:#704A2E;--bp-edge:#BBA27F;--bp-heading:"Shippori Mincho",serif;--bp-section-mark:"ARCHIVE / CHRONICLE"}
+html.bp-category-mode[data-bp-category="history"] body{background:#D8C9B0!important;background-image:repeating-linear-gradient(90deg,rgba(88,61,37,.06) 0 2px,transparent 2px 12px)!important}
+html.bp-category-mode[data-bp-category="history"] .bpw-main{background:#FAF6EC!important;border:5px double #A88A65!important;box-shadow:5px 7px 0 rgba(91,66,43,.13)!important}
+html.bp-category-mode[data-bp-category="history"] .bpw-main header#top h1{font-family:"Shippori Mincho",serif!important;letter-spacing:.12em!important;border-bottom:3px double #806044!important}
+html.bp-category-mode[data-bp-category="history"] .wp-article h3.wp-mh{background:transparent!important;border-bottom:3px double #806044!important;border-left:0!important;text-align:center!important}
+html.bp-category-mode[data-bp-category="history"] .wp-article h3.wp-mh::before{letter-spacing:.3em}
+
+/* 音楽：コンサートプログラム・レコードスリーブ */
+html.bp-category-mode[data-bp-category="music"]{--bp-accent:#695481;--bp-panel:#F0ECF6;--bp-note:#F8E8F1;--bp-link:#59416F;--bp-edge:#BEB1D1;--bp-heading:"Shippori Mincho",serif;--bp-section-mark:"MUSIC PROGRAM"}
+html.bp-category-mode[data-bp-category="music"] body{background:#272238!important;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.5px)!important;background-size:14px 14px!important}
+html.bp-category-mode[data-bp-category="music"] .bpw-main{background:linear-gradient(150deg,#FFFDFE,#F0ECF6)!important;border:5px solid #695481!important;box-shadow:0 0 0 5px #BEB1D1!important}
+html.bp-category-mode[data-bp-category="music"] .bpw-main header#top h1{text-align:center!important;border-bottom:1px solid #695481!important}
+html.bp-category-mode[data-bp-category="music"] .wp-article h3.wp-mh{text-align:center!important;border:0!important;border-bottom:2px solid #695481!important;background:transparent!important}
+html.bp-category-mode[data-bp-category="music"] .wp-article h3.wp-mh::before{text-align:center}
+
+/* 国際：パスポート・査証・スタンプ */
+html.bp-category-mode[data-bp-category="international"]{--bp-accent:#397B91;--bp-panel:#EAF3F8;--bp-note:#FFF0C9;--bp-link:#28677B;--bp-edge:#A8C9D7;--bp-heading:"Kiwi Maru",sans-serif;--bp-section-mark:"INTERNATIONAL / PASSPORT"}
+html.bp-category-mode[data-bp-category="international"] body{background:#DCEAF0!important}
+html.bp-category-mode[data-bp-category="international"] .bpw-main{background:#F9FCFE!important;border:2px solid #A8C9D7!important;border-radius:12px!important}
+html.bp-category-mode[data-bp-category="international"] .bpw-main header#top h1{display:inline-block;padding:10px 18px!important;border:2px solid #397B91!important;border-radius:5px 20px 5px 20px!important;background:#EAF3F8!important}
+html.bp-category-mode[data-bp-category="international"] .wp-article h3.wp-mh{border:1px dashed #397B91!important;border-radius:5px 18px 5px 18px!important}
+html.bp-category-mode[data-bp-category="international"] .wp-article h3.wp-mh::before{letter-spacing:.12em}
+
+/* 自然：野外観察ノート・標本ラベル */
+html.bp-category-mode[data-bp-category="nature"]{--bp-accent:#63804E;--bp-panel:#EDF4E7;--bp-note:#F4F0D5;--bp-link:#4C703E;--bp-edge:#B5C9A5;--bp-heading:"Yomogi",cursive;--bp-section-mark:"FIELD NOTES / NATURE"}
+html.bp-category-mode[data-bp-category="nature"] body{background:#E4EBDD!important;background-image:radial-gradient(rgba(85,116,62,.13) 1px,transparent 1px)!important;background-size:17px 17px!important}
+html.bp-category-mode[data-bp-category="nature"] .bpw-main{background:#FCFDF8!important;border:1px solid #B5C9A5!important;border-radius:4px 18px 4px 18px!important}
+html.bp-category-mode[data-bp-category="nature"] .wp-article h3.wp-mh{border-left:8px solid #63804E!important;border-bottom:1px solid #B5C9A5!important;background:linear-gradient(90deg,#EDF4E7,transparent)!important}
+html.bp-category-mode[data-bp-category="nature"] .wp-article figure img{border-radius:48% 4px 48% 4px!important;border:3px solid #B5C9A5}
+
+/* 娯楽：アーケード筐体・ゲーム画面 */
+html.bp-category-mode[data-bp-category="entertainment"]{--bp-accent:#A64D78;--bp-panel:#FFF0F6;--bp-note:#FFE9C5;--bp-link:#8A315E;--bp-edge:#D9A2BE;--bp-heading:"Dela Gothic One",sans-serif;--bp-section-mark:"PLAY / ENTERTAINMENT"}
+html.bp-category-mode[data-bp-category="entertainment"] body{background:#34253A!important;background-image:radial-gradient(#78506F 1px,transparent 1.5px)!important;background-size:15px 15px!important}
+html.bp-category-mode[data-bp-category="entertainment"] .bpw-main{background:#FFF9FC!important;border:5px solid #A64D78!important;border-radius:16px!important;box-shadow:0 0 0 4px #E9B7CF!important}
+html.bp-category-mode[data-bp-category="entertainment"] .bpw-main header#top h1{font-family:"Dela Gothic One",sans-serif!important;color:#8A315E!important;text-shadow:2px 2px 0 #F7D5E5}
+html.bp-category-mode[data-bp-category="entertainment"] .wp-article h3.wp-mh{border:2px solid #A64D78!important;border-radius:8px!important;box-shadow:3px 3px 0 #E9B7CF!important}
+html.bp-category-mode[data-bp-category="entertainment"] .wp-article h3.wp-mh::before{color:#A64D78}
+
+/* Bonpedia：編集室・資料ファイル・校正記号 */
+html.bp-category-mode[data-bp-category="bonpedia"]{--bp-accent:#756A57;--bp-panel:#F0EEE8;--bp-note:#F6EDCF;--bp-link:#5E584B;--bp-edge:#C7C0B2;--bp-heading:ui-monospace,monospace;--bp-section-mark:"EDITORIAL DESK / FILE"}
+html.bp-category-mode[data-bp-category="bonpedia"] body{background:#E8E5DE!important;background-image:linear-gradient(90deg,rgba(80,75,65,.06) 1px,transparent 1px)!important;background-size:26px 26px!important}
+html.bp-category-mode[data-bp-category="bonpedia"] .bpw-main{background:linear-gradient(90deg,#E8E4D9 0 34px,#FFFDF8 34px)!important;border:1px solid #C7C0B2!important;border-left:8px solid #756A57!important}
+html.bp-category-mode[data-bp-category="bonpedia"] .bpw-main header#top h1{font-family:ui-monospace,monospace!important;letter-spacing:0!important}
+html.bp-category-mode[data-bp-category="bonpedia"] .wp-article h3.wp-mh{background:transparent!important;border-bottom:1px solid #756A57!important;border-left:3px double #756A57!important}
+html.bp-category-mode[data-bp-category="bonpedia"] .wp-article h3.wp-mh::before{font-size:9px}
+
+/* サブカテゴリ：料理カードとゲーム筐体 */
+html.bp-category-mode[data-bp-category="recipe"]{--bp-accent:#B65C42;--bp-panel:#FFF0E7;--bp-note:#F8E1C9;--bp-link:#8B3E2C;--bp-edge:#E2B49E;--bp-heading:"Kiwi Maru",sans-serif;--bp-section-mark:"KITCHEN / RECIPE"}
+html.bp-category-mode[data-bp-category="recipe"] body{background:#F0DED2!important}
+html.bp-category-mode[data-bp-category="recipe"] .bpw-main{background:#FFFCF8!important;border:2px solid #D99B7D!important;border-radius:14px!important}
+html.bp-category-mode[data-bp-category="recipe"] .wp-article h3.wp-mh{border-radius:8px 8px 2px 2px!important;border-bottom:4px solid #B65C42!important}
+html.bp-category-mode[data-bp-category="game"]{--bp-accent:#536F9E;--bp-panel:#EDF2FB;--bp-note:#FFF0BD;--bp-link:#365887;--bp-edge:#A9BBDD;--bp-heading:"Dela Gothic One",sans-serif;--bp-section-mark:"GAME / PLAY LOG"}
+html.bp-category-mode[data-bp-category="game"] body{background:#202B43!important;background-image:linear-gradient(rgba(120,155,215,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(120,155,215,.12) 1px,transparent 1px)!important;background-size:18px 18px!important}
+html.bp-category-mode[data-bp-category="game"] .bpw-main{background:#F8FAFF!important;border:4px solid #536F9E!important;border-radius:10px!important;box-shadow:0 0 0 4px #A9BBDD!important}
+html.bp-category-mode[data-bp-category="game"] .wp-article h3.wp-mh{border:2px solid #536F9E!important;box-shadow:4px 4px 0 #A9BBDD!important;border-radius:6px!important}
+html.bp-category-mode[data-bp-category="game"] .wp-article h3.wp-mh::before{content:"STAGE / CHECKPOINT"}
+html.bp-category-mode[data-bp-category="game"] .wp-article a{font-weight:700}
+@media(max-width:640px){
+ html.bp-category-mode .bpw-main{padding:16px 13px 28px!important}
+ html.bp-category-mode .bpw-main .wp-article h3.wp-mh{padding:10px 11px!important}
+}
+@media(prefers-reduced-motion:reduce){html.bp-category-mode .bpw-main *{scroll-behavior:auto!important;transition:none!important}}
