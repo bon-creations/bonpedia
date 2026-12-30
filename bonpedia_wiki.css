@@ -280,3 +280,12 @@ html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .bpw-info{backgrou
 html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .bpw-info .ib-h,html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .bpw-info th{background:#eaecf0!important;color:#202122!important;font-family:Arial,sans-serif!important}
 html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .bp-home-welcome,html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .bp-home-recent{border:1px solid #a2a9b1!important;border-radius:2px!important;background:#fff!important;box-shadow:none!important}
 html:not(.bonfu):not(.bp-category-mode) body.bpw-on .bpw-main .bp-home-welcome>img{border-radius:0!important;border:1px solid #a2a9b1!important}
+
+
+/* v2904: archive room background (ruled paper and binder rings) must not leak into Bonpedia article pages */
+html[data-room="archive"]:has(body.bpw-on)::before,
+html[data-room="archive"]:has(body.bpw-on)::after{display:none!important;content:none!important;background:none!important}
+html[data-room="archive"]:has(body.bpw-on) body.bpw-on,
+html[data-room="archive"]:has(body.bpw-on) body.bpw-on .bpw-main,
+html[data-room="archive"]:has(body.bpw-on) body.bpw-on .bpw-main .wp-article{background-image:none!important}
+html[data-room="archive"]:has(body.bpw-on) body.bpw-on .bpw-main{background:#fff!important;color:#202122!important}
