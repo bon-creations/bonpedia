@@ -363,7 +363,7 @@ if(document.readyState!=='loading')init();else document.addEventListener('DOMCon
 /* ボン風(図鑑ノート)と元ネタ風(百科事典)の切りかえ。最初は元ネタ風 */
 (function(){var K="bpStyle",R=document.documentElement,on=false;try{on=localStorage.getItem(K)==="bon"}catch(e){}
 if(on)R.classList.add("bonfu");
-var l=document.createElement("link");l.rel="stylesheet";l.href="bp_bonfu.css?v=2902";(document.head||R).appendChild(l);var cd=document.createElement("link");cd.rel="stylesheet";cd.href="bp_category_design.css?v=2906";(document.head||R).appendChild(cd);
+var l=document.createElement("link");l.rel="stylesheet";l.href="bp_bonfu.css?v=2902";(document.head||R).appendChild(l);
 function ready(){var h=document.querySelectorAll(".bpw-main h3.wp-mh");for(var i=0;i<h.length;i++)h[i].classList.add("bf"+(i%7));
 /* 付箋「知ってること、おしえたよ」(口調は担当ごと)。ガタリさんが選んだ記事だけ(ファイル名:担当)。
    分類の担当: ボンについて・一生=ひょえ/からだ・自然=ねむ/暮らし=もぐ/地理・娯楽=おこ/音楽・国際=にこ/歴史=てれ/科学・Bonpedia=にじ */
@@ -371,11 +371,10 @@ var MEMO={"bp_g7-sakusha.html":"にじ","bp_g3-kankyo.html":"みんな","bp_w14-
 var at0=h.length?(h[0].closest("details")||h[0]):((document.querySelector(".wp-article")||{}).firstChild||document.querySelector(".bpw-main h2,.bpw-main h3")||document.querySelector("body>h2"));
 if(who&&at0){var at=at0,f=document.createElement("div"),C={"ひょえ":"#CFE1FA","おこ":"#FFD0C8","にこ":"#FFF0A0","もぐ":"#D5F0C8","ねむ":"#E5D8F8","てれ":"#FFD6E8","にじ":"#E5E0F8","みんな":"#FFF3D6"};f.className="bf-fusen";var ws=who.split("・");f.style.background=ws.length>1?"linear-gradient(100deg,"+ws.map(function(w){return C[w]}).join(",")+")":C[who];var T={"おこ":"知ってること、おしえたわよ","もぐ":"知ってること、おしえたよ〜","てれ":"知ってること、おしえました……","にじ":"知ってること、おしえたのである"};f.innerHTML="<b>"+who+"の メモ</b>"+(T[who]||"知ってること、おしえたよ");at.parentNode.insertBefore(f,at);var out=function(){var d;while((d=f.parentNode&&f.parentNode.closest("details")))d.parentNode.insertBefore(f,d)};out();setTimeout(out,400);window.addEventListener("load",out)}
 var b=document.createElement("button");b.type="button";b.className="bf-switch";
-function mode(){try{return localStorage.getItem(K)||"moto"}catch(e){return "moto"}}
-function category(){var p=document.querySelector(".wp-bc"),s=p?p.textContent:"";var map=[["ボンについて","profile"],["ボンの一生","life"],["からだ・本能・言葉","body"],["暮らしと社会","living"],["かがくとぎじゅつ","science"],["地理と交通","travel"],["歴史","history"],["音楽","music"],["国際関係とあいさつ","international"],["しぜん・ふしぎ","nature"],["娯楽","entertainment"],["Bonpedia","bonpedia"]];var found="";for(var i=0;i<map.length;i++)if(s.indexOf(map[i][0])>=0){found=map[i][1];break}var file=location.pathname.split("/").pop();if(/^(bp_g10-ongaku|bp_g10-minzoku|bp_g10-charasong|bp_song-)/.test(file))found="music";if(/^(bp_w12|bp_g7-yakusha)/.test(file))found="history";if(/^(bp_w9|bp_m[123]|bp_a1|bp_g9-|bp_g20-korokorozaka)/.test(file))found="travel";if(/^(bp_w17|bp_g3-kagaku)/.test(file))found="science";if(/^(bp_w19|bp_w7|bp_g8-omajinai)/.test(file))found="nature";if(/^(bp_w18|bp_w22|bp_g22-)/.test(file))found="international";if(/^(bp_g11-|bp_about|bp_koushin|bp_g3-hakase)/.test(file))found="bonpedia";if(found==="living"&&/bp_g(2|3)-.*(gohan|gyudon|goma|zosui|kome|onigiri|kanzume|agemono|cake|hamburger|ramen|buttergohan|asagohan)/.test(file))found="recipe";if(found==="entertainment"&&/(game|bonbon|bontopia|pachinko|oku)/i.test(file))found="game";return found}
-function apply(){var m=mode();R.classList.toggle("bonfu",m==="bon");R.classList.toggle("bp-category-mode",m==="category");R.setAttribute("data-bp-category",m==="category"?category():"");}
-function label(){var m=mode();b.textContent=m==="moto"?"📒 ノート風にする":m==="bon"?"🗂️ カテゴリ別デザインにする":"📖 百科事典風にする"}
-b.addEventListener("click",function(){var m=mode(),n=m==="moto"?"bon":m==="bon"?"category":"moto";try{localStorage.setItem(K,n)}catch(e){}apply();label()});apply();label();
+function mode(){try{var m=localStorage.getItem(K);if(m==="bon")return "bon";if(m==="category"){localStorage.setItem(K,"moto");return "moto"}return "moto"}catch(e){return "moto"}}
+function apply(){var m=mode();R.classList.toggle("bonfu",m==="bon");R.classList.remove("bp-category-mode");R.removeAttribute("data-bp-category")}
+function label(){b.textContent=mode()==="bon"?"📖 百科事典風にする":"📒 ノート風にする"}
+b.addEventListener("click",function(){var n=mode()==="bon"?"moto":"bon";try{localStorage.setItem(K,n)}catch(e){}apply();label()});apply();label();
 var row=document.createElement("div");row.className="bf-switchrow";row.appendChild(b);
 var bar=document.querySelector(".bpw-bar"),m=document.querySelector("main")||document.body;
 if(bar&&bar.parentNode)bar.parentNode.insertBefore(row,bar.nextSibling);else m.insertBefore(row,m.firstChild)}
