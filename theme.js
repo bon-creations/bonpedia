@@ -363,7 +363,7 @@ if(document.readyState!=='loading')init();else document.addEventListener('DOMCon
 /* ボン風(図鑑ノート)と元ネタ風(百科事典)の切りかえ。最初は元ネタ風 */
 (function(){var K="bpStyle",R=document.documentElement,on=false;try{on=localStorage.getItem(K)==="bon"}catch(e){}
 if(on)R.classList.add("bonfu");
-var l=document.createElement("link");l.rel="stylesheet";l.href="bp_bonfu.css?v=1803";(document.head||R).appendChild(l);var cd=document.createElement("link");cd.rel="stylesheet";cd.href="bp_category_design.css?v=2898";(document.head||R).appendChild(cd);
+var l=document.createElement("link");l.rel="stylesheet";l.href="bp_bonfu.css?v=1803";(document.head||R).appendChild(l);var cd=document.createElement("link");cd.rel="stylesheet";cd.href="bp_category_design.css?v=2900";(document.head||R).appendChild(cd);
 function ready(){var h=document.querySelectorAll(".bpw-main h3.wp-mh");for(var i=0;i<h.length;i++)h[i].classList.add("bf"+(i%7));
 /* 付箋「知ってること、おしえたよ」(口調は担当ごと)。ガタリさんが選んだ記事だけ(ファイル名:担当)。
    分類の担当: ボンについて・一生=ひょえ/からだ・自然=ねむ/暮らし=もぐ/地理・娯楽=おこ/音楽・国際=にこ/歴史=てれ/科学・Bonpedia=にじ */
