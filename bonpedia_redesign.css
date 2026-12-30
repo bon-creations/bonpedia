@@ -301,3 +301,24 @@ html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="bonpedia"] .bp-home-ca
  html.bp-category-mode .bpw-main .bp-home-cat summary{grid-template-columns:minmax(0,1fr) 88px;min-height:112px}
  html.bp-category-mode .bpw-main .bp-home-cat-art{width:88px;height:78px}
 }
+
+/* v2898: スマートフォンでは記事名と説明文を上下に並べ、タイトルの縦折り返しを防ぐ */
+@media(max-width:640px){
+ html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="world"] li{
+  display:block;
+  min-width:0;
+ }
+ html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="world"] li a{
+  display:block;
+  width:auto;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  word-break:normal;
+ }
+ html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="world"] li span{
+  display:block;
+  width:auto;
+  max-width:100%;
+  margin-top:3px;
+ }
+}
