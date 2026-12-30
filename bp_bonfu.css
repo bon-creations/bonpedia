@@ -55,3 +55,126 @@ html.bonfu[data-bm-theme="dark"] .wp-article p,html.bonfu[data-bm-theme="dark"] 
 html.bonfu[data-bm-theme="dark"] .bpw-main .wp-article a{color:#9CC3FF!important}
 html.bonfu[data-bm-theme="dark"] .bpw-main .bp-article-meta,html.bonfu[data-bm-theme="dark"] .bpw-main .bp-article-meta :is(p,b,time){color:#3E2F22!important}
 html.bonfu[data-bm-theme="dark"] .bpw-main .bp-article-meta a,html.bonfu[data-bm-theme="dark"] .bpw-main .bp-aside a{color:#0645AD!important}
+
+
+/* v2902: ノート風を「書き込みのある一冊の観察ノート」に再設計 */
+html.bonfu body{
+ background-color:#e9dfc9!important;
+ background-image:radial-gradient(rgba(111,83,49,.12) .8px,transparent 1px)!important;
+ background-size:13px 13px!important;
+}
+html.bonfu .bpw-bar{
+ position:relative!important;display:flex!important;flex-wrap:wrap!important;gap:8px!important;
+ padding:10px 12px!important;background:linear-gradient(110deg,#87613f,#b58a5b 55%,#8d6848)!important;
+ border:0!important;border-bottom:5px solid #65452d!important;border-radius:0!important;
+ box-shadow:0 4px 10px rgba(54,38,22,.22)!important;
+}
+html.bonfu .bpw-bar::after{
+ content:"BON FIELD NOTES  /  ぼん界観察ノート";display:block;flex:1 0 100%;
+ padding-top:5px;border-top:1px solid rgba(255,248,230,.35);
+ color:#fff5df;font:700 9px/1.4 ui-monospace,monospace;letter-spacing:.14em;text-align:right;
+}
+html.bonfu .bpw-bar a.logo{
+ order:4!important;flex:1 0 100%!important;justify-content:center!important;
+ min-width:0!important;max-width:100%!important;padding:8px 12px!important;
+ border:2px solid #765333!important;border-radius:5px 14px 5px 14px!important;
+ background:#fff8e8!important;box-shadow:3px 4px 0 rgba(55,37,20,.22)!important;
+}
+html.bonfu .bpw-bar a.logo img.bp-logo-image{max-width:min(100%,300px)!important;max-height:100px!important;object-fit:contain!important}
+html.bonfu .bpw-bar .menu,html.bonfu .bpw-bar #bp-copy-link,html.bonfu .bpw-bar #bp-refresh-page{
+ border:2px solid #65452d!important;border-radius:7px!important;background:#fff2d4!important;
+ color:#4a3422!important;box-shadow:2px 2px 0 rgba(55,37,20,.2)!important;
+}
+html.bonfu .bpw-main{
+ max-width:1040px!important;margin:16px auto!important;padding:24px 22px 40px 48px!important;
+ border:1px solid #b9a17d!important;border-radius:4px 13px 13px 4px!important;
+ background-color:#fffdf5!important;
+ background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(122,159,184,.22) 31px 32px)!important;
+ box-shadow:0 8px 22px rgba(74,52,29,.2),inset 0 0 0 5px rgba(190,164,126,.12)!important;
+}
+html.bonfu .bpw-main::before{
+ left:14px!important;top:18px!important;bottom:18px!important;width:15px!important;
+ background:radial-gradient(circle,#e9dfc9 0 5px,#a78b68 5.5px 6.5px,transparent 7px) 0 0/15px 34px!important;
+}
+html.bonfu .bpw-main header#top{
+ margin:0 0 18px!important;padding:10px 12px 14px!important;
+ border:0!important;border-bottom:2px dashed #b69b73!important;
+ background:linear-gradient(90deg,rgba(245,224,181,.55),rgba(255,253,245,.1))!important;
+ box-shadow:none!important;
+}
+html.bonfu .bpw-main header#top h1{
+ display:inline-block!important;max-width:100%;margin:0 0 8px!important;
+ padding:7px 18px!important;border:2px solid #8d6b48!important;
+ border-radius:4px 12px 5px 12px!important;background:#fffaf0!important;
+ color:#493522!important;font-family:"Yomogi","Klee One",cursive!important;
+ font-size:clamp(25px,5vw,36px)!important;box-shadow:3px 3px 0 #d7bd91!important;
+ transform:rotate(-.7deg)!important;
+}
+html.bonfu .bpw-main header#top h1::after{display:none!important}
+html.bonfu .bpw-main header#top .wp-tabs{border-bottom:1px dashed #b69b73!important}
+html.bonfu .bpw-main h2{
+ margin:26px 0 12px!important;padding:5px 12px!important;
+ border-left:5px solid #9b7650!important;border-bottom:1px dashed #c5ad88!important;
+ background:rgba(245,231,202,.68)!important;color:#4a3625!important;
+ font-family:"Yomogi","Klee One",cursive!important;font-size:clamp(19px,4vw,24px)!important;
+}
+html.bonfu .bpw-main h2::after{display:none!important}
+html.bonfu .bpw-main h3.wp-mh{
+ display:block!important;width:fit-content;max-width:calc(100% - 12px);min-width:0!important;
+ padding:7px 60px 7px 16px!important;margin:22px 0 12px 4px!important;
+ border:0!important;border-left:4px solid #94744f!important;border-radius:3px 9px 3px 9px!important;
+ background:var(--tp,rgba(250,214,110,.7))!important;
+ box-shadow:2px 3px 0 rgba(91,65,37,.12)!important;transform:rotate(-.5deg)!important;
+}
+html.bonfu .bpw-main h3.wp-mh::after{width:38px!important;height:38px!important;margin-top:-19px!important}
+html.bonfu .bpw-main p,html.bonfu .bpw-main li{
+ color:#403326!important;line-height:32px!important;
+}
+html.bonfu .bpw-main .bpw-info{
+ border:2px solid #b69b73!important;border-radius:7px!important;
+ background:#fff9e9!important;box-shadow:3px 4px 0 rgba(91,65,37,.12)!important;
+}
+html.bonfu .bpw-main .bpw-info .ib-h{
+ background:#d9c29a!important;color:#493522!important;
+ font-family:"Yomogi","Klee One",cursive!important;border-bottom:1px solid #b69b73!important;
+}
+html.bonfu .bpw-main .bpw-info th{background:#f1e4c9!important;color:#493522!important}
+html.bonfu .bpw-main .bpw-info td,html.bonfu .bpw-main .bpw-info th{border-color:#dfcfb1!important}
+html.bonfu .bpw-main .wp-box,html.bonfu .bpw-main .wp-main,html.bonfu .bpw-main .wp-refs{
+ border:1px solid #c8b28e!important;border-radius:5px!important;
+ background:rgba(255,250,236,.92)!important;box-shadow:2px 3px 0 rgba(91,65,37,.08)!important;
+}
+html.bonfu .bpw-main .wp-box h3{background:#efe0bd!important;color:#493522!important}
+html.bonfu .bpw-main a{color:#315f86!important;text-decoration:underline;text-decoration-color:rgba(49,95,134,.35);text-underline-offset:2px}
+html.bonfu .bpw-main .bp-aside{
+ border:1px dashed #a78b68!important;border-left:5px solid #c69a56!important;
+ border-radius:3px 8px 3px 8px!important;background:#fff0b5!important;
+ box-shadow:2px 4px 8px rgba(70,50,27,.12)!important;
+}
+html.bonfu .bpw-main .bp-home-welcome{
+ border:2px solid #b69b73!important;border-radius:8px!important;
+ background:#fff8e7!important;box-shadow:3px 4px 0 rgba(91,65,37,.12)!important;
+}
+html.bonfu .bpw-main .bp-home-welcome>img{border:2px solid #b69b73!important;border-radius:6px!important}
+html.bonfu .bpw-main .bp-home-recent{border:1px dashed #b69b73!important;border-radius:6px!important;background:#fffaf0!important}
+html.bonfu .bpw-main .wp-bc{color:#7a6248!important}
+html.bonfu .bpw-main .wp-pn a{border:1px dashed #ad926c!important;border-radius:5px!important;background:#fff8e8!important}
+html.bonfu .bf-switch{
+ border:2px solid #765333!important;border-radius:5px 12px 5px 12px!important;
+ background:#fff1c6!important;color:#493522!important;box-shadow:2px 3px 0 #c9a879!important;
+}
+@media(max-width:640px){
+ html.bonfu .bpw-main{margin:10px 6px!important;padding:18px 12px 30px 30px!important}
+ html.bonfu .bpw-main::before{left:7px!important;width:12px!important}
+ html.bonfu .bpw-main h3.wp-mh{max-width:calc(100% - 6px);padding-right:48px!important}
+ html.bonfu .bpw-main h3.wp-mh::after{width:32px!important;height:32px!important;margin-top:-16px!important;right:5px!important}
+ html.bonfu .bpw-main .bpw-info{float:none!important;width:100%!important;margin:8px 0 14px!important}
+}
+html.bonfu[data-bm-theme="dark"] .bpw-main{
+ background-color:#2b251d!important;
+ background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(135,160,177,.16) 31px 32px)!important;
+ border-color:#6f5a42!important;
+}
+html.bonfu[data-bm-theme="dark"] .bpw-main h2{background:rgba(91,74,51,.55)!important;color:#f2e6d1!important}
+html.bonfu[data-bm-theme="dark"] .bpw-main p,html.bonfu[data-bm-theme="dark"] .bpw-main li{color:#f0e4cf!important}
+html.bonfu[data-bm-theme="dark"] .bpw-main .bpw-info,html.bonfu[data-bm-theme="dark"] .bpw-main .wp-box,html.bonfu[data-bm-theme="dark"] .bpw-main .wp-main,html.bonfu[data-bm-theme="dark"] .bpw-main .wp-refs{background:#393024!important;color:#f0e4cf!important;border-color:#806b50!important}
