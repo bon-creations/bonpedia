@@ -178,3 +178,88 @@ html.bonfu[data-bm-theme="dark"] .bpw-main{
 html.bonfu[data-bm-theme="dark"] .bpw-main h2{background:rgba(91,74,51,.55)!important;color:#f2e6d1!important}
 html.bonfu[data-bm-theme="dark"] .bpw-main p,html.bonfu[data-bm-theme="dark"] .bpw-main li{color:#f0e4cf!important}
 html.bonfu[data-bm-theme="dark"] .bpw-main .bpw-info,html.bonfu[data-bm-theme="dark"] .bpw-main .wp-box,html.bonfu[data-bm-theme="dark"] .bpw-main .wp-main,html.bonfu[data-bm-theme="dark"] .bpw-main .wp-refs{background:#393024!important;color:#f0e4cf!important;border-color:#806b50!important}
+
+
+/* v2910: notebook refinement - calmer paper, restrained decorations, no broken text-level rules */
+html.bonfu body{
+ background-color:#e8dfcf!important;
+ background-image:radial-gradient(rgba(112,86,55,.075) .65px,transparent .8px)!important;
+ background-size:18px 18px!important;
+}
+html.bonfu .bpw-main{
+ background-color:#fffdf6!important;
+ background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(133,164,185,.13) 31px 32px)!important;
+ border:1px solid #cdbb9d!important;
+ border-left:0!important;
+ border-radius:5px 12px 12px 5px!important;
+ box-shadow:0 5px 16px rgba(74,52,29,.14),inset 0 0 0 4px rgba(190,164,126,.09)!important;
+ padding:24px 24px 36px 48px!important;
+}
+html.bonfu .bpw-main::before{
+ left:13px!important;top:20px!important;bottom:20px!important;width:14px!important;
+ background:radial-gradient(circle,#e8dfcf 0 4px,#b9a17e 4.5px 5.5px,transparent 6px) 0 0/14px 38px!important;
+}
+html.bonfu .wp-article p,html.bonfu .wp-article li{
+ line-height:1.9!important;
+ padding:2px 0!important;
+ background-image:none!important;
+}
+html.bonfu .wp-article li li,html.bonfu .wp-article li p{background-image:none!important}
+html.bonfu .bpw-main header#top{
+ margin:0 0 22px!important;padding:10px 12px 16px!important;
+ border-bottom:1px dashed #c5ad88!important;
+ background:linear-gradient(90deg,rgba(245,231,202,.36),transparent)!important;
+}
+html.bonfu .bpw-main header#top h1{
+ transform:none!important;box-shadow:2px 2px 0 #d7bd91!important;
+ border-radius:5px 10px 5px 10px!important;
+}
+html.bonfu .bpw-main h2{
+ transform:none!important;
+ background:linear-gradient(90deg,rgba(245,231,202,.72),rgba(245,231,202,.18))!important;
+ border-left:4px solid #ad8a5f!important;
+ border-bottom:1px solid #d9c8aa!important;
+ padding:7px 12px!important;
+}
+html.bonfu .bpw-main h3.wp-mh{
+ min-width:0!important;max-width:calc(100% - 8px)!important;
+ transform:none!important;box-shadow:1px 2px 0 rgba(91,65,37,.1)!important;
+ border-radius:3px 8px 3px 8px!important;
+}
+html.bonfu .bpw-main h3.wp-mh::after{
+ width:32px!important;height:32px!important;margin-top:-16px!important;
+ border-width:2px!important;
+}
+html.bonfu .bpw-main p,html.bonfu .bpw-main li{line-height:1.9!important}
+html.bonfu .bpw-main .bpw-info{
+ box-shadow:2px 3px 0 rgba(91,65,37,.08)!important;
+}
+html.bonfu .bpw-main .wp-box,html.bonfu .bpw-main .wp-main,html.bonfu .bpw-main .wp-refs{
+ box-shadow:1px 2px 0 rgba(91,65,37,.06)!important;
+}
+html.bonfu .bpw-bar{
+ border-radius:6px 12px 6px 6px!important;
+ box-shadow:0 3px 7px rgba(54,38,22,.14)!important;
+}
+html.bonfu .bpw-bar a.logo{
+ max-width:100%!important;overflow:hidden;
+}
+html.bonfu .bpw-bar a.logo img{max-width:min(100%,250px)!important;max-height:82px!important;object-fit:contain}
+html.bonfu .bpw-main .bp-aside{
+ transform:none!important;box-shadow:1px 2px 5px rgba(70,50,27,.09)!important;
+ border-radius:4px 8px 4px 8px!important;
+}
+html.bonfu .bpw-main .bp-home-welcome,html.bonfu .bpw-main .bp-home-recent{
+ box-shadow:1px 2px 0 rgba(91,65,37,.08)!important;
+}
+@media(max-width:640px){
+ html.bonfu .bpw-main{margin:10px 5px!important;padding:18px 12px 28px 30px!important}
+ html.bonfu .bpw-main::before{left:7px!important;width:12px!important}
+ html.bonfu .bpw-main h3.wp-mh{padding:7px 46px 7px 12px!important}
+ html.bonfu .bpw-main h3.wp-mh::after{width:28px!important;height:28px!important;margin-top:-14px!important;right:5px!important}
+}
+html.bonfu[data-bm-theme="dark"] .bpw-main{
+ background-color:#2b251d!important;
+ background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(135,160,177,.10) 31px 32px)!important;
+}
+html.bonfu[data-bm-theme="dark"] .wp-article p,html.bonfu[data-bm-theme="dark"] .wp-article li{background-image:none!important}
