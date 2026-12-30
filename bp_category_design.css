@@ -192,3 +192,88 @@ html.bp-category-mode[data-bp-category="game"] .wp-article a{font-weight:700}
  html.bp-category-mode .bpw-main .wp-article h3.wp-mh{padding:10px 11px!important}
 }
 @media(prefers-reduced-motion:reduce){html.bp-category-mode .bpw-main *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* v2900: カテゴリ別モードの共通ヘッダーを展示室ごとの意匠にする */
+html.bp-category-mode .bpw-bar{
+  position:relative!important;
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:10px!important;min-width:0!important;width:100%!important;max-width:100vw!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+  padding:12px clamp(12px,3.2vw,24px)!important;
+  border:0!important;border-bottom:4px solid var(--bp-accent,#756a57)!important;
+  background:var(--bp-bar-bg,linear-gradient(120deg,#526a5c,#71836b))!important;
+  box-shadow:0 5px 16px rgba(35,30,24,.16)!important;
+}
+html.bp-category-mode .bpw-bar::after{
+  content:var(--bp-bar-mark,"BONPEDIA / FIELD GUIDE");
+  order:99;display:block;flex:1 0 100%;min-width:0;
+  padding-top:5px;border-top:1px solid color-mix(in srgb,var(--bp-bar-ink,#fff) 28%,transparent);
+  color:var(--bp-bar-ink,#fff);font:700 9px/1.3 ui-monospace,monospace;
+  letter-spacing:.18em;text-align:right;opacity:.78;
+}
+html.bp-category-mode .bpw-bar .menu,
+html.bp-category-mode .bpw-bar .back,
+html.bp-category-mode .bpw-bar #bp-copy-link,
+html.bp-category-mode .bpw-bar #bp-refresh-page,
+html.bp-category-mode .bpw-bar #bp-clear-cache{
+  flex:0 0 auto!important;min-width:42px!important;max-width:100%!important;
+  border:1.5px solid var(--bp-bar-edge,#fff)!important;
+  border-radius:999px!important;background:var(--bp-bar-button,#fff8ea)!important;
+  color:var(--bp-bar-text,#39352e)!important;
+  box-shadow:0 2px 0 rgba(35,30,24,.12)!important;
+}
+html.bp-category-mode .bpw-bar a.logo{
+  order:4!important;flex:1 0 100%!important;width:100%!important;
+  min-width:0!important;max-width:100%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  position:relative!important;box-sizing:border-box!important;
+  padding:10px 12px!important;overflow:hidden!important;
+  border:2px solid var(--bp-bar-edge,#fff)!important;
+  border-radius:12px!important;background:var(--bp-logo-bg,#fffdf8)!important;
+  box-shadow:0 3px 0 rgba(35,30,24,.14)!important;
+}
+html.bp-category-mode .bpw-bar a.logo img.bp-logo-image{
+  display:block!important;max-width:min(100%,420px)!important;
+  width:auto!important;height:auto!important;max-height:clamp(100px,24vw,150px)!important;
+  object-fit:contain!important;margin:0 auto!important;
+}
+html.bp-category-mode .bpw-bar a.logo span.bp-home-version{
+  display:inline-flex!important;visibility:visible!important;position:absolute!important;
+  right:7px!important;bottom:6px!important;width:auto!important;height:auto!important;
+  max-width:calc(100% - 14px)!important;padding:3px 7px!important;margin:0!important;
+  overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;
+  border:1px solid var(--bp-bar-edge,#756a57)!important;border-radius:999px!important;
+  background:var(--bp-logo-bg,#fffdf8)!important;color:var(--bp-bar-text,#39352e)!important;
+  font:11px/1.2 ui-monospace,monospace!important;
+}
+html.bp-category-mode #bp-pgsearch{flex:1 0 100%;width:100%;min-width:0;max-width:100%}
+html.bp-category-mode #bp-pgsearch input{
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  border:2px solid var(--bp-accent)!important;border-radius:12px!important;
+  background:var(--bp-search-bg,#fffaf0)!important;color:var(--bp-bar-text,#39352e)!important;
+  box-shadow:0 3px 0 rgba(35,30,24,.1)!important;
+}
+html.bp-category-mode .bpw-bar .menu{padding:10px 15px!important}
+html.bp-category-mode .bpw-bar #bp-copy-link,
+html.bp-category-mode .bpw-bar #bp-refresh-page,
+html.bp-category-mode .bpw-bar #bp-clear-cache{width:44px!important;height:44px!important}
+html.bp-category-mode[data-bp-category="profile"]{--bp-bar-bg:linear-gradient(125deg,#9e536f,#c17b91);--bp-bar-edge:#f8dce5;--bp-bar-ink:#fff8fb;--bp-bar-text:#704052;--bp-logo-bg:#fff8f5;--bp-bar-button:#fff7f1;--bp-search-bg:#fff8ef;--bp-bar-mark:"PROFILE / CHARACTER FILE"}
+html.bp-category-mode[data-bp-category="life"]{--bp-bar-bg:linear-gradient(125deg,#657a59,#9ba77b);--bp-bar-edge:#e6edcf;--bp-bar-ink:#fff;--bp-bar-text:#43513b;--bp-logo-bg:#fffdf1;--bp-search-bg:#faffef;--bp-bar-mark:"LIFE / GROWTH ALBUM"}
+html.bp-category-mode[data-bp-category="body"]{--bp-bar-bg:linear-gradient(125deg,#39717a,#75a4a4);--bp-bar-edge:#d9eeee;--bp-bar-ink:#fff;--bp-bar-text:#315b61;--bp-logo-bg:#f7ffff;--bp-search-bg:#f3fbfb;--bp-bar-mark:"BODY / OBSERVATION FILE"}
+html.bp-category-mode[data-bp-category="living"],html.bp-category-mode[data-bp-category="recipe"]{--bp-bar-bg:linear-gradient(125deg,#94613c,#c18b59);--bp-bar-edge:#f5dfc2;--bp-bar-ink:#fffaf2;--bp-bar-text:#70482d;--bp-logo-bg:#fffaf0;--bp-search-bg:#fff9ed;--bp-bar-mark:"LIVING / DAILY JOURNAL"}
+html.bp-category-mode[data-bp-category="science"]{--bp-bar-bg:linear-gradient(125deg,#405777,#7186a6);--bp-bar-edge:#e0e7f2;--bp-bar-ink:#fff;--bp-bar-text:#3d506d;--bp-logo-bg:#fbfcff;--bp-search-bg:#f4f7fc;--bp-bar-mark:"SCIENCE / RESEARCH NOTES"}
+html.bp-category-mode[data-bp-category="travel"]{--bp-bar-bg:linear-gradient(125deg,#39757a,#6ba1a0);--bp-bar-edge:#d8eeeb;--bp-bar-ink:#fff;--bp-bar-text:#315f62;--bp-logo-bg:#f8fffb;--bp-search-bg:#f2fbf8;--bp-bar-mark:"ATLAS / TRAVEL GUIDE"}
+html.bp-category-mode[data-bp-category="history"]{--bp-bar-bg:linear-gradient(125deg,#70513c,#a17a5a);--bp-bar-edge:#eadac7;--bp-bar-ink:#fff8ee;--bp-bar-text:#654a36;--bp-logo-bg:#fffaf1;--bp-search-bg:#faf5eb;--bp-bar-mark:"HISTORY / ARCHIVE"}
+html.bp-category-mode[data-bp-category="music"]{--bp-bar-bg:linear-gradient(125deg,#5b4c70,#8a759d);--bp-bar-edge:#e8dff0;--bp-bar-ink:#fff;--bp-bar-text:#57476b;--bp-logo-bg:#fffaff;--bp-search-bg:#faf6fc;--bp-bar-mark:"MUSIC / LISTENING ROOM"}
+html.bp-category-mode[data-bp-category="international"]{--bp-bar-bg:linear-gradient(125deg,#347184,#66a0ad);--bp-bar-edge:#d9eef4;--bp-bar-ink:#fff;--bp-bar-text:#315c6b;--bp-logo-bg:#f7fdff;--bp-search-bg:#f1faff;--bp-bar-mark:"WORLD / PASSPORT"}
+html.bp-category-mode[data-bp-category="nature"]{--bp-bar-bg:linear-gradient(125deg,#4e7046,#83a16d);--bp-bar-edge:#e0edcf;--bp-bar-ink:#fff;--bp-bar-text:#405b39;--bp-logo-bg:#fbfff4;--bp-search-bg:#f5faed;--bp-bar-mark:"NATURE / FIELD NOTE"}
+html.bp-category-mode[data-bp-category="entertainment"],html.bp-category-mode[data-bp-category="game"]{--bp-bar-bg:linear-gradient(125deg,#874b4d,#c07769);--bp-bar-edge:#f4d9cb;--bp-bar-ink:#fffaf5;--bp-bar-text:#704044;--bp-logo-bg:#fffaf7;--bp-search-bg:#fff5ef;--bp-bar-mark:"PLAY / ENTERTAINMENT"}
+html.bp-category-mode[data-bp-category="bonpedia"]{--bp-bar-bg:linear-gradient(125deg,#686052,#958a76);--bp-bar-edge:#e7e0d1;--bp-bar-ink:#fff;--bp-bar-text:#514b40;--bp-logo-bg:#fffdf7;--bp-search-bg:#f7f4ec;--bp-bar-mark:"BONPEDIA / EDITORIAL OFFICE"}
+@media(max-width:640px){
+ html.bp-category-mode .bpw-bar{gap:7px!important;padding:9px 12px!important}
+ html.bp-category-mode .bpw-bar .menu{padding:9px 12px!important}
+ html.bp-category-mode .bpw-bar a.logo{padding:8px 9px!important}
+ html.bp-category-mode .bpw-bar a.logo img.bp-logo-image{max-height:clamp(100px,25vw,145px)!important}
+ html.bp-category-mode .bpw-bar::after{font-size:8px}
+}
