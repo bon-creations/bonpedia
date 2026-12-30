@@ -196,3 +196,108 @@
  html.bp-category-mode[data-bm-oyasumi]html[data-bm-oyasumi] .bpw-main .bp-home-cat-desc, html.bp-category-mode[data-bm-oyasumi]html[data-bm-oyasumi] .bpw-main .bp-home-cat li span{color:#D9D0BC}
  html.bp-category-mode[data-bm-oyasumi]html[data-bm-oyasumi] .bpw-main .bp-home-cat li a{color:#E8DDBF}
  html.bp-category-mode[data-bm-oyasumi]html[data-bm-oyasumi] .bpw-main .bp-home-recent-fold, html.bp-category-mode[data-bm-oyasumi]html[data-bm-oyasumi] .bpw-main .wp-lead{background:#211F1A;color:#E8DDBF}
+
+
+/* v2892: カテゴリ別トップを「色違いカード」から、展示室ごとの造形へ */
+html.bp-category-mode .bpw-main .bp-home-categories{gap:18px}
+html.bp-category-mode .bpw-main .bp-home-cat{border-width:1.5px;box-shadow:0 7px 18px rgba(40,35,28,.11)}
+html.bp-category-mode .bpw-main .bp-home-cat summary{min-height:126px;padding:16px 15px;grid-template-columns:minmax(0,1fr) 104px}
+html.bp-category-mode .bpw-main .bp-home-cat-art{width:104px;height:92px;transition:transform .2s ease}
+html.bp-category-mode .bpw-main .bp-home-cat[open] .bp-home-cat-art{transform:scale(.96)}
+html.bp-category-mode .bpw-main .bp-home-cat-title b{font-size:19px}
+html.bp-category-mode .bpw-main .bp-home-cat-title small{font-size:10px;letter-spacing:.08em}
+html.bp-category-mode .bpw-main .bp-home-cat-desc{min-height:66px;padding:12px 15px;font-size:13px}
+html.bp-category-mode .bpw-main .bp-home-cat ul{padding:9px 15px 14px}
+html.bp-category-mode .bpw-main .bp-home-cat li{padding-top:8px;padding-bottom:8px}
+
+/* 01 ボンについて：人物ファイル。肖像窓とプロフィール欄 */
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="world"]{border:2px solid #B77B68;border-radius:14px 4px 14px 4px;background:#FFF8F3}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="world"] summary{grid-template-columns:1fr 88px;background:linear-gradient(110deg,#F7E1D9,#FFF8F3)}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="world"] .bp-home-cat-art{width:82px;height:82px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px #B77B68}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="world"] .bp-home-cat-desc{background:#FFF0F2;border-left:5px solid #B77B68;margin:0 12px 0;padding-left:12px}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="world"] li{display:flex;align-items:baseline;gap:7px}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="world"] li::before{position:static;flex:none}
+
+/* 02 一生：成長アルバム。写真台紙と年譜 */
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="life"]{border:1px solid #C49A4F;border-radius:3px;background:repeating-linear-gradient(0deg,#FFFAEC 0 31px,#F1E5C8 32px)}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="life"] summary{background:#F4E4BD;border-bottom:3px double #C49A4F}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="life"] .bp-home-cat-art{padding:4px;background:#fff;transform:rotate(3deg);box-shadow:2px 3px 0 #C49A4F}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="life"] .bp-home-cat-desc{background:rgba(255,255,255,.58);font-family:"Yomogi",cursive}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="life"] ul{border-left:2px solid #C49A4F;margin-left:18px}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="life"] li::before{left:-5px;background:#C49A4F;border:2px solid #FFFAEC;width:8px;height:8px;border-radius:50%}
+
+/* 03 からだ：医療・観察カルテ */
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="body"]{border:2px solid #83A98A;border-radius:2px;background-color:#F4FAF2;background-image:linear-gradient(rgba(76,137,97,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(76,137,97,.09) 1px,transparent 1px);background-size:16px 16px}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="body"] summary{background:rgba(222,241,224,.94);border-bottom:2px solid #83A98A}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="body"] .bp-home-cat-art{object-fit:contain;background:#F8FFF6;border:2px dashed #83A98A;border-radius:4px}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="body"] .bp-home-cat-desc{background:#F8FFF6;border:1px solid #B6D0B8;margin:8px 10px 0}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="body"] li{border-bottom:1px solid rgba(74,126,92,.2)}
+
+/* 04 暮らし：生活情報誌の表紙・見出し */
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="society"]{border:0;border-top:7px solid #7799B5;border-bottom:3px solid #304F69;border-radius:0;background:#F4F8FC;box-shadow:0 4px 12px rgba(48,79,105,.12)}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="society"] summary{grid-template-columns:minmax(0,1fr) 100px;background:linear-gradient(90deg,#DCEAF5 0 68%,#C5D9E9 68%);border:0}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="society"] .bp-home-cat-art{border:0;border-radius:0;box-shadow:5px 5px 0 #A9C1D5;filter:saturate(.78)}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="society"] .bp-home-cat-desc{font-family:Georgia,"Yu Mincho",serif;border-bottom:2px solid #7799B5}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="society"] li{border-bottom:1px solid #C9D8E4}
+
+/* 05 科学：実験室のラベルと計測目盛り */
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="science"]{border:2px solid #9D8ABD;border-radius:5px;background:#F8F5FD}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="science"] summary{background:linear-gradient(135deg,#E8E0F5,#F8F5FD);border-bottom:2px dashed #9D8ABD}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="science"] summary::after{content:"LAB / 05";font:700 9px/1 monospace;letter-spacing:.12em;top:auto;bottom:5px;right:12px;opacity:.6}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="science"] .bp-home-cat-art{object-fit:contain;background:radial-gradient(circle,#fff 0 36%,#E8E0F5 37% 100%);border:2px dashed #9D8ABD}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="science"] .bp-home-cat-desc{border-left:4px solid #8170A7;background:#F0EBF8}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="science"] li::before{border-radius:0;transform:rotate(45deg)}
+
+/* 06 地理：折りたたみ地図と地図記号 */
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="geography"]{border:1px solid #6EA9A2;border-radius:2px;background:#F1FAF8}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="geography"] summary{background:linear-gradient(135deg,#D7EFEB,#F1FAF8);border-bottom:1px solid #6EA9A2}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="geography"] .bp-home-cat-art{border-radius:50% 50% 50% 4px;transform:rotate(-5deg);box-shadow:3px 3px 0 #B3D9D2}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="geography"] .bp-home-cat-desc{background-image:linear-gradient(90deg,transparent 0 12px,#A7D0C9 12px 13px,transparent 13px);padding-left:22px}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="geography"] ul{background-image:linear-gradient(rgba(71,145,137,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(71,145,137,.09) 1px,transparent 1px);background-size:18px 18px}
+
+/* 07 歴史：古文書・蔵書票 */
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="history"]{border:4px double #A88A65;border-radius:0;background:#F7F0E2}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="history"] summary{background:repeating-linear-gradient(135deg,#E9DDC8 0 8px,#F4EBDD 8px 16px);border-bottom:3px double #A88A65}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="history"] .bp-home-cat-art{filter:sepia(.5);border:3px double #98764E;border-radius:0}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="history"] .bp-home-cat-title b{font-family:"Shippori Mincho",serif;letter-spacing:.1em}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="history"] li{border-bottom:1px dotted #A88A65}
+
+/* 08 音楽：レコード盤とジャケット */
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="music"]{border:1px solid #8177B2;border-radius:12px 3px 12px 3px;background:#F5F3FC}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="music"] summary{background:linear-gradient(135deg,#DCD8F1,#F5F3FC)}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="music"] .bp-home-cat-art{border-radius:50%;border:5px double #8177B2;box-shadow:0 0 0 4px #E7E3F6}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="music"] .bp-home-cat-desc{text-align:center;font-family:Georgia,serif;letter-spacing:.04em}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="music"] li{padding-left:22px}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="music"] li::before{border-radius:50%;width:7px;height:7px}
+
+/* 09 国際：パスポートと入国スタンプ */
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="international"]{border:3px solid #7897BD;border-radius:10px;background:#F2F7FC}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="international"] summary{background:linear-gradient(120deg,#D9E7F7,#F2F7FC);border-bottom:1px dashed #7897BD}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="international"] .bp-home-cat-art{border-radius:8px 8px 24px 8px;transform:rotate(3deg);box-shadow:2px 3px 0 #B3C9E2}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="international"] .bp-home-cat-desc{border:1px dashed #7897BD;margin:8px 10px 0;background:#F8FBFF}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="international"] li{border-bottom:1px dashed #A8BCD4}
+
+/* 10 自然：植物標本ラベル */
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="nature"]{border:1px solid #8CA978;border-radius:18px 3px 18px 3px;background:#F5F9EF}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="nature"] summary{background:linear-gradient(135deg,#E0EBCF,#F5F9EF);border-radius:16px 2px 0 0}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="nature"] .bp-home-cat-art{border-radius:48% 4px 48% 4px;transform:rotate(3deg);border:2px solid #8CA978}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="nature"] .bp-home-cat-desc{margin:0 12px;border-bottom:1px solid #8CA978;font-family:"Yomogi",cursive}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="nature"] li::before{border-radius:100% 0 100% 0;transform:rotate(35deg)}
+
+/* 11 娯楽：ゲームセンターの筐体パネル */
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="entertainment"]{border:3px solid #B75F8B;border-radius:12px;background:#FFF4F8;box-shadow:0 5px 0 #E8B8CC}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="entertainment"] summary{background:linear-gradient(135deg,#F8DCE9,#FFF4F8);border-bottom:3px solid #B75F8B}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="entertainment"] .bp-home-cat-art{border:3px solid #B75F8B;border-radius:8px;box-shadow:3px 3px 0 #E8B8CC}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="entertainment"] .bp-home-cat-title b{text-shadow:1px 1px 0 #F2D2E1}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="entertainment"] li a{display:inline-block;padding:2px 7px;border:1px solid #E2A9C2;border-radius:5px;background:#fff}
+
+/* 12 Bonpedia：編集資料のファイルボックス */
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="bonpedia"]{border:1px solid #999083;border-top:8px solid #81796B;border-radius:2px;background:repeating-linear-gradient(0deg,#F6F3EC 0 27px,#E9E5DC 28px)}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="bonpedia"] summary{grid-template-columns:1fr;min-height:84px;padding-left:18px;background:transparent}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="bonpedia"] .bp-home-cat-art{display:none}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="bonpedia"] .bp-home-cat-title b{font-family:ui-monospace,monospace;letter-spacing:.06em}
+html.bp-category-mode .bpw-main .bp-home-cat[data-bp-cat="bonpedia"] .bp-home-cat-desc{border-left:4px solid #81796B;background:#fff}
+@media(max-width:640px){
+ html.bp-category-mode .bpw-main .bp-home-cat summary{grid-template-columns:minmax(0,1fr) 88px;min-height:112px}
+ html.bp-category-mode .bpw-main .bp-home-cat-art{width:88px;height:78px}
+}
