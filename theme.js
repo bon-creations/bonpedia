@@ -16,8 +16,8 @@ st.textContent='button[data-bmsb]{display:none!important}'+'#bmcopylink button,#
 'html[data-bm-theme="dark"] .bm-toc a{color:#F3E8D2!important}html[data-bm-theme="dark"] .bm-toc b{color:#E8A0B0!important}'+'html[data-bm-theme="dark"] .bm-ticket .tk-h,html[data-bm-theme="dark"] .bm-ticket .tk-h *,html[data-bm-theme="dark"] .bm-ticket summary{color:#E8A0B0!important}html[data-bm-theme="dark"] .bm-ticket .tk-n,html[data-bm-theme="dark"] .bm-ticket p{color:#F3E8D2!important}html[data-bm-theme="dark"] .bm-ticket .tk-s{color:#CBBBA0!important}'+'html[data-bm-theme="dark"] article.sheet>h3[style*="color:#"]{color:color-mix(in srgb,var(--c,#B3C070) 40%,#fff)!important}'+'html[data-bm-theme="dark"] .jbc .s{color:#2E241C!important}'+'html[data-bm-theme="dark"] .bm-fp{background:#1E1A13!important}html[data-bm-theme="dark"] .bm-fp .rm{background:#2A251B!important;box-shadow:none!important}html[data-bm-theme="dark"] .bm-fp .rm.now{background:#3A2128!important}html[data-bm-theme="dark"] .bm-fp .fp-t,html[data-bm-theme="dark"] .bm-fp .fp-z,html[data-bm-theme="dark"] .bm-fp .rm p,html[data-bm-theme="dark"] .bm-fp .rm li span{color:#CBBBA0!important}html[data-bm-theme="dark"] .bm-fp .rm h4,html[data-bm-theme="dark"] .bm-fp .rm li a{color:#F3E8D2!important}html[data-bm-theme="dark"] .bm-fp .rm li b,html[data-bm-theme="dark"] .bm-fp .rm li.cur a{color:#E8A0B0!important}html[data-bm-theme="dark"] .bm-fp .rm .st{background:#3A4220!important;color:#D6E39A!important}html[data-bm-theme="dark"] .bm-fp .rm .st.no{background:#3A3328!important;color:#B8A98E!important}html[data-bm-theme="dark"] .bm-fp .rm .st.here{background:#B4485C!important;color:#fff!important}'+'html[data-bm-theme="dark"] .bm-route b,html[data-bm-theme="dark"] .bm-ex .eh,html[data-bm-theme="dark"] .bm-ex .cd .d{color:#CBBBA0!important}html[data-bm-theme="dark"] .bm-route a,html[data-bm-theme="dark"] .bm-ex .cd .t{color:#F3E8D2!important}html[data-bm-theme="dark"] .bm-ex .cd .n{color:#E8A0B0!important}html[data-bm-theme="dark"] .bm-ex a.cd{background:#2A251B!important;box-shadow:none!important}html[data-bm-theme="dark"] .jbc .n{color:inherit}'+'html[data-bm-theme="dark"] #bmcopylink{background:linear-gradient(180deg,#1E1A13 78%,rgba(30,26,19,0))!important}'+'html[data-bm-theme="dark"] #topTabs a{color:#F3E8D2!important}html[data-bm-theme="dark"] #topTabs a[aria-current="page"]{color:#E8A0B0!important}';
 (document.head||root).appendChild(st);
 function night(){var h=new Date().getHours();return h>=21||h<5}
-function oyaOn(){return mode==="oya"||(mode==="night"&&night())}
-function dark(){return oyaOn()||mode==="dark"||(mode==="auto"&&mq&&mq.matches)}
+function oyaOn(){return false} /* ナイトモードは廃止(2026-12-30) */
+function dark(){return false}
 
 function bmPc(c){var m=String(c).match(/[\d.]+/g)||[0,0,0,0];var x=m.map(Number);if(String(c).indexOf("color(")===0){x=[x[0]*255,x[1]*255,x[2]*255,x.length>3?x[3]:1]}else if(x.length===3)x.push(1);return x}
 function bmLm(r,g,b){return [r,g,b].reduce(function(s,v,i){v/=255;v=v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);return s+v*[.2126,.7152,.0722][i]},0)}
@@ -51,12 +51,7 @@ function ap(){if(oyaOn())root.setAttribute("data-bm-oyasumi","1");else root.remo
 if(dark())root.setAttribute("data-bm-theme","dark");else root.removeAttribute("data-bm-theme");
 var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",dark()?"#1E1A13":"#55602A");bmfxSched()}
 ap();if(mq&&mq.addEventListener)mq.addEventListener("change",ap);
-function ui(){bmSet.add(function(d){
-function draw(){d.textContent="";var l=document.createElement("div");l.textContent="いろ(あかるさ)";l.className="lb";d.appendChild(l);
-[["auto","じどう"],["light","ライト"],["dark","ダーク"],["oya","おやすみ"],["night","よるだけ おやすみ"]].forEach(function(p){var on=mode===p[0];var b=document.createElement("button");b.type="button";b.className="sb";b.textContent=p[1];b.setAttribute("aria-pressed",on?"true":"false");
-b.onclick=function(){mode=p[0];try{localStorage.setItem(K,mode)}catch(e){}ap();draw();if(oyaOn())toast("おやすみなさい。ゆっくり やすんでくれ。")};d.appendChild(b)});
-var h=document.createElement("div");h.style.cssText="font-size:12px;opacity:.8";h.textContent="「おやすみ」は いちばん くらい 画面。「よるだけ おやすみ」は、夜9時〜朝5時に じどうで おやすみに なるよ。";d.appendChild(h)}
-draw()},3)}
+function ui(){}
 function toast(t){var o=document.getElementById("bmoya");if(o)o.remove();o=document.createElement("div");o.id="bmoya";o.setAttribute("role","status");o.textContent=t;
 o.style.cssText="position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);max-width:88vw;z-index:10001;padding:10px 18px;border-radius:999px;border:2px solid var(--ink,#2E241C);background:var(--card,#FFF8EA);color:var(--ink,#2E241C);font:700 15px/1.6 sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);text-align:center";
 document.body.appendChild(o);setTimeout(function(){if(o.parentNode)o.remove()},4200)}
