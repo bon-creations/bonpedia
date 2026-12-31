@@ -316,9 +316,9 @@ html.bonfu .bf-switch{
 }
 
 
-/* v2976: ノートモード専用。既存の七人共通虹色ロゴを通常の画像ソースから表示 */
+/* v2977: ノートモード専用。推しボン別画像を上書きして七人共通ロゴを表示 */
 html.bonfu .bpw-bar a.logo img.bp-logo-image{
-  content:normal!important;
+  content:url("bonpedia-default-logo.webp?v=2977")!important;
   width:min(90vw,340px)!important;
   max-width:min(90vw,340px)!important;
   max-height:100px!important;
@@ -338,3 +338,5 @@ html.bonfu .bpw-bar a.logo img.bp-logo-image{
     padding:5px!important;
   }
 }
+
+html.bonfu .bpw-bar .bp-home-version{display:none!important;visibility:hidden!important;width:0!important;height:0!important;overflow:hidden!important}
