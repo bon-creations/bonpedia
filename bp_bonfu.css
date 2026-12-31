@@ -266,21 +266,21 @@ html.bonfu[data-bm-theme="dark"] .bpw-main{
 html.bonfu[data-bm-theme="dark"] .wp-article p,html.bonfu[data-bm-theme="dark"] .wp-article li{background-image:none!important}
 
 /* 専用付箋(ボンごとのデザイン)。てづくりノート風だけに出る */
-.bf2{display:none}
-html.bonfu .bf2{display:block;box-sizing:border-box;max-width:92%;margin:22px auto 18px;padding:22px 22px 18px;color:#2E241C;position:relative;box-shadow:2px 4px 8px rgba(0,0,0,.15)}
-html.bonfu .bf2 svg{display:block;margin-bottom:6px}
-html.bonfu .bf2 p{margin:0!important;font-size:18px!important;line-height:1.7!important}
-html.bonfu .bf2-oko{background:#FFD0C8;border:3px solid #B93A2B;box-shadow:5px 5px 0 #B93A2B55;transform:rotate(-1.2deg)}
-html.bonfu .bf2-hyoe{background:#CFE1FA;border:3px solid #fff;outline:2px solid #4D78B8;border-radius:40px 30px 42px 28px;transform:rotate(.8deg)}
-html.bonfu .bf2-niko{background:#FFF0A0;border:4px dotted #D39A00;border-radius:20px 20px 50px 20px;transform:rotate(-.6deg)}
-html.bonfu .bf2-mogu{background:#D5E8B8 radial-gradient(#8a7a4a44 1.2px,transparent 1.4px) 0 0/9px 9px;border-radius:5px;border-bottom:7px solid #7C9A4C;transform:rotate(.9deg)}
-html.bonfu .bf2-nemu{background:linear-gradient(160deg,#E5D8F8,#D3C6F2);border-radius:60px 60px 18px 18px;padding-top:28px;box-shadow:0 0 18px #9C86D0aa;transform:rotate(-.8deg)}
-html.bonfu .bf2-tere{background:#FFD6E8;border:3px dashed #fff;outline:6px solid #FFD6E8;border-radius:9px;transform:rotate(.7deg)}
-html.bonfu .bf2-niji{background:linear-gradient(135deg,#FFD3CC,#FFE3BF,#FFF4B0,#D6F2C4,#CBE6FB,#DCD6FA,#F6D4F0);border:3px solid #574A93;border-radius:6px;transform:rotate(-.5deg)}
-html.bonfu .bf2-oko p{font-family:"Yusei Magic",sans-serif!important}
-html.bonfu .bf2-hyoe p{font-family:"Hachi Maru Pop",sans-serif!important}
-html.bonfu .bf2-niko p{font-family:"Zen Maru Gothic",sans-serif!important}
-html.bonfu .bf2-mogu p{font-family:"Yomogi",sans-serif!important}
-html.bonfu .bf2-nemu p{font-family:"Zen Kurenaido",sans-serif!important}
-html.bonfu .bf2-tere p{font-family:"Klee One",sans-serif!important}
-html.bonfu .bf2-niji p{font-family:"Kaisei Decol",sans-serif!important}
+.bf-tsuki{display:none}
+html.bonfu .bf-tsuki{display:block;box-sizing:border-box;max-width:92%;margin:22px auto 18px;padding:22px 22px 18px;color:#2E241C;position:relative;box-shadow:2px 4px 8px rgba(0,0,0,.15)}
+html.bonfu .bf-tsuki svg{display:block;margin-bottom:6px}
+html.bonfu .bf-tsuki p{margin:0!important;font-size:18px!important;line-height:1.7!important}
+html.bonfu .bf-tsuki-oko{background:#FFD0C8;border:3px solid #B93A2B;box-shadow:5px 5px 0 #B93A2B55;transform:rotate(-1.2deg)}
+html.bonfu .bf-tsuki-hyoe{background:#CFE1FA;border:3px solid #fff;outline:2px solid #4D78B8;border-radius:40px 30px 42px 28px;transform:rotate(.8deg)}
+html.bonfu .bf-tsuki-niko{background:#FFF0A0;border:4px dotted #D39A00;border-radius:20px 20px 50px 20px;transform:rotate(-.6deg)}
+html.bonfu .bf-tsuki-mogu{background:#D5E8B8 radial-gradient(#8a7a4a44 1.2px,transparent 1.4px) 0 0/9px 9px;border-radius:5px;border-bottom:7px solid #7C9A4C;transform:rotate(.9deg)}
+html.bonfu .bf-tsuki-nemu{background:linear-gradient(160deg,#E5D8F8,#D3C6F2);border-radius:60px 60px 18px 18px;padding-top:28px;box-shadow:0 0 18px #9C86D0aa;transform:rotate(-.8deg)}
+html.bonfu .bf-tsuki-tere{background:#FFD6E8;border:3px dashed #fff;outline:6px solid #FFD6E8;border-radius:9px;transform:rotate(.7deg)}
+html.bonfu .bf-tsuki-niji{background:linear-gradient(135deg,#FFD3CC,#FFE3BF,#FFF4B0,#D6F2C4,#CBE6FB,#DCD6FA,#F6D4F0);border:3px solid #574A93;border-radius:6px;transform:rotate(-.5deg)}
+html.bonfu .bf-tsuki-oko p{font-family:"Yusei Magic",sans-serif!important}
+html.bonfu .bf-tsuki-hyoe p{font-family:"Hachi Maru Pop",sans-serif!important}
+html.bonfu .bf-tsuki-niko p{font-family:"Zen Maru Gothic",sans-serif!important}
+html.bonfu .bf-tsuki-mogu p{font-family:"Yomogi",sans-serif!important}
+html.bonfu .bf-tsuki-nemu p{font-family:"Zen Kurenaido",sans-serif!important}
+html.bonfu .bf-tsuki-tere p{font-family:"Klee One",sans-serif!important}
+html.bonfu .bf-tsuki-niji p{font-family:"Kaisei Decol",sans-serif!important}
