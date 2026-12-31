@@ -79,5 +79,36 @@
 <script src="bp_terms.js?v=1755"></script>
 <script src="bp_search.js?v=1755"></script>
 <script src="bp_speaker.js?v=1755"></script>
-<script src="bp_toc.js?v=1755"></script><script src="bp_diag.js?v=1755"></script><script src="bp_oshi.js?v=1755"></script></body>
+<script src="bp_toc.js?v=1755"></script><script src="bp_diag.js?v=1755"></script><script src="bp_oshi.js?v=1755"></script>
+<style id="bp-w14p04-all-bons">
+/* のびのびボン期：7人全員が提供した記事 */
+.wp-article h3.wp-mh,.wp-article h4{padding-right:0!important;min-height:0!important}
+.wp-article h3.wp-mh::after,.wp-article h4::after{display:none!important;content:none!important}
+.wp-article .bp-heading-contributors{display:flex;align-items:center;justify-content:flex-end;gap:2px;width:100%;margin-top:5px;line-height:1}
+.wp-article .bp-heading-contributors img{display:block;width:21px;height:21px;object-fit:contain;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002}
+@media(max-width:420px){.wp-article .bp-heading-contributors img{width:19px;height:19px}.wp-article .bp-heading-contributors{gap:1px}}
+</style>
+<script>
+(function(){
+ var article=document.querySelector(".wp-article");
+ if(!article)return;
+ var ids=["oko","hyoe","niko","mogu","nemu","tere","niji"];
+ var headings=article.querySelectorAll("h3.wp-mh,h4");
+ headings.forEach(function(h){
+  if(h.querySelector(".bp-heading-contributors"))return;
+  var row=document.createElement("span");
+  row.className="bp-heading-contributors";
+  row.setAttribute("aria-label","提供：7人全員");
+  ids.forEach(function(id){
+   var img=document.createElement("img");
+   img.src="icon_round_"+id+".png";
+   img.alt=id;
+   img.loading="lazy";
+   row.appendChild(img);
+  });
+  h.appendChild(row);
+ });
+})();
+</script>
+</body>
 </html>
