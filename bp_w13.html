@@ -199,7 +199,7 @@
   var nodes=document.querySelectorAll("body *");
   nodes.forEach(function(el){
    if(el.children.length>8)return;
-   var t=(el.innerText||el.textContent||"").replace(/\\s/g,"");
+   var t=(el.innerText||el.textContent||"").replace(/\s/g,"");
    if(t.indexOf("にじボンは副館長")<0||t.indexOf("おためしバイト")<0)return;
    var box=el;
    while(box.parentElement&&box.parentElement!==document.body&&box.parentElement.children.length<=4&&box.parentElement.getBoundingClientRect().height<420){box=box.parentElement}
