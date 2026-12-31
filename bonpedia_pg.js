@@ -27,8 +27,17 @@ var refs=[].map.call(document.querySelectorAll(".wp-refs li a"),function(a){retu
 var rel={},relh="";[].forEach.call(art.querySelectorAll("a.wp-ai"),function(a){var k=a.getAttribute("href");if(!rel[k]){rel[k]=1;relh+='<li><a href="'+esc(k)+'">'+esc(a.textContent)+'</a></li>'}});
 var heads=[].map.call(art.querySelectorAll("details.wp-fold>summary h3, details.wp-fold>summary h4"),function(h){return '<li>'+esc(h.textContent.trim())+'</li>'}).join("");
 function pane(id,html){var d=document.createElement("section");d.className="wp-pane";d.id=id;d.hidden=true;d.innerHTML=html;art.parentNode.insertBefore(d,art);return d}
-var note=pane("wp-note",'<h2 class="wp-ph">ノート:'+esc(title)+'</h2><p class="wp-pl">この項目を 読んで 気づいたこと、感想、「こうだったら うれしい」を 書きとめる ところだぞ。ひとこと 送ってくれると、作者の 励みに なる。</p>'
- +'<p class="wp-pbtn"><a class="wp-xb" target="_blank" rel="noopener" href="'+xl("【Bonpedia ノート】"+title+"\n"+url+"\n#BONCREATIONS")+'">Xで この項目の ノートを 送る</a> <a class="wp-xb" target="_blank" rel="noopener" href="https://www.instagram.com/bon__creations/">Instagram</a></p>'
+var noteKinds=[
+ ["感想メモ","読んで感じたこと、好きなところ","【Bonpedia 感想メモ】","#FFF2A8","#6A5310"],
+ ["発見メモ","設定の気づきや、なるほどと思ったこと","【Bonpedia 発見メモ】","#DDF1D8","#315D36"],
+ ["追加メモ","もっと知りたいこと、増やしてほしい内容","【Bonpedia 追加メモ】","#DDEBFF","#31527A"],
+ ["質問メモ","設定について聞いてみたいこと","【Bonpedia 質問メモ】","#F0E3FF","#60417B"],
+ ["思い出メモ","印象に残った場面や、好きなエピソード","【Bonpedia 思い出メモ】","#FFE2E8","#873C53"]
+];
+var noteCards=noteKinds.map(function(k){var msg=k[2]+title+"\\n"+url+"\\n\\n"+k[1]+"：\\n\\n#BONCREATIONS";return '<a class="wp-note-card" target="_blank" rel="noopener" href="'+xl(msg)+'" style="display:block;box-sizing:border-box;min-width:0;padding:12px 13px;border:1px solid '+k[4]+';border-left:6px solid '+k[4]+';border-radius:3px 9px 9px 3px;background:'+k[3]+';color:'+k[4]+';text-decoration:none;box-shadow:2px 3px 0 rgba(46,36,28,.12);transform:rotate('+((noteKinds.indexOf(k)%2===0)?'-0.4':'0.4')+'deg)"><b style="display:block;font-size:15px;margin-bottom:4px">'+k[0]+'</b><small style="display:block;line-height:1.5">'+k[1]+'</small><span style="display:block;margin-top:7px;font-size:12px;font-weight:bold">この付箋で送る →</span></a>'}).join("");
+var note=pane("wp-note",'<h2 class="wp-ph">ノート:'+esc(title)+'</h2><p class="wp-pl">この項目を読んで気づいたことを、付箋に書いて編集部へ届けよう。内容に合わせて付箋を選べるぞ。</p>'
+ +'<div class="wp-note-variants" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px;margin:14px 0 18px">'+noteCards+'</div>'
+ +'<p class="wp-pbtn"><a class="wp-xb" target="_blank" rel="noopener" href="https://www.instagram.com/bon__creations/">Instagram</a></p>'
  +(refs?'<h3 class="wp-ph3">出典(小説)</h3><ul>'+refs+'</ul>':'')+(relh?'<h3 class="wp-ph3">この項目から つながる 項目</h3><ul class="wp-ul2">'+relh+'</ul>':'')+(heads?'<h3 class="wp-ph3">この項目の 見出し</h3><ul>'+heads+'</ul>':'')
  +'<p class="wp-pl small">※ ここに 送った ひとことは、公開の ノートには ならないぞ。X(旧Twitter)で 編集部に 届くだけだ。</p>');
 var fix=pane("wp-fix",'<h2 class="wp-ph">修正案:'+esc(title)+'</h2><p class="wp-pl">まちがい、ぬけ、わかりにくい 所を 見つけたら 教えてくれ。「ここが こうなってた」と ひとこと 書いてくれるだけで よいぞ。</p>'
