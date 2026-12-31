@@ -64,13 +64,13 @@ function mount(){
   var names=[["niji","にじ"],["oko","おこ"],["hyoe","ひょえ"],["niko","にこ"],["mogu","もぐ"],["nemu","ねむ"],["tere","てれ"]];
   var current="niji";try{current=localStorage.getItem("bp-favorite-bon")||localStorage.getItem("bm-oshi")||"niji"}catch(e){}if(!B.some(function(x){return x.id===current}))current="niji";
   fav=document.createElement("section");fav.className="bp-favorite";fav.setAttribute("aria-label","推しボン選択");
-  fav.innerHTML='<div class="bp-favorite-head"><b>推しボン</b><span>案内担当を選ぶ</span></div><div class="bp-favorite-options" role="group" aria-label="推しボンを選択">'+names.map(function(x){return '<button type="button" data-bp-fav="'+x[0]+'" aria-pressed="'+(current===x[0]?"true":"false")+'"><i aria-hidden="true"></i><span>'+x[1]+'</span></button>'}).join("")+'</div><p class="bp-favorite-note" aria-live="polite">現在の案内担当：'+B.find(function(x){return x.id===current}).n+'。にじボンは副館長、ほかの6人はおためしバイトなのだ。</p>';
+  fav.innerHTML='<div class="bp-favorite-head"><b>推しボン</b><span>案内担当を選ぶ</span></div><div class="bp-favorite-options" role="group" aria-label="推しボンを選択">'+names.map(function(x){return '<button type="button" data-bp-fav="'+x[0]+'" aria-pressed="'+(current===x[0]?"true":"false")+'"><i aria-hidden="true"></i><span>'+x[1]+'</span></button>'}).join("")+'</div><p class="bp-favorite-note" aria-live="polite">現在の案内担当：'+B.find(function(x){return x.id===current}).n+'。</p>';
   header.insertAdjacentElement("afterend",fav);
   fav.querySelectorAll("[data-bp-fav]").forEach(function(btn){btn.addEventListener("click",function(){
    var id=btn.getAttribute("data-bp-fav"),bon=B.find(function(x){return x.id===id});if(!bon)return;
    try{localStorage.setItem("bp-favorite-bon",id);localStorage.setItem("bm-oshi",id);localStorage.setItem("bm-oshis",JSON.stringify([id]))}catch(e){}
    ["oko","hyoe","niko","mogu","nemu","tere","niji"].forEach(function(n){document.body.classList.remove("bpk-font-"+n)});document.body.classList.add("bpk-font-"+id);
-   fav.querySelectorAll("[data-bp-fav]").forEach(function(x){x.setAttribute("aria-pressed",x===btn?"true":"false")});fav.querySelector(".bp-favorite-note").textContent="現在の案内担当："+bon.n+"。にじボンは副館長、ほかの6人はおためしバイトなのだ。";
+   fav.querySelectorAll("[data-bp-fav]").forEach(function(x){x.setAttribute("aria-pressed",x===btn?"true":"false")});fav.querySelector(".bp-favorite-note").textContent="現在の案内担当："+bon.n+"。";
   })})
  }
  if(!document.getElementById("bonOshiQuizLaunch")){var b=document.createElement("button");b.type="button";b.id="bonOshiQuizLaunch";b.innerHTML='✦ 推しボン診断をする<small>はじめてのボンも、推しボンに迷っているボンもどうぞ</small>';b.addEventListener("click",openQuiz);fav.insertAdjacentElement("afterend",b)}
