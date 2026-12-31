@@ -5,12 +5,19 @@
  if(hs.length<3)return;
  var nav=document.createElement('nav');nav.className='bp-toc';nav.setAttribute('aria-label','目次');
  nav.style.cssText='margin:12px 0;padding:10px 14px;border:2px solid #B07A3C;border-radius:10px;background:#FFF8EA;line-height:1.9;font-size:.95em';
- var h='<b style="color:#7A2434">目次</b><ol style="margin:4px 0 0;padding-left:1.4em">';
+ var h='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><b style="color:#7A2434">目次</b><button type="button" class="bp-toc-toggle" aria-expanded="true" style="flex:none;padding:5px 13px;border:1.5px solid #B07A3C;border-radius:999px;background:#FFFDF6;color:#2E241C;font:inherit;font-size:.85em;line-height:1.5;cursor:pointer">たたむ</button></div><ol class="bp-toc-list" style="margin:4px 0 0;padding-left:1.4em">';
  hs.forEach(function(el,i){
   if(!el.id)el.id='bptoc-'+i;
   h+='<li><a href="#'+el.id+'" data-i="'+i+'" style="color:#2E241C">'+el.textContent.replace(/[&<>]/g,'')+'</a></li>';
  });
  nav.innerHTML=h+'</ol>';
+ var list=nav.querySelector('.bp-toc-list'),toggle=nav.querySelector('.bp-toc-toggle');
+ toggle.addEventListener('click',function(){
+  var willOpen=list.hidden;
+  list.hidden=!willOpen;
+  toggle.setAttribute('aria-expanded',String(willOpen));
+  toggle.textContent=willOpen?'たたむ':'ひらく';
+ });
  head.parentNode.insertBefore(nav,head.nextSibling);
  nav.addEventListener('click',function(e){
   var a=e.target.closest('a[data-i]');if(!a)return;
