@@ -245,3 +245,15 @@ html[data-bm-oyasumi] .bpe-intro,html[data-bm-oyasumi] .bpe-policy,html[data-bm-
 html[data-bm-oyasumi] .bpe-warning,html[data-bm-oyasumi] .bpe-footnote,html[data-bm-oyasumi] .bpe-expert-comment,html[data-bm-oyasumi] .bpe-correction{background:#211D16;color:#EADFC8;border-color:#8D744C}
 html[data-bm-oyasumi] .bpe-fiction-label{background:#2A251D;color:#EADFC8;border-color:#8D744C}
 html[data-bm-oyasumi] .bpe-label,html[data-bm-oyasumi] .bpe-footnote>summary{color:#E3B66E}
+
+/* v2989: 推しボン選択・案内パネルは、個別の記事ページでは表示しない。トップページの機能は維持 */
+body.bpw-page .bp-favorite,
+body.bpw-page .bp-oshi,
+body.bpw-page .bpk-ov,
+body.bpw-page .bp-home-guide,
+body.bpw-page #trialGuidePicker,
+body.bpw-page #bonOshiQuizLaunch,
+body.bpw-page #bonOshiQuizOverlay{
+  display:none!important;
+}
+body.bpw-page{overflow:auto!important;}
