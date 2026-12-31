@@ -70,11 +70,8 @@ html.bonfu .bpw-bar{
  border:0!important;border-bottom:5px solid #65452d!important;border-radius:0!important;
  box-shadow:0 4px 10px rgba(54,38,22,.22)!important;
 }
-html.bonfu .bpw-bar::after{
- content:"BON FIELD NOTES  /  ぼん界観察ノート";display:block;flex:1 0 100%;
- padding-top:5px;border-top:1px solid rgba(255,248,230,.35);
- color:#fff5df;font:700 9px/1.4 ui-monospace,monospace;letter-spacing:.14em;text-align:right;
-}
+/* v2978: 右上のBON FIELD NOTES表記をノートモードから削除 */
+html.bonfu .bpw-bar::after{content:none!important;display:none!important}
 html.bonfu .bpw-bar a.logo{
  order:4!important;flex:1 0 100%!important;justify-content:center!important;
  min-width:0!important;max-width:100%!important;padding:8px 12px!important;
