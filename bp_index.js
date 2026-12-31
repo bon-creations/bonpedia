@@ -7,7 +7,7 @@ window.BP_INDEX=[["bp_w1.html","ボン界ってなあに?","1. ボンについ�
  var ids=["oko","hyoe","niko","mogu","nemu","tere","niji"];
  var labels={oko:["おこ","おこボン"],hyoe:["ひょえ","ひょえボン"],niko:["にこ","にこボン"],mogu:["もぐ","もぐボン"],nemu:["ねむ","ねむボン"],tere:["てれ","てれボン"],niji:["にじ","にじボン"]};
  var file=(location.pathname.split("/").pop()||"").toLowerCase(),art=document.querySelector(".wp-article"),key="";
- var shared=["bp_w8.html","bp_w10.html","bp_g3-zosui.html","bp_g3-aruaru.html","bp_g3-ofuro.html","bp_g3-hoppe.html"];
+ var shared=["bp_g3-zosui.html"];
  function addGroupIcons(){
   art.querySelectorAll("h3.wp-mh,h4").forEach(function(h){
    if(h.querySelector(".bp-heading-contributors"))return;
