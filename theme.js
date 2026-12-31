@@ -363,7 +363,7 @@ if(document.readyState!=='loading')init();else document.addEventListener('DOMCon
 /* ボン風(図鑑ノート)と元ネタ風(百科事典)の切りかえ。最初は元ネタ風 */
 (function(){var K="bpStyle",R=document.documentElement,on=false;try{on=localStorage.getItem(K)==="bon"}catch(e){}
 if(on)R.classList.add("bonfu");
-var l=document.createElement("link");l.rel="stylesheet";l.href="bp_bonfu.css?v=2910";(document.head||R).appendChild(l);
+var l=document.createElement("link");l.rel="stylesheet";l.href="bp_bonfu.css?v=2958";(document.head||R).appendChild(l);
 function ready(){var h=document.querySelectorAll(".bpw-main h3.wp-mh");for(var i=0;i<h.length;i++)h[i].classList.add("bf"+(i%7));
 /* 付箋「知ってること、おしえたよ」(口調は担当ごと)。ガタリさんが選んだ記事だけ(ファイル名:担当)。
    分類の担当: ボンについて・一生=ひょえ/からだ・自然=ねむ/暮らし=もぐ/地理・娯楽=おこ/音楽・国際=にこ/歴史=てれ/科学・Bonpedia=にじ */
@@ -379,3 +379,21 @@ var row=document.createElement("div");row.className="bf-switchrow";row.appendChi
 var bar=document.querySelector(".bpw-bar"),m=document.querySelector("main")||document.body;
 if(bar&&bar.parentNode)bar.parentNode.insertBefore(row,bar.nextSibling);else m.insertBefore(row,m.firstChild)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(ready,0)});else setTimeout(ready,0)})();
+/* 専用付箋(てづくりノート風だけ)。ページ名:[書いたボン,セリフ]。書いたボン本人の専用付箋だけを登録する */
+(function(){var P={
+"bp_g7-oko.html":["oko","アタシは口より行動で示すの。そこは譲らないわよ！"],
+"bp_g7-hyoe.html":["hyoe","ボンの名前の「ひょえ」は、びっくりした声なんだよ"],
+"bp_g7-niko.html":["niko","わたし、面白そうなものを見つけると先に足が動くの♪"],
+"bp_g7-mogu.html":["mogu","うち、ごまはなんにでも合うと思うんだ〜"],
+"bp_g7-nemu.html":["nemu","僕の夢は……ねぼけても持ち運べるふとんを作ること……"],
+"bp_g7-tere.html":["tere","……実は私、作詞もできるんですよ"],
+"bp_g7-niji.html":["niji","書き間違えた跡も、記録のうちと我輩は考えるのである"]};
+var d=P[location.pathname.split("/").pop()];if(!d)return;
+var I={oko:'<path d="M22 3l6 12 13 2-9 9 2 14-12-7-12 7 2-14-9-9 13-2z" fill="#B93A2B"/>',hyoe:'<path d="M22 2l4 13 12-7-7 12 12 4-13 3 6 13-12-8-4 12-2-13-13 5 9-11-11-7 13 1z" fill="#4D78B8"/>',niko:[0,72,144,216,288].map(function(a){return '<ellipse cx="22" cy="10" rx="7" ry="10" fill="#E8A800" transform="rotate('+a+' 22 22)"/>'}).join("")+'<circle cx="22" cy="22" r="6" fill="#fff"/>',mogu:'<path d="M22 4Q30 4 41 32Q43 40 32 40H12Q1 40 3 32Q14 4 22 4z" fill="#fff" stroke="#4c6a2a" stroke-width="3"/><rect x="15" y="27" width="14" height="13" fill="#2f3b22"/>',nemu:'<path d="M28 4a19 19 0 1 0 13 29A16 16 0 0 1 28 4z" fill="#6D55B0"/><circle cx="37" cy="11" r="3" fill="#6D55B0"/>',tere:'<rect x="4" y="10" width="36" height="26" rx="4" fill="#fff" stroke="#C2507F" stroke-width="3"/><path d="M5 12l17 13 17-13" fill="none" stroke="#C2507F" stroke-width="3"/>',niji:'<circle cx="19" cy="19" r="13" fill="#fff" stroke="#574A93" stroke-width="5"/><path d="M29 29l12 12" stroke="#574A93" stroke-width="7" stroke-linecap="round"/>'};
+function make(){var e=document.createElement("div");e.className="bf2 bf2-"+d[0];e.setAttribute("role","note");e.innerHTML='<svg width="30" height="30" viewBox="0 0 44 44" aria-hidden="true">'+I[d[0]]+'</svg><p></p>';e.lastChild.textContent=d[1];return e}
+function go(){var art=document.querySelector(".wp-article");if(!art)return;
+var old=document.querySelector(".bf-fusen"),f=make();
+if(old)old.parentNode.insertBefore(f,old.nextSibling);else art.insertBefore(f,art.firstChild);
+var out=function(){var x;while((x=f.parentNode&&f.parentNode.closest("details")))x.parentNode.insertBefore(f,x)};out();setTimeout(out,400);window.addEventListener("load",out);
+var note=document.getElementById("wp-note");if(note)note.insertBefore(make(),note.querySelector(".wp-note-variants"))}
+if(document.readyState==="complete")setTimeout(go,50);else window.addEventListener("load",function(){setTimeout(go,50)})})();

@@ -31,8 +31,8 @@ var noteKinds=[
  ["情報提供付箋","筆者のボンが、知っていることをにじボンへ伝えた報告","【Bonpedia 情報提供】","#DDF1D8","#315D36",""],
  ["感想メモ","読んで感じたこと、好きなところ","【Bonpedia 感想メモ】","#FFF2A8","#6A5310","ここが好き！と思ったところ："]
 ];
-var担当Node=art.querySelector(".speaker-bon[data-bon]");
-var担当Id=担当Node?担当Node.getAttribute("data-bon"):"";
+var 担当Node=art.querySelector(".speaker-bon[data-bon]");
+var 担当Id=担当Node?担当Node.getAttribute("data-bon"):"";
 var noteVoice={
  oko:{感想:"アタシが気に入ったところ、書いていきなさいよね。",情報提供付箋:"アタシの知ってること、教えてあげたわよ！"},
  niko:{感想:"いいなって思ったところ、いっぱい教えてね！",情報提供付箋:"わたしの知ってること、教えてきたよ！"},
