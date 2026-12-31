@@ -314,3 +314,27 @@ html.bonfu .bf-switch{
   line-height:1.4!important;border-radius:12px!important;
   box-shadow:0 2px 0 #B68A59!important;
 }
+
+
+/* v2975: ノートモード専用の共通虹色ロゴ。推しボン設定に左右されない */
+html.bonfu .bpw-bar a.logo img.bp-logo-image{
+  content:url("bonpedia-rainbow-logo.webp?v=2975")!important;
+  width:min(90vw,340px)!important;
+  max-width:min(90vw,340px)!important;
+  max-height:100px!important;
+  height:auto!important;
+  object-fit:contain!important;
+  background:#fff!important;
+  border:4px solid #9A7A52!important;
+  outline:1px solid #9A7A52!important;
+  outline-offset:2px!important;
+  border-radius:3px!important;
+}
+@media(max-width:899px){
+  html.bonfu .bpw-bar a.logo img.bp-logo-image{
+    width:min(90vw,340px)!important;
+    max-width:90vw!important;
+    max-height:96px!important;
+    padding:5px!important;
+  }
+}
