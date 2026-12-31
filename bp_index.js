@@ -19,6 +19,6 @@ window.BP_INDEX=[["bp_w1.html","ボン界ってなあに?","1. ボンについ�
  if(!key)return;
  document.documentElement.setAttribute("data-bp-heading-bon",key);
  var style=document.createElement("style");style.id="bp-heading-bon-style";
- style.textContent='html[data-bp-heading-bon] .bpw-main .wp-article h3.wp-mh{position:relative;padding-right:76px!important;min-height:64px}html[data-bp-heading-bon] .bpw-main .wp-article h3.wp-mh::after{content:"";display:block!important;position:absolute;right:8px;top:50%;width:56px;height:56px;margin:0;transform:translateY(-50%);border:3px solid #fff;border-radius:50%;background-color:#fff;background-image:url("icon_round_'+key+'.png");background-position:center;background-size:contain;background-repeat:no-repeat;box-shadow:0 2px 7px rgba(46,36,28,.18)}';
+ style.textContent='html[data-bp-heading-bon] .bpw-main .wp-article h3.wp-mh,.wp-article h4{position:relative;padding-right:76px!important;min-height:64px}html[data-bp-heading-bon] .bpw-main .wp-article h3.wp-mh::after{content:"";display:block!important;position:absolute;right:8px;top:50%;width:56px;height:56px;margin:0;transform:translateY(-50%);border:3px solid #fff;border-radius:50%;background-color:#fff;background-image:url("icon_round_'+key+'.png");background-position:center;background-size:contain;background-repeat:no-repeat;box-shadow:0 2px 7px rgba(46,36,28,.18)}';
  document.head.appendChild(style);
 })();
