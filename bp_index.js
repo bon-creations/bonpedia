@@ -12,10 +12,9 @@ window.BP_INDEX=[["bp_w1.html","ボン界ってなあに?","1. ボンについ�
  if(!key){
   var art=document.querySelector(".wp-article"),title=(document.querySelector("header#top h1")||{}).textContent||"";
   var lead=art.querySelector("p,blockquote,figure"),leadText=lead?(lead.textContent+" "+(lead.querySelector("img")?.alt||"")+" "+(lead.querySelector("img")?.getAttribute("src")||"")):"";
-  var score={};names.forEach(function(n){score[n]=0;labels[n].forEach(function(w){var matches=(title+" "+leadText).match(new RegExp(w,"g"));score[n]+=(matches?matches.length:0)*5;});});
-  if(file==="bp_g20-korokorozaka.html")score.hyoe+=20;
-  var best=names.slice().sort(function(a,b){return score[b]-score[a]})[0];
-  if(score[best]>0)key=best;
+  var bodyText=art.textContent||"",score={};names.forEach(function(n){score[n]=0;labels[n].forEach(function(w){var leadMatches=(title+" "+leadText).match(new RegExp(w,"g")),bodyMatches=bodyText.match(new RegExp(w,"g"));score[n]+=(leadMatches?leadMatches.length:0)*8+(bodyMatches?bodyMatches.length:0);});});
+  if(file==="bp_g20-korokorozaka.html")score.hyoe+=30;
+  key=names.slice().sort(function(a,b){return score[b]-score[a]})[0];
  }
  if(!key)return;
  document.documentElement.setAttribute("data-bp-heading-bon",key);
