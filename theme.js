@@ -373,7 +373,7 @@ if(who&&at0){var at=at0,f=document.createElement("div"),C={"ひょえ":"#CFE1FA"
 var b=document.createElement("button");b.type="button";b.className="bf-switch";
 function mode(){try{var m=localStorage.getItem(K);if(m==="bon")return "bon";if(m==="category"){localStorage.setItem(K,"moto");return "moto"}return "moto"}catch(e){return "moto"}}
 function apply(){var m=mode();R.classList.toggle("bonfu",m==="bon");R.classList.remove("bp-category-mode");R.removeAttribute("data-bp-category")}
-function label(){b.textContent=mode()==="bon"?"📖 百科事典風にする":"📒 ノート風にする"}
+function label(){b.textContent=mode()==="bon"?"📖 百科事典風にする":"📒 てづくりノート風にする"}
 b.addEventListener("click",function(){var n=mode()==="bon"?"moto":"bon";try{localStorage.setItem(K,n)}catch(e){}apply();label()});apply();label();
 var row=document.createElement("div");row.className="bf-switchrow";row.appendChild(b);
 var bar=document.querySelector(".bpw-bar"),m=document.querySelector("main")||document.body;
