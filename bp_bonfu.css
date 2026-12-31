@@ -318,7 +318,7 @@ html.bonfu .bf-switch{
 
 /* v2975: ノートモード専用の共通虹色ロゴ。推しボン設定に左右されない */
 html.bonfu .bpw-bar a.logo img.bp-logo-image{
-  content:url("bonpedia-rainbow-logo.webp?v=2975")!important;
+  content:url("bonpedia-default-logo.webp?v=2976")!important;
   width:min(90vw,340px)!important;
   max-width:min(90vw,340px)!important;
   max-height:100px!important;
