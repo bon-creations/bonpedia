@@ -28,25 +28,22 @@ var rel={},relh="";[].forEach.call(art.querySelectorAll("a.wp-ai"),function(a){v
 var heads=[].map.call(art.querySelectorAll("details.wp-fold>summary h3, details.wp-fold>summary h4"),function(h){return '<li>'+esc(h.textContent.trim())+'</li>'}).join("");
 function pane(id,html){var d=document.createElement("section");d.className="wp-pane";d.id=id;d.hidden=true;d.innerHTML=html;art.parentNode.insertBefore(d,art);return d}
 var noteKinds=[
- ["感想メモ","読んで感じたこと、好きなところ","【Bonpedia 感想メモ】","#FFF2A8","#6A5310","ここが好き！と思ったところ："],
- ["発見メモ","設定の気づきや、なるほどと思ったこと","【Bonpedia 発見メモ】","#DDF1D8","#315D36","読んでいて気づいたこと："],
- ["追加メモ","もっと知りたいこと、増やしてほしい内容","【Bonpedia 追加メモ】","#DDEBFF","#31527A","こんなことも知りたい／加えてほしい："],
- ["質問メモ","設定について聞いてみたいこと","【Bonpedia 質問メモ】","#F0E3FF","#60417B","聞いてみたいこと："],
- ["思い出メモ","印象に残った場面や、好きなエピソード","【Bonpedia 思い出メモ】","#FFE2E8","#873C53","心に残った場面・エピソード："]
+ ["情報提供付箋","筆者のボンが、知っていることをにじボンへ伝えた報告","【Bonpedia 情報提供】","#DDF1D8","#315D36",""],
+ ["感想メモ","読んで感じたこと、好きなところ","【Bonpedia 感想メモ】","#FFF2A8","#6A5310","ここが好き！と思ったところ："]
 ];
 var担当Node=art.querySelector(".speaker-bon[data-bon]");
 var担当Id=担当Node?担当Node.getAttribute("data-bon"):"";
 var noteVoice={
- oko:{感想:"アタシが気に入ったところ、書いていきなさいよね。",発見:"見つけたことは、ちゃんと残しておくわよ。",追加:"もっと知りたいことがあるなら、遠慮せず書きなさい。",質問:"わからないことは、ここに書いておけばいいわ。",思い出:"忘れたくない場面、ここに残しておきましょ。"},
- niko:{感想:"いいなって思ったところ、いっぱい教えてね！",発見:"おっ、こんな発見があったんだね！",追加:"もっと知りたいことも、どんどん書いてね！",質問:"気になることは、なんでも聞いてみよう！",思い出:"心に残った思い出、いっしょに残そうね！"},
- hyoe:{感想:"ひょえ…！ すきなところ、きかせてね。",発見:"あっ、みつけたことがあるの？ おしえて…！",追加:"もっとしりたいこと、かいてもいいんだよ。",質問:"わからないこと、ここできいてみようね。",思い出:"こころにのこったこと、たいせつにしようね。"},
- mogu:{感想:"おいしかった話みたいに、好きなところも聞かせてな。",発見:"おっ、ええことに気づいたな。忘れんように書いとこ。",追加:"もっと知りたいこと、遠慮せんと書いてな。",質問:"気になることは、ここに書いといてな。",思い出:"大事な思い出は、ちゃんと残しとこな。"},
- nemu:{感想:"好きだと思ったところを、ゆっくり書いてねぇ。",発見:"小さな気づきも、ここに置いておこうねぇ。",追加:"もう少し知りたいことがあったら、書いておいてねぇ。",質問:"気になることは、ここに書いておけばいいよぉ。",思い出:"心に残った場面を、そっと残しておこうねぇ。"},
- tere:{感想:"心にふわりと残ったところを、聞かせてくださいね。",発見:"見つけた小さな発見も、大切な記録になりますね。",追加:"知りたいことや加えてほしいことを、そっと書いてくださいね。",質問:"気になることがあれば、どうぞ尋ねてくださいね。",思い出:"忘れたくない場面を、言葉にして残しましょうね。"},
- niji:{感想:"気に入った箇所を、言葉にして残してみるがよい。",発見:"小さな発見こそ、記録に値するものである。",追加:"補ってほしい内容があれば、ここに記しておくとよい。",質問:"疑問が生じたなら、遠慮なく書き留めるがよい。",思い出:"心に刻まれた場面を、言葉として留めておこう。"}
+ oko:{感想:"アタシが気に入ったところ、書いていきなさいよね。",情報提供付箋:"アタシの知ってること、教えてあげたわよ！"},
+ niko:{感想:"いいなって思ったところ、いっぱい教えてね！",情報提供付箋:"わたしの知ってること、教えてきたよ！"},
+ hyoe:{感想:"ひょえ…！ すきなところ、きかせてね。",情報提供付箋:"ボンの知ってること教えたよ！"},
+ mogu:{感想:"おいしかった話みたいに、好きなところも聞かせてな。",情報提供付箋:"うちの知ってること、伝えてきたよ〜。"},
+ nemu:{感想:"好きだと思ったところを、ゆっくり書いてねぇ。",情報提供付箋:"僕の知ってること……教えておいたよ……。"},
+ tere:{感想:"心にふわりと残ったところを、聞かせてくださいね。",情報提供付箋:"私の知っていることを、お伝えしました……。"},
+ niji:{感想:"気に入った箇所を、言葉にして残してみるがよい。",情報提供付箋:"我輩の知ることを記しておいたのである。うむ。"}
 };
-var noteCards=noteKinds.map(function(k){var voice=noteVoice[担当Id]||null;var kind=k[0].replace("メモ","");var hint=voice?voice[kind]:k[1];var prompt=k[5];var msg=k[2]+title+"\\n"+url+"\\n\\n"+(voice?hint+"\\n":"")+prompt+"\\n\\n#BONCREATIONS";return '<a class="wp-note-card" target="_blank" rel="noopener" href="'+xl(msg)+'" style="display:block;box-sizing:border-box;min-width:0;padding:12px 13px;border:1px solid '+k[4]+';border-left:6px solid '+k[4]+';border-radius:3px 9px 9px 3px;background:'+k[3]+';color:'+k[4]+';text-decoration:none;box-shadow:2px 3px 0 rgba(46,36,28,.12);transform:rotate('+((noteKinds.indexOf(k)%2===0)?'-0.4':'0.4')+'deg)"><b style="display:block;font-size:15px;margin-bottom:4px">'+k[0]+'</b><small style="display:block;line-height:1.5">'+hint+'</small><span style="display:block;margin-top:7px;font-size:12px;font-weight:bold">この付箋で送る →</span></a>'}).join("");
-var note=pane("wp-note",'<h2 class="wp-ph">ノート:'+esc(title)+'</h2><p class="wp-pl">この項目を読んで気づいたことを、付箋に書いて編集部へ届けよう。内容に合わせて付箋を選べるぞ。</p>'
+var noteCards=noteKinds.map(function(k){var voice=noteVoice[担当Id]||null;var kind=k[0];var hint=voice?voice[kind]:k[1];var prompt=k[5];var msg=k[2]+title+"\\n"+url+"\\n\\n"+(voice?hint+"\\n":"")+(prompt?prompt+"\\n":"")+"\\n#BONCREATIONS";return '<a class="wp-note-card" target="_blank" rel="noopener" href="'+xl(msg)+'" style="display:block;box-sizing:border-box;min-width:0;padding:12px 13px;border:1px solid '+k[4]+';border-left:6px solid '+k[4]+';border-radius:3px 9px 9px 3px;background:'+k[3]+';color:'+k[4]+';text-decoration:none;box-shadow:2px 3px 0 rgba(46,36,28,.12);transform:rotate('+((noteKinds.indexOf(k)%2===0)?'-0.4':'0.4')+'deg)"><b style="display:block;font-size:15px;margin-bottom:4px">'+k[0]+'</b><small style="display:block;line-height:1.5">'+hint+'</small><span style="display:block;margin-top:7px;font-size:12px;font-weight:bold">この付箋で送る →</span></a>'}).join("");
+var note=pane("wp-note",'<h2 class="wp-ph">ノート:'+esc(title)+'</h2><p class="wp-pl">筆者のボンからにじボンへの情報提供と、記事を読んだ感想を届ける付箋である。</p>'
  +'<div class="wp-note-variants" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:12px;margin:14px 0 18px">'+noteCards+'</div>'
  +'<p class="wp-pbtn"><a class="wp-xb" target="_blank" rel="noopener" href="https://www.instagram.com/bon__creations/">Instagram</a></p>'
  +(refs?'<h3 class="wp-ph3">出典(小説)</h3><ul>'+refs+'</ul>':'')+(relh?'<h3 class="wp-ph3">この項目から つながる 項目</h3><ul class="wp-ul2">'+relh+'</ul>':'')+(heads?'<h3 class="wp-ph3">この項目の 見出し</h3><ul>'+heads+'</ul>':'')
