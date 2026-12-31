@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="bp_apple-touch-icon.png">
 <link rel="manifest" href="manifest-bonpedia.webmanifest?v=1756">
 <meta name="theme-color" content="#55602A">
-<meta name="bp-version" content="2978">
+<meta name="bp-version" content="2979">
 <meta name="apple-mobile-web-app-title" content="Bonpedia">
 <meta name="application-name" content="Bonpedia">
 <meta name="description" content="ボン界の百科事典 Bonpedia｜目次・記事検索・Bonpediaについて">
@@ -72,6 +72,46 @@ html:not(.bonfu) .bf-switch{
   max-width:100%!important;max-height:clamp(110px,24vw,160px)!important;
   object-fit:contain!important;object-position:center!important;
   margin:0 auto!important;
+}
+</style>
+<style id="bp-article-compact-header">
+/* v2979: 記事ページだけヘッダーを圧縮。トップページの華やかな表示は維持 */
+html:has(.wp-article) .bf-switchrow{display:none!important}
+html:has(.wp-article) .bpw-bar{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:6px!important;padding:8px 10px!important;min-height:0!important;
+}
+html:has(.wp-article) .bpw-bar::after{display:none!important;content:none!important}
+html:has(.wp-article) .bpw-bar>.menu{
+  order:1!important;flex:0 0 auto!important;width:auto!important;min-width:104px!important;
+  height:42px!important;padding:0 12px!important;margin:0!important;font-size:14px!important;
+}
+html:has(.wp-article) .bpw-bar a.logo{
+  order:2!important;flex:0 1 auto!important;width:auto!important;max-width:145px!important;
+  min-width:0!important;margin:0!important;padding:0 4px!important;
+  display:flex!important;justify-content:center!important;align-items:center!important;
+}
+html:has(.wp-article) .bpw-bar a.logo img.bp-logo-image{
+  width:auto!important;max-width:135px!important;max-height:42px!important;
+  height:auto!important;margin:0!important;object-fit:contain!important;
+}
+html:has(.wp-article) .bpw-bar #bp-copy-link{
+  order:3!important;flex:0 0 42px!important;width:42px!important;height:42px!important;
+  margin:0!important;
+}
+html:has(.wp-article) .bpw-bar #bp-refresh-page,
+html:has(.wp-article) .bpw-bar #bp-clear-cache{display:none!important}
+html:has(.wp-article) .bpw-bar #bp-pgsearch{
+  order:10!important;flex:1 1 100%!important;width:100%!important;
+  max-width:none!important;min-width:0!important;margin:2px 0 0!important;
+}
+html:has(.wp-article) .bpw-bar #bp-pgsearch input{
+  min-height:42px!important;padding:8px 12px!important;font-size:15px!important;
+}
+@media(max-width:380px){
+ html:has(.wp-article) .bpw-bar a.logo{max-width:112px!important}
+ html:has(.wp-article) .bpw-bar a.logo img.bp-logo-image{max-width:106px!important;max-height:38px!important}
+ html:has(.wp-article) .bpw-bar>.menu{min-width:96px!important}
 }
 </style>
 <link rel="stylesheet" href="bp_mobile.css?v=1756"><style>html body .bpw .bpw-bar .logo span.bp-home-version,html body .bp-home-version{display:none!important;visibility:hidden!important;position:absolute!important;width:0!important;height:0!important;padding:0!important;border:0!important;overflow:hidden!important}</style><style id="bp-home-mobile-list-fix">.bp-home-cat ul{padding-left:1.25em}.bp-home-cat li.sub{margin-left:0;padding-left:.15em}.bp-home-cat li.sub::marker{color:#9A8B7A}@media(max-width:640px){.bp-home-cat ul{margin-top:8px!important;padding-left:1.15em!important}.bp-home-cat li{padding:5px 0;line-height:1.65}.bp-home-cat li.sub{margin-left:0!important;padding-left:0!important}.bp-home-cat li a{overflow-wrap:anywhere}.bp-home-cat li span{display:block;margin-top:3px;line-height:1.65}.bp-home-cat summary{min-height:48px}}</style>
@@ -137,7 +177,7 @@ html:not(.bonfu) .bf-switch{
 </div></div>
 </main>
 <script>window.bmNijiNoCard=true;window.bmNijiNoPanel=true;</script>
-<script src="theme.js?v=2978"></script><script src="koneta.js?v=1780"></script><script src="stamp.js?v=1756"></script><script src="museum.js?v=1766"></script><script src="bp_app.js?v=1756"></script><script src="bp_pin.js?v=1756" defer></script><script src="bgm.js?v=1756"></script><script src="nijibgm.js?v=1756"></script><script src="a11y.js?v=1756"></script>
+<script src="theme.js?v=2979"></script><script src="koneta.js?v=1780"></script><script src="stamp.js?v=1756"></script><script src="museum.js?v=1766"></script><script src="bp_app.js?v=1756"></script><script src="bp_pin.js?v=1756" defer></script><script src="bgm.js?v=1756"></script><script src="nijibgm.js?v=1756"></script><script src="a11y.js?v=1756"></script>
 <script src="bp_index.js?v=1777"></script><script src="bonpedia_pg.js?v=2973"></script>
 <script src="bp_ids.js?v=1756"></script><script>(function(){var h=decodeURIComponent((location.hash||"").slice(1));if(!h||h==="toc"||h==="top")return;if(window.BP_IDS&&BP_IDS[h]){location.replace(BP_IDS[h]);return}})();</script><script src="bonpedia_clean.js?v=1756"></script>
 <script src="bp_uncyclopedia.js?v=1756"></script>
