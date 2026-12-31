@@ -56,6 +56,15 @@ function start(){
  var list=[],seen={},at=-1,name={};
  [].forEach.call(document.querySelectorAll("#toc ol a[href]"),function(a){var h=a.getAttribute("href");if(!/^bp_[^\/#?]*\.html$/.test(h)||seen[h])return;seen[h]=1;if(h===file)at=list.length;list.push(h);name[h]=a.textContent.replace(/^└\s*/,"").trim()});
  if(at>=0){var nav=el("nav","bp-pn");nav.setAttribute("aria-label","前の記事と次の記事");
+   /* スクロール中は前後記事ナビを一時的に隠し、停止後に戻す */
+   nav.style.transition="opacity .18s ease";
+   var scrollTimer=0;
+   window.addEventListener("scroll",function(){
+    nav.style.opacity="0";
+    nav.style.pointerEvents="none";
+    clearTimeout(scrollTimer);
+    scrollTimer=setTimeout(function(){nav.style.opacity="1";nav.style.pointerEvents="auto"},500);
+   },{passive:true});
   [[at-1,"prev","← 前の記事"],[at+1,"next","次の記事 →"]].forEach(function(x){var h=list[x[0]];if(!h)return;var a=el("a",x[1]);a.href=h;a.appendChild(el("small","",x[2]));a.appendChild(document.createTextNode(name[h]));nav.appendChild(a)});
   var rel=document.querySelector(".wp-related");if(rel)rel.parentNode.insertBefore(nav,rel);else art.appendChild(nav)}
  var toc=document.querySelector(".bp-toc");if(!toc)return;
