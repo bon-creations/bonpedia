@@ -284,3 +284,33 @@ html.bonfu .bf-tsuki-mogu p{font-family:"Yomogi",sans-serif!important}
 html.bonfu .bf-tsuki-nemu p{font-family:"Zen Kurenaido",sans-serif!important}
 html.bonfu .bf-tsuki-tere p{font-family:"Klee One",sans-serif!important}
 html.bonfu .bf-tsuki-niji p{font-family:"Kaisei Decol",sans-serif!important}
+
+/* v2973: てづくりノート風でも操作列を整え、切り替えボタンをコンパクトに */
+html.bonfu .bpw-bar{
+  gap:8px!important;padding:10px 12px!important;align-items:center!important;
+}
+html.bonfu .bpw-bar .menu,
+html.bonfu .bpw-bar #bp-copy-link,
+html.bonfu .bpw-bar #bp-refresh-page,
+html.bonfu .bpw-bar #bp-clear-cache{
+  box-sizing:border-box!important;width:44px!important;min-width:44px!important;height:44px!important;
+  margin:0!important;padding:0!important;border-radius:11px!important;
+  border:1.5px solid #765333!important;background:#FFF2D4!important;color:#4A3422!important;
+  box-shadow:0 2px 0 rgba(55,37,20,.16)!important;
+}
+html.bonfu .bpw-bar .menu{
+  width:auto!important;min-width:132px!important;padding:0 14px!important;
+}
+html.bonfu .bpw-bar #bp-pgsearch{
+  order:20!important;flex:1 1 100%!important;width:100%!important;
+  max-width:none!important;min-width:0!important;
+}
+html.bonfu .bpw-bar #bp-pgsearch input{min-height:48px!important;border-radius:10px!important}
+html.bonfu .bf-switchrow{margin:10px 0 16px!important}
+html.bonfu .bf-switch{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:auto!important;max-width:calc(100% - 24px)!important;min-height:44px!important;
+  margin:6px auto!important;padding:9px 18px!important;font-size:15px!important;
+  line-height:1.4!important;border-radius:12px!important;
+  box-shadow:0 2px 0 #B68A59!important;
+}
