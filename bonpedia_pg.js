@@ -36,10 +36,10 @@ var担当Id=担当Node?担当Node.getAttribute("data-bon"):"";
 var noteVoice={
  oko:{感想:"アタシが気に入ったところ、書いていきなさいよね。",情報提供付箋:"アタシの知ってること、教えてあげたわよ！"},
  niko:{感想:"いいなって思ったところ、いっぱい教えてね！",情報提供付箋:"わたしの知ってること、教えてきたよ！"},
- hyoe:{感想:"ひょえ…！ すきなところ、きかせてね。",情報提供付箋:"ボンの知ってること教えたよ！"},
+ hyoe:{感想:"ひょえ…！ すきなところ、きかせてね。",情報提供付箋:"ボンの知ってること教えたよ"},
  mogu:{感想:"おいしかった話みたいに、好きなところも聞かせてな。",情報提供付箋:"うちの知ってること、伝えてきたよ〜。"},
  nemu:{感想:"好きだと思ったところを、ゆっくり書いてねぇ。",情報提供付箋:"僕の知ってること……教えておいたよ……。"},
- tere:{感想:"心にふわりと残ったところを、聞かせてくださいね。",情報提供付箋:"私の知っていることを、お伝えしました……。"},
+ tere:{感想:"心にふわりと残ったところを、聞かせてくださいね。",情報提供付箋:"私の知っていることを、お伝えしました。"},
  niji:{感想:"気に入った箇所を、言葉にして残してみるがよい。",情報提供付箋:"我輩の知ることを記しておいたのである。うむ。"}
 };
 var noteCards=noteKinds.map(function(k){var voice=noteVoice[担当Id]||null;var kind=k[0];var hint=voice?voice[kind]:k[1];var prompt=k[5];var msg=k[2]+title+"\\n"+url+"\\n\\n"+(voice?hint+"\\n":"")+(prompt?prompt+"\\n":"")+"\\n#BONCREATIONS";return '<a class="wp-note-card" target="_blank" rel="noopener" href="'+xl(msg)+'" style="display:block;box-sizing:border-box;min-width:0;padding:12px 13px;border:1px solid '+k[4]+';border-left:6px solid '+k[4]+';border-radius:3px 9px 9px 3px;background:'+k[3]+';color:'+k[4]+';text-decoration:none;box-shadow:2px 3px 0 rgba(46,36,28,.12);transform:rotate('+((noteKinds.indexOf(k)%2===0)?'-0.4':'0.4')+'deg)"><b style="display:block;font-size:15px;margin-bottom:4px">'+k[0]+'</b><small style="display:block;line-height:1.5">'+hint+'</small><span style="display:block;margin-top:7px;font-size:12px;font-weight:bold">この付箋で送る →</span></a>'}).join("");
