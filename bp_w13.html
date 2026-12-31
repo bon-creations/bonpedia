@@ -190,5 +190,25 @@
 <script src="bp_terms.js?v=1755"></script>
 <script src="bp_search.js?v=1755"></script>
 <script src="bp_speaker.js?v=1755"></script>
-<script src="bp_toc.js?v=1755"></script><script src="bp_diag.js?v=1755"></script><script src="bp_oshi.js?v=1755"></script></body>
+<script src="bp_toc.js?v=1755"></script><script src="bp_diag.js?v=1755"></script><script src="bp_oshi.js?v=1755"></script><script>
+/* v2983: ノートモードの記事ページでは推しボン案内UIをまとめて非表示 */
+(function(){
+ function hideOshiPanels(){
+  if(!document.documentElement.classList.contains("bonfu"))return;
+  document.querySelectorAll(".bp-oshi").forEach(function(el){el.style.setProperty("display","none","important")});
+  var nodes=document.querySelectorAll("body *");
+  nodes.forEach(function(el){
+   if(el.children.length>8)return;
+   var t=(el.innerText||el.textContent||"").replace(/\\s/g,"");
+   if(t.indexOf("にじボンは副館長")<0||t.indexOf("おためしバイト")<0)return;
+   var box=el;
+   while(box.parentElement&&box.parentElement!==document.body&&box.parentElement.children.length<=4&&box.parentElement.getBoundingClientRect().height<420){box=box.parentElement}
+   box.style.setProperty("display","none","important");
+  });
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",hideOshiPanels);
+ else hideOshiPanels();
+ setTimeout(hideOshiPanels,700);
+})();
+</script></body>
 </html>
