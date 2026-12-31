@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="bp_apple-touch-icon.png">
 <link rel="manifest" href="manifest-bonpedia.webmanifest?v=1756">
 <meta name="theme-color" content="#55602A">
-<meta name="bp-version" content="2980">
+<meta name="bp-version" content="2981">
 <meta name="apple-mobile-web-app-title" content="Bonpedia">
 <meta name="application-name" content="Bonpedia">
 <meta name="description" content="ボン界の百科事典 Bonpedia｜目次・記事検索・Bonpediaについて">
@@ -115,6 +115,16 @@ html:has(.wp-article) .bpw-bar #bp-pgsearch input{
  html:has(.wp-article) .bpw-bar>.menu{min-width:96px!important}
 }
 </style>
+<style id="bp-notebook-mobile-refinement">
+/* v2981: 記事ページのノートリングを小さくし、本文の有効幅を広げる */
+@media(max-width:640px){
+ html.bonfu:has(.wp-article) .bpw-main{padding-left:22px!important}
+ html.bonfu:has(.wp-article) .bpw-main::before{
+  left:5px!important;width:8px!important;
+  background:radial-gradient(circle,#e8dfcf 0 2.5px,#b9a17e 3px 4px,transparent 4.5px) 0 0/8px 32px!important;
+ }
+}
+</style>
 <link rel="stylesheet" href="bp_mobile.css?v=1756"><style>html body .bpw .bpw-bar .logo span.bp-home-version,html body .bp-home-version{display:none!important;visibility:hidden!important;position:absolute!important;width:0!important;height:0!important;padding:0!important;border:0!important;overflow:hidden!important}</style><style id="bp-home-mobile-list-fix">.bp-home-cat ul{padding-left:1.25em}.bp-home-cat li.sub{margin-left:0;padding-left:.15em}.bp-home-cat li.sub::marker{color:#9A8B7A}@media(max-width:640px){.bp-home-cat ul{margin-top:8px!important;padding-left:1.15em!important}.bp-home-cat li{padding:5px 0;line-height:1.65}.bp-home-cat li.sub{margin-left:0!important;padding-left:0!important}.bp-home-cat li a{overflow-wrap:anywhere}.bp-home-cat li span{display:block;margin-top:3px;line-height:1.65}.bp-home-cat summary{min-height:48px}}</style>
 <style id="bp-all-category-mobile-fix">
 .bp-home-cat>ul{margin:10px 0 0;padding-left:1.3em}
@@ -195,7 +205,7 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 <script src="oshi-diagnosis.js?v=1766"></script>
-<script src="bp_reader.js?v=2973"></script>
+<script src="bp_reader.js?v=2981"></script>
 <script src="bp_related.js?v=1756"></script>
 <script src="bp_terms.js?v=1756"></script>
 <script src="bp_search.js?v=1756"></script><script src="bp_extra.js?v=1756"></script>
