@@ -390,7 +390,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 "bp_g7-niji.html":["niji","書き間違えた跡も、記録のうちと我輩は考えるのである"],
 "bp_g3-okurumi.html":["hyoe","ボンは白い無地が好き。じぶんのおくるみと同じなんだよ"],
 "bp_g3-hoppe.html":["nemu","僕が日なたを好きなのは、ほっぺがぽかぽかするからなんだ……"],
-"bp_g3-goma.html":["hyoe","おにぎりの記事も読んでみてね","bp_g3-onigiri.html"]};
+"bp_g3-goma.html":["hyoe","おにぎりの記事も読んでみてね","bp_g3-onigiri.html"],
+"bp_g3-ramen.html":["oko","アタシはラーメンなら、辛い味噌よ！"],
+"bp_g3-buttergohan.html":["mogu","うち、バターご飯が好きなんだ〜"],
+"bp_g10-ongaku.html":["niko","わたし、歌とダンスが大好き！行事のたびに歌っちゃうの♪"],
+"bp_g3-kanzume.html":["mogu","あまい缶詰は、ひょえがもも、にこっちがパイナップル、てれっちがみかん、ねむっちがあんこなんだって〜"]};
 var d=P[location.pathname.split("/").pop()];if(!d)return;
 var I={oko:'<path d="M22 3l6 12 13 2-9 9 2 14-12-7-12 7 2-14-9-9 13-2z" fill="#B93A2B"/>',hyoe:'<path d="M22 2l4 13 12-7-7 12 12 4-13 3 6 13-12-8-4 12-2-13-13 5 9-11-11-7 13 1z" fill="#4D78B8"/>',niko:[0,72,144,216,288].map(function(a){return '<ellipse cx="22" cy="10" rx="7" ry="10" fill="#E8A800" transform="rotate('+a+' 22 22)"/>'}).join("")+'<circle cx="22" cy="22" r="6" fill="#fff"/>',mogu:'<path d="M22 4Q30 4 41 32Q43 40 32 40H12Q1 40 3 32Q14 4 22 4z" fill="#fff" stroke="#4c6a2a" stroke-width="3"/><rect x="15" y="27" width="14" height="13" fill="#2f3b22"/>',nemu:'<path d="M28 4a19 19 0 1 0 13 29A16 16 0 0 1 28 4z" fill="#6D55B0"/><circle cx="37" cy="11" r="3" fill="#6D55B0"/>',tere:'<rect x="4" y="10" width="36" height="26" rx="4" fill="#fff" stroke="#C2507F" stroke-width="3"/><path d="M5 12l17 13 17-13" fill="none" stroke="#C2507F" stroke-width="3"/>',niji:'<circle cx="19" cy="19" r="13" fill="#fff" stroke="#574A93" stroke-width="5"/><path d="M29 29l12 12" stroke="#574A93" stroke-width="7" stroke-linecap="round"/>'};
 function make(){var e=document.createElement("div");e.className="bf-tsuki bf-tsuki-"+d[0];e.setAttribute("role","note");e.innerHTML='<svg width="30" height="30" viewBox="0 0 44 44" aria-hidden="true">'+I[d[0]]+'</svg><p></p>';e.lastChild.textContent=d[1];if(d[2]){var a=document.createElement("a");a.href=d[2];a.textContent=d[1];e.lastChild.textContent="";e.lastChild.appendChild(a)}return e}
