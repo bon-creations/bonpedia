@@ -326,6 +326,15 @@ function addArticle(){
  article.setAttribute("data-bpu-ready","1");
  document.documentElement.setAttribute("data-bpu-active","true");
 }
+function loadStylesheet(){
+ var existing=document.querySelector('link[href*="bp_uncyclopedia.css"]');
+ if(existing)return;
+ var link=document.createElement("link");
+ link.rel="stylesheet";
+ link.href="bp_uncyclopedia.css?v="+ASSET_VERSION;
+ link.setAttribute("data-bpu-style","true");
+ (document.head||document.documentElement).appendChild(link);
+}
 function init(){
  loadStylesheet();
  var file=location.pathname.split("/").pop()||"";
