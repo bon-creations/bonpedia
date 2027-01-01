@@ -9,3 +9,189 @@
   .wp-mh{scroll-margin-top:72px}
   img{max-width:100%;height:auto}
 }
+/* 2027-01-01 v3016: shared UI foundations. Keep the handmade textile palette and both reading modes. */
+:root{
+  --bp-ui-focus:var(--vermilion,#7A2434);
+  --bp-ui-radius:10px;
+  --bp-ui-border:rgba(85,96,42,.28);
+}
+body.bpw-on{
+  -webkit-text-size-adjust:100%;
+  text-rendering:optimizeLegibility;
+}
+body.bpw-on .bpw{
+  width:min(100%,1240px);
+  margin-inline:auto;
+}
+html:not(.bonfu) body.bpw-on .bpw-main{
+  min-width:0;
+  padding:clamp(16px,2.3vw,28px) clamp(14px,2.4vw,30px) 44px;
+}
+.bpw-bar{
+  box-shadow:0 2px 8px rgba(46,36,28,.12);
+}
+.bpw-bar button,
+.bpw-bar a,
+.bpw-side button,
+.bpw-side a,
+.bf-switch{
+  -webkit-tap-highlight-color:transparent;
+}
+.bpw-bar button,
+.bpw-bar a.back{
+  transition:background-color .16s ease,border-color .16s ease,transform .16s ease,opacity .16s ease;
+}
+.bpw-bar button:hover{
+  filter:brightness(1.04);
+}
+.bpw-bar button:active{
+  transform:translateY(1px);
+}
+.bpw-bar #bp-pgsearch input,
+.bpw-bar #bp-fts input,
+#bp-pgq{
+  min-height:46px;
+  font:inherit;
+}
+.bpw-bar #bp-pgsearch input:focus,
+.bpw-bar #bp-fts input:focus,
+#bp-pgq:focus{
+  border-color:var(--khaki,#55602A);
+  box-shadow:0 0 0 3px rgba(176,122,60,.18);
+}
+.bpw-side{
+  border-bottom-color:var(--ochre,#B07A3C);
+  box-shadow:0 5px 12px rgba(46,36,28,.08);
+}
+.bpw-side nav a,
+.mtoc a{
+  border-radius:6px;
+  text-decoration:none;
+  transition:background-color .14s ease,color .14s ease;
+}
+.bpw-side nav a:hover,
+.mtoc a:hover{
+  background:rgba(176,122,60,.14);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.bpw-side .bpw-rand,
+.bpw-rand,
+.bpw-side button{
+  min-height:44px;
+}
+body.bpw-on .bpw-main{
+  overflow-wrap:anywhere;
+}
+body.bpw-on .bpw-main p{
+  line-height:1.85;
+}
+body.bpw-on .wp-article{
+  line-height:1.85;
+}
+body.bpw-on .wp-article h2,
+body.bpw-on .wp-article h3,
+body.bpw-on .wp-article h4{
+  scroll-margin-top:84px;
+  overflow-wrap:anywhere;
+}
+body.bpw-on .wp-article h2{
+  line-height:1.45;
+}
+body.bpw-on .wp-article h3{
+  line-height:1.5;
+}
+body.bpw-on .wp-bc{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:5px 8px;
+  padding:5px 0 9px;
+  border-bottom:1px solid var(--bp-ui-border);
+}
+body.bpw-on .wp-bc a,
+body.bpw-on .wp-article a{
+  text-underline-offset:3px;
+  text-decoration-thickness:1px;
+}
+body.bpw-on .wp-article img,
+body.bpw-on .bpw-main img{
+  max-width:100%;
+  height:auto;
+}
+body.bpw-on .wp-article table{
+  max-width:100%;
+  border-collapse:collapse;
+}
+body.bpw-on .wp-article pre{
+  max-width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+body.bpw-on .wp-tabs{
+  row-gap:5px;
+}
+body.bpw-on .wp-tabs a,
+body.bpw-on .wp-tabs span{
+  min-height:38px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+body.bpw-on .wp-refs,
+body.bpw-on .wp-main,
+body.bpw-on .wp-box{
+  border-radius:8px;
+}
+body.bpw-on .bpw-foot{
+  padding:12px clamp(14px,2.4vw,30px) max(18px,env(safe-area-inset-bottom));
+  line-height:1.75;
+}
+body.bpw-on :where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:3px solid var(--bp-ui-focus);
+  outline-offset:3px;
+}
+body.bpw-on :where(input,select,textarea){
+  max-width:100%;
+}
+@media(max-width:640px){
+  html:not(.bonfu) body.bpw-on .bpw-main{
+    padding:14px 13px 36px;
+  }
+  .bpw-bar{
+    gap:7px;
+  }
+  .bpw-bar #bp-pgsearch input{
+    min-height:46px;
+  }
+  .bpw-side{
+    max-height:72dvh;
+    padding:10px 12px max(14px,env(safe-area-inset-bottom));
+  }
+  .bpw-side nav a,
+  .mtoc a{
+    min-height:42px;
+    padding:8px 9px;
+  }
+  body.bpw-on .wp-article{
+    font-size:16px;
+    line-height:1.85;
+  }
+  body.bpw-on .wp-article h2,
+  body.bpw-on .wp-article h3,
+  body.bpw-on .wp-article h4{
+    scroll-margin-top:74px;
+  }
+  body.bpw-on .wp-tabs a,
+  body.bpw-on .wp-tabs span{
+    padding-inline:9px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .bpw-bar button,
+  .bpw-bar a,
+  .bpw-side nav a,
+  .mtoc a{
+    transition:none!important;
+  }
+}
