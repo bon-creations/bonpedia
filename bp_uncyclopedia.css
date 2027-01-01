@@ -78,3 +78,21 @@ html.bonfu .bpu-inline-note{font-family:"Yomogi","Zen Kurenaido",sans-serif;font
 html[data-bm-oyasumi] .bpu-inline-note{background:#2A251D!important;color:#D8C9AB!important;border-color:#8D744C!important}
 html[data-bm-oyasumi] .bpu-inline-note::first-letter{color:#D6A86E}
 @media(max-width:640px){.bpu-inline-note{margin:10px 0!important;padding:8px 10px!important;font-size:.88em!important}}
+
+
+/* v3061: 編集部の裏帳面と追加企画 */
+.bpu-article-extras{margin:18px 0 22px;padding:13px 14px;border:1px solid #B9A98A;border-top:4px double #7A2434;border-radius:6px;background:rgba(255,248,234,.78);color:#2E241C;line-height:1.8}
+.bpu-article-extras>.bpu-article-kicker{margin-bottom:8px!important}
+.bpu-article-extra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bpu-article-extra-grid .bpu-home-card{min-width:0}
+.bpu-article-extras .bpu-disclaimer{margin:10px 0 0!important;padding-top:8px;border-top:1px dotted #B9A98A;color:#6B5A46;font-size:11px}
+.bpu-home-card .bpu-mini-stamp{display:inline-block;margin:5px 5px 0 0}
+.bpu-home-card p{overflow-wrap:anywhere}
+.bpu-home-extras .bpu-home-details{margin-top:10px}
+html.bonfu .bpu-article-extras{font-family:"Yomogi","Zen Kurenaido",sans-serif}
+html.bonfu .bpu-article-extras .bpu-home-card h3{font-family:"Yomogi","Zen Kurenaido",sans-serif}
+html[data-bm-oyasumi] .bpu-article-extras{background:#211D16;color:#EADFC8;border-color:#8D744C}
+html[data-bm-oyasumi] .bpu-article-extras .bpu-home-card{background:#2A251D;color:#EADFC8;border-color:#8D744C}
+html[data-bm-oyasumi] .bpu-article-extras .bpu-disclaimer{color:#C5B99F;border-color:#8D744C}
+@media(max-width:720px){.bpu-article-extra-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.bpu-article-extra-grid{grid-template-columns:1fr}.bpu-article-extras{padding:10px}}
