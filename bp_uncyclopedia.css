@@ -8,26 +8,56 @@
 .bpu-note{margin:0!important;padding-top:7px;border-top:1px dotted #B9A98A;color:#5B4C3E;font-size:12px}
 .bpu-stamps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
 .bpu-stamp{display:inline-block;padding:2px 8px;border:1px dashed #9C7756;border-radius:3px;background:#FFFDF6;color:#6F3A32;font-size:11px;font-weight:700}
-.bpu-meeting{margin:10px 0 0;border:1px dashed #B9A98A;border-radius:5px;background:rgba(255,253,246,.72);color:#2E241C}
-.bpu-meeting>summary{cursor:pointer;min-height:40px;padding:8px 11px;font-size:13px;font-weight:700;list-style:none}
-.bpu-meeting>summary::-webkit-details-marker{display:none}
-.bpu-meeting>summary::before{content:"▸ ";color:#7A2434}
-.bpu-meeting[open]>summary::before{content:"▾ "}
-.bpu-meeting-body{padding:0 12px 10px;font-size:13px;line-height:1.8}
-.bpu-meeting-body p{margin:5px 0}
-.bpu-meeting-body ul{margin:5px 0;padding-left:1.4em}
+.bpu-meeting,.bpu-war{margin:10px 0 0;border:1px dashed #B9A98A;border-radius:5px;background:rgba(255,253,246,.72);color:#2E241C}
+.bpu-meeting>summary,.bpu-war>summary{cursor:pointer;min-height:40px;padding:8px 11px;font-size:13px;font-weight:700;list-style:none}
+.bpu-meeting>summary::-webkit-details-marker,.bpu-war>summary::-webkit-details-marker{display:none}
+.bpu-meeting>summary::before,.bpu-war>summary::before{content:"▸ ";color:#7A2434}
+.bpu-meeting[open]>summary::before,.bpu-war[open]>summary::before{content:"▾ "}
+.bpu-meeting-body,.bpu-war-body{padding:0 12px 10px;font-size:13px;line-height:1.8}
+.bpu-meeting-body p,.bpu-war-body p{margin:5px 0}
+.bpu-meeting-body ul,.bpu-war-body ul{margin:5px 0;padding-left:1.4em}
 .bpu-conclusion{padding-top:6px;border-top:1px dotted #B9A98A;color:#7A2434;font-weight:700}
 .bpu-article-note{margin:14px 0 18px;padding:12px 15px 13px;border:1px solid #B9A98A;border-left:5px solid #7A2434;border-radius:5px;background:#FFF8EA;color:#2E241C;line-height:1.8}
 .bpu-article-kicker{margin:0 0 3px!important;color:#7A2434;font-size:10px;font-weight:800;letter-spacing:.14em}
 .bpu-article-note h3{margin:0 0 6px!important;padding:0!important;border:0!important;color:#2E241C;font-family:"Linux Libertine",Georgia,"Yu Mincho",serif;font-size:18px!important}
 .bpu-article-note p{margin:5px 0;font-size:13px}
 .bpu-disclaimer{padding-top:6px;border-top:1px dotted #B9A98A;color:#5B4C3E;font-size:11px!important}
-html.bonfu .bpu-portal,html.bonfu .bpu-article-note{border-style:dashed;background-color:#FFFDF2;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(106,126,151,.09) 28px,transparent 29px);box-shadow:2px 3px 0 rgba(78,67,45,.08)}
-html.bonfu .bpu-portal h2,html.bonfu .bpu-article-note h3{font-family:"Yomogi","Zen Kurenaido",sans-serif}
-html.bonfu .bpu-meeting{background:rgba(255,253,242,.86);border-style:dotted}
-html[data-bm-oyasumi] .bpu-portal,html[data-bm-oyasumi] .bpu-article-note{background:#211D16;color:#EADFC8;border-color:#8D744C}
-html[data-bm-oyasumi] .bpu-portal h2,html[data-bm-oyasumi] .bpu-article-note h3{color:#EADFC8}
-html[data-bm-oyasumi] .bpu-item{background:#2A251D;color:#8AB4F8}
-html[data-bm-oyasumi] .bpu-note,html[data-bm-oyasumi] .bpu-disclaimer{color:#C5B99F}
-html[data-bm-oyasumi] .bpu-meeting{background:#211D16;color:#EADFC8;border-color:#8D744C}
-html[data-bm-oyasumi] .bpu-stamp{background:#2A251D;color:#EADFC8;border-color:#8D744C}
+.bpu-home-extras{margin:18px 0 24px;padding:14px;border:2px solid #7A2434;border-radius:9px;background:#FFF9ED;color:#2E241C;line-height:1.75}
+.bpu-home-extras>h2{margin:0 0 4px!important;padding:0 0 7px!important;border:0!important;border-bottom:1px solid #B9A98A!important;color:#7A2434;font-family:"Linux Libertine",Georgia,"Yu Mincho",serif;font-size:21px!important}
+.bpu-home-intro{margin:0 0 12px;font-size:13px;color:#5B4C3E}
+.bpu-home-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bpu-home-card{min-width:0;padding:11px 12px;border:1px solid #B9A98A;border-radius:6px;background:#FFFDF6}
+.bpu-home-card h3{margin:0 0 7px!important;padding:0!important;border:0!important;color:#2E241C;font-size:15px!important;font-family:inherit}
+.bpu-home-card p{margin:5px 0;font-size:13px;line-height:1.75}
+.bpu-home-card a{color:#0645AD;font-weight:700}
+.bpu-home-card small{color:#6B5B45;font-size:11px}
+.bpu-curio-link{display:block;margin:3px 0 5px;font-size:15px}
+.bpu-ranking{margin:5px 0 0;padding:0;list-style:none;counter-reset:bpu-rank}
+.bpu-ranking li{counter-increment:bpu-rank;display:flex;gap:7px;padding:5px 0;border-top:1px dotted #D4C7AD;font-size:12px}
+.bpu-ranking li:first-child{border-top:0}
+.bpu-ranking li::before{content:counter(bpu-rank) "位";flex:0 0 30px;color:#7A2434;font-weight:800}
+.bpu-mini-stamp{display:inline-block;margin:2px 3px 2px 0;padding:2px 7px;border:1px dashed #9C7756;border-radius:3px;color:#7A2434;background:#FFF8EA;font-size:10px;font-weight:700}
+.bpu-smallprint{padding-top:6px;border-top:1px dotted #B9A98A;color:#6B5B45!important;font-size:11px!important}
+.bpu-home-details{margin:10px 0 0;border:1px dashed #B9A98A;border-radius:5px;background:rgba(255,253,246,.8)}
+.bpu-home-details>summary,.bpu-footnote>summary{cursor:pointer;min-height:42px;padding:8px 10px;list-style:none;font-size:13px;font-weight:700}
+.bpu-home-details>summary::-webkit-details-marker,.bpu-footnote>summary::-webkit-details-marker{display:none}
+.bpu-home-details>summary::before,.bpu-footnote>summary::before{content:"▸ ";color:#7A2434}
+.bpu-home-details[open]>summary::before,.bpu-footnote[open]>summary::before{content:"▾ "}
+.bpu-home-details-body{padding:0 11px 10px;font-size:13px;line-height:1.8}
+.bpu-home-details-body p{margin:5px 0}
+.bpu-footnote{margin:6px 0 0;padding-left:10px;border-left:1px dotted #B9A98A}
+.bpu-footnote-body{padding:0 8px 8px;font-size:12px;line-height:1.8}
+.bpu-footnote-body p{margin:5px 0}
+.bpu-footnote-end{color:#7A2434;font-weight:700}
+html.bonfu .bpu-portal,html.bonfu .bpu-article-note,html.bonfu .bpu-home-extras{border-style:dashed;background-color:#FFFDF2;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(106,126,151,.09) 28px,transparent 29px);box-shadow:2px 3px 0 rgba(78,67,45,.08)}
+html.bonfu .bpu-portal h2,html.bonfu .bpu-article-note h3,html.bonfu .bpu-home-extras>h2{font-family:"Yomogi","Zen Kurenaido",sans-serif}
+html.bonfu .bpu-meeting,html.bonfu .bpu-war,html.bonfu .bpu-home-card,html.bonfu .bpu-home-details{background:rgba(255,253,242,.88);border-style:dotted}
+html.bonfu .bpu-home-card h3{font-family:"Yomogi","Zen Kurenaido",sans-serif}
+@media(max-width:640px){.bpu-home-grid{grid-template-columns:1fr}.bpu-home-extras{padding:11px}.bpu-home-extras>h2{font-size:19px!important}}
+html[data-bm-oyasumi] .bpu-portal,html[data-bm-oyasumi] .bpu-article-note,html[data-bm-oyasumi] .bpu-home-extras{background:#211D16;color:#EADFC8;border-color:#8D744C}
+html[data-bm-oyasumi] .bpu-portal h2,html[data-bm-oyasumi] .bpu-article-note h3,html[data-bm-oyasumi] .bpu-home-extras>h2,html[data-bm-oyasumi] .bpu-home-card h3{color:#EADFC8}
+html[data-bm-oyasumi] .bpu-item,html[data-bm-oyasumi] .bpu-home-card,html[data-bm-oyasumi] .bpu-home-details{background:#2A251D;color:#EADFC8}
+html[data-bm-oyasumi] .bpu-home-card a{color:#8AB4F8}
+html[data-bm-oyasumi] .bpu-note,html[data-bm-oyasumi] .bpu-disclaimer,html[data-bm-oyasumi] .bpu-home-intro,html[data-bm-oyasumi] .bpu-home-card small{color:#C5B99F}
+html[data-bm-oyasumi] .bpu-meeting,html[data-bm-oyasumi] .bpu-war{background:#211D16;color:#EADFC8;border-color:#8D744C}
+html[data-bm-oyasumi] .bpu-stamp,html[data-bm-oyasumi] .bpu-mini-stamp{background:#2A251D;color:#EADFC8;border-color:#8D744C}
