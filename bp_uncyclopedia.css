@@ -1,4 +1,4 @@
-/* BONPEDIA: アンサイクロペディア風の寄り道枠。既存の百科事典レイアウトを尊重する。 */
+/* BONPEDIA: アンサイクロペディア風の寄り道枠。公式設定と編集部の冗談を明確に分ける。 */
 .bpu-portal{margin:14px 0 20px;padding:13px 15px;border:1px solid #B9A98A;border-left:6px solid #7A2434;border-radius:5px;background:#FFF8EA;color:#2E241C;line-height:1.8}
 .bpu-kicker{margin:0 0 3px!important;color:#7A2434;font-size:10px;font-weight:800;letter-spacing:.16em}
 .bpu-portal h2{margin:0 0 6px!important;padding:0!important;border:0!important;color:#2E241C;font-family:"Linux Libertine",Georgia,"Yu Mincho",serif;font-size:22px!important}
@@ -6,7 +6,28 @@
 .bpu-item{display:inline-block;margin:2px 0 8px;padding:7px 12px;border:1px solid #7A2434;border-radius:4px;background:#FFFDF6;color:#0645AD;font-weight:700;text-decoration:none}
 .bpu-item:hover{text-decoration:underline;background:#F3E6C8}
 .bpu-note{margin:0!important;padding-top:7px;border-top:1px dotted #B9A98A;color:#5B4C3E;font-size:12px}
-html[data-bm-oyasumi] .bpu-portal{background:#211D16;color:#EADFC8;border-color:#8D744C}
-html[data-bm-oyasumi] .bpu-portal h2{color:#EADFC8}
+.bpu-stamps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.bpu-stamp{display:inline-block;padding:2px 8px;border:1px dashed #9C7756;border-radius:3px;background:#FFFDF6;color:#6F3A32;font-size:11px;font-weight:700}
+.bpu-meeting{margin:10px 0 0;border:1px dashed #B9A98A;border-radius:5px;background:rgba(255,253,246,.72);color:#2E241C}
+.bpu-meeting>summary{cursor:pointer;min-height:40px;padding:8px 11px;font-size:13px;font-weight:700;list-style:none}
+.bpu-meeting>summary::-webkit-details-marker{display:none}
+.bpu-meeting>summary::before{content:"▸ ";color:#7A2434}
+.bpu-meeting[open]>summary::before{content:"▾ "}
+.bpu-meeting-body{padding:0 12px 10px;font-size:13px;line-height:1.8}
+.bpu-meeting-body p{margin:5px 0}
+.bpu-meeting-body ul{margin:5px 0;padding-left:1.4em}
+.bpu-conclusion{padding-top:6px;border-top:1px dotted #B9A98A;color:#7A2434;font-weight:700}
+.bpu-article-note{margin:14px 0 18px;padding:12px 15px 13px;border:1px solid #B9A98A;border-left:5px solid #7A2434;border-radius:5px;background:#FFF8EA;color:#2E241C;line-height:1.8}
+.bpu-article-kicker{margin:0 0 3px!important;color:#7A2434;font-size:10px;font-weight:800;letter-spacing:.14em}
+.bpu-article-note h3{margin:0 0 6px!important;padding:0!important;border:0!important;color:#2E241C;font-family:"Linux Libertine",Georgia,"Yu Mincho",serif;font-size:18px!important}
+.bpu-article-note p{margin:5px 0;font-size:13px}
+.bpu-disclaimer{padding-top:6px;border-top:1px dotted #B9A98A;color:#5B4C3E;font-size:11px!important}
+html.bonfu .bpu-portal,html.bonfu .bpu-article-note{border-style:dashed;background-color:#FFFDF2;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 27px,rgba(106,126,151,.09) 28px,transparent 29px);box-shadow:2px 3px 0 rgba(78,67,45,.08)}
+html.bonfu .bpu-portal h2,html.bonfu .bpu-article-note h3{font-family:"Yomogi","Zen Kurenaido",sans-serif}
+html.bonfu .bpu-meeting{background:rgba(255,253,242,.86);border-style:dotted}
+html[data-bm-oyasumi] .bpu-portal,html[data-bm-oyasumi] .bpu-article-note{background:#211D16;color:#EADFC8;border-color:#8D744C}
+html[data-bm-oyasumi] .bpu-portal h2,html[data-bm-oyasumi] .bpu-article-note h3{color:#EADFC8}
 html[data-bm-oyasumi] .bpu-item{background:#2A251D;color:#8AB4F8}
-html[data-bm-oyasumi] .bpu-note{color:#C5B99F}
+html[data-bm-oyasumi] .bpu-note,html[data-bm-oyasumi] .bpu-disclaimer{color:#C5B99F}
+html[data-bm-oyasumi] .bpu-meeting{background:#211D16;color:#EADFC8;border-color:#8D744C}
+html[data-bm-oyasumi] .bpu-stamp{background:#2A251D;color:#EADFC8;border-color:#8D744C}
