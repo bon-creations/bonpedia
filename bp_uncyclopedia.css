@@ -63,7 +63,7 @@ html[data-bm-oyasumi] .bpu-meeting,html[data-bm-oyasumi] .bpu-war{background:#21
 html[data-bm-oyasumi] .bpu-stamp,html[data-bm-oyasumi] .bpu-mini-stamp{background:#2A251D;color:#EADFC8;border-color:#8D744C}
 
 
-/* v3056: 本文の途中にも、題材に合わせた編集部の架空注釈を挿入 */
+/* v3058: 本文の途中にも、題材に合わせた編集部の架空注釈を挿入 */
 .bpu-inline-note{
  margin:13px 0 15px!important;padding:9px 12px 9px 14px!important;
  border-left:4px solid #B07A3C!important;border-top:1px dashed #C8B99F!important;
