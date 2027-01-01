@@ -1,7 +1,7 @@
 /* BP Uncyclopedia layer: 本文は変えず、根拠のある余白だけを選んで添える。 */
 (function(){
 "use strict";
-var ASSET_VERSION="3067";
+var ASSET_VERSION="3069";
 var HOME_NOTES=[
  "本日の珍事件：隠し場所を秘密にするため、まず隠し場所を書いた本を隠す必要が生じた。",
  "炊きあがりの匂いは、目覚まし時計より頼りになる場合がある。少なくとも、ねむボンには。",
@@ -185,13 +185,13 @@ function makeArticleExtras(title,category,seed){
 }
 function addArticle(){
  var file=location.pathname.split("/").pop()||"";
- if(!/^bp_.*\\.html$/i.test(file))return;
+ if(!/^bp_.*\.html$/i.test(file))return;
  var article=document.querySelector(".wp-article");
  if(!article||article.getAttribute("data-bpu-ready")==="1")return;
  var rows=indexRows();
  var entry=findEntry(file,rows);
  var header=document.querySelector("header#top h1")||document.querySelector("h1");
- var title=entry&&entry[1]?entry[1]:(header?header.textContent.trim():file.replace(/\\.html$/,""));
+ var title=entry&&entry[1]?entry[1]:(header?header.textContent.trim():file.replace(/\.html$/,""));
  var category=entry&&entry[2]?entry[2]:"";
  var seed=(hashText(title)+dayNumber())>>>0;
  var extras=makeArticleExtras(title,category,seed);
