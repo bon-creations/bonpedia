@@ -1,7 +1,7 @@
 /* BP Uncyclopedia layer: 全記事とトップページに、真顔のユーモアと編集部の寄り道を追加。公式設定・本文は書き換えない。 */
 (function(){
 "use strict";
-var ASSET_VERSION="3058";
+var ASSET_VERSION="3061";
 var HOME_NOTES=[
  "本項目の重要性については、読者の判断に委ねられている。判断を保留しても、百科事典は壊れない。",
  "調査は慎重に行われた。なお、調査対象が何だったかについては、本文を読んで確認されたい。",
@@ -198,6 +198,52 @@ function addHome(){
  memo.appendChild(el("small","bpu-smallprint","※実際の編集部員の机を撮影したものではない。机そのものも架空である。"));
  grid.appendChild(memo);
 
+ var circular=makeCard("編集部の回覧板");
+ var circularLines=[
+  "回覧：資料室の椅子は全部で四脚です。五人目が座ろうとした場合、会議を立ち見に切り替えてください。",
+  "回覧：本日の「あとで確認」は、明日の「昨日確認するはずだった」に引き継がれました。",
+  "回覧：原稿の右上にある謎の丸印について、誰も押した覚えがありません。現在、丸印本人に確認中です。",
+  "回覧：編集部の時計は正確です。会議の開始時刻が守られないこととは無関係です。"
+ ];
+ circular.appendChild(el("p","",circularLines[(day+2)%circularLines.length]));
+ circular.appendChild(el("span","bpu-mini-stamp","回覧済み：未確認"));
+ grid.appendChild(circular);
+
+ var verdict=makeCard("本日の校閲判定");
+ var verdicts=[
+  ["誤字","見つかった。なお、どの文字だったかは全員が忘れた。"],
+  ["句読点","適切。ただし、句読点を確認するための会議が長い。"],
+  ["見出し","整然としている。見出しの下に見出しを増やしたい意見あり。"],
+  ["余白","十分。担当者の考えごとにも対応可能。"]
+ ];
+ var v=verdicts[(day+1)%verdicts.length];
+ verdict.appendChild(el("p","",v[0]+"："+v[1]));
+ verdict.appendChild(el("small","bpu-smallprint","判定機関：編集部校閲係／異議申立：いつでも（返答時期未定）"));
+ grid.appendChild(verdict);
+
+ var archive=makeCard("資料室の貸出状況");
+ var lending=[
+  ["年表","貸出中。借りた人は年表の中に載っている可能性がある。"],
+  ["赤い付箋","所在不明。返却期限だけは守られている。"],
+  ["会議録","貸出不可。現在進行形の会議が参照している。"],
+  ["予備の予備の資料","貸出中。何の予備なのかは記録なし。"]
+ ];
+ var l=lending[(day+3)%lending.length];
+ archive.appendChild(el("p","",l[0]+"："+l[1]));
+ archive.appendChild(el("span","bpu-mini-stamp","棚卸し：次回予定"));
+ grid.appendChild(archive);
+
+ var forecast=makeCard("明日の編集部予報");
+ var forecasts=[
+  "午前：資料を探すでしょう。午後：午前に探した資料を、午前に探した場所で発見するでしょう。",
+  "会議の発生確率は高めです。議題は未定ですが、議題を決める会議の開催が予想されます。",
+  "付箋が増える見込みです。風向きではなく、担当者の記憶力に左右されるでしょう。",
+  "校閲は順調でしょう。ただし「順調」の定義を決める時間は別途必要です。"
+ ];
+ forecast.appendChild(el("p","",forecasts[(day+1)%forecasts.length]));
+ forecast.appendChild(el("span","bpu-mini-stamp","予報精度：編集部調べ"));
+ grid.appendChild(forecast);
+
  var noticeDetails=el("details","bpu-home-details");
  noticeDetails.appendChild(el("summary","","読者への注意：この先、特に重要ではありません"));
  var nd=el("div","bpu-home-details-body");
@@ -210,6 +256,24 @@ function addHome(){
  var wb=el("div","bpu-home-details-body");
  wb.append(el("p","","編集者A：付けたほうが検索しやすい。"),el("p","","編集者B：全部に付けると、一覧が似た名前だらけになる。"),el("p","","校閲係：まず、どちらの意見にも出典を付けてほしい。"),el("p","bpu-conclusion","結論：この記事の編集合戦は再現であり、実際の編集履歴ではない。題名は現状維持。"));
  war.append(ws,wb);extras.appendChild(war);
+
+ var staff=el("details","bpu-home-details");
+ staff.appendChild(el("summary","","編集部の座席表（全員、席を外しています）"));
+ var staffBody=el("div","bpu-home-details-body");
+ staffBody.append(el("p","","編集長席：資料の山の向こう。"),
+  el("p","","校閲席：赤ペンを探して外出中。"),
+  el("p","","記録係席：議事録を提出しに行ったまま。"),
+  el("p","","空席：誰かが座る予定だったが、予定表が見つからない。"),
+  el("p","bpu-conclusion","現在、編集部は全員在席扱いである。"));
+ staff.appendChild(staffBody);extras.appendChild(staff);
+
+ var errata=el("details","bpu-home-details");
+ errata.appendChild(el("summary","","正誤表：このページに誤りがあった場合"));
+ var errataBody=el("div","bpu-home-details-body");
+ errataBody.append(el("p","","誤：編集部は会議を一度で終えた。"),
+  el("p","","正：編集部は会議を一度で終える予定だった。"),
+  el("p","","備考：この正誤表は架空の余談であり、実際の本文の誤りを示すものではない。"));
+ errata.appendChild(errataBody);extras.appendChild(errata);
 
  var foot=el("details","bpu-home-details");
  var fs=el("summary","","脚注の迷宮：読み始める前に、出口を確認してください");
@@ -258,16 +322,40 @@ function inlineFor(title,category,seed){
  ];
  return pool[seed%pool.length];
 }
+function inlineSecondFor(title,category,seed){
+ var t=String(title||""),c=String(category||"");
+ if(/ほっぺ|ほやほや|おくるみ/.test(t))return "（注：このページの丸みについて、編集部は数値で説明しようとした。測定器が見つからず、全員が丸いという感想だけを持ち帰った。（編集部））";
+ if(/食|米|ごはん|料理|おやつ|喫茶|食堂/.test(t))return "（注：参考資料の横にお茶が置かれた。資料の端に輪染みができたため、輪染みの形状も記録することになった。（編集部））";
+ if(/ひょえ/.test(t))return "（注：聞き取り記録には「ひょえ」の後に小さな丸が三つ並んでいる。句読点なのか、余韻なのか、編集部はまだ決められない。（編集部））";
+ if(/戦国|歴史|武将|合戦/.test(t))return "（注：資料の年代を確かめるため、担当者は年号を確認した。確認した年号を記録するため、別の年表が必要になった。（編集部））";
+ if(/夢|寝言|睡眠|眠り/.test(t))return "（注：校閲担当の夢にも本項目が登場したらしい。夢の中の校閲結果は、起床と同時に失われた。（編集部））";
+ if(/国|地図|交通|町|地域/.test(t))return "（注：地図の凡例を作ったところ、凡例の説明が必要になった。説明の凡例は、次回の会議で検討する。（編集部））";
+ if(/言葉|名前|文字|方言/.test(t))return "（注：この言葉の読み方について三人が話し合った。四人目が来て、話し合いの題名が変わった。（編集部））";
+ if(/ゲーム|音楽|娯楽|遊び|番組/.test(t)||/娯楽/.test(c))return "（注：資料の確認用に用意した遊具は、確認後も机の上に残った。撤去担当は、確認を続ける必要があると判断した。（編集部））";
+ var pool=[
+  "（注：このページの余白は、編集部が考えごとをするために確保した。考えごとの内容は未記入である。（編集部））",
+  "（注：担当者は本文に線を引いた。線を引いた理由を忘れたため、線の上に「理由確認」と書き足した。（編集部））",
+  "（注：この一文の長さについて会議が開かれた。会議の議事録は、この一文より長くなった。（編集部））",
+  "（注：校閲係は「ここは大丈夫」と言った。大丈夫である根拠を尋ねたところ、もう一度読み始めた。（編集部））"
+ ];
+ return pool[(seed+1)%pool.length];
+}
 function addInlineAside(article,title,category,seed){
  if(article.querySelector(".bpu-inline-note"))return;
  var paragraphs=Array.prototype.slice.call(article.querySelectorAll("p")).filter(function(p){
-  return !p.closest(".bpu-article-note,.bpu-meeting,.bpu-war,.bpu-inline-note")&&p.textContent.trim().length>24;
+  return !p.closest(".bpu-article-note,.bpu-meeting,.bpu-war,.bpu-inline-note,.bpu-article-extras")&&p.textContent.trim().length>24;
  });
  if(paragraphs.length<2)return;
- var target=paragraphs[Math.min(paragraphs.length-1,Math.max(1,Math.floor(paragraphs.length*.42)))];
- var aside=el("p","bpu-inline-note",inlineFor(title,category,seed));
- aside.setAttribute("aria-label","編集部の架空の注釈");
- after(target,aside);
+ var positions=paragraphs.length>=7?[Math.floor(paragraphs.length*.27),Math.floor(paragraphs.length*.69)]:[Math.min(paragraphs.length-1,Math.max(1,Math.floor(paragraphs.length*.48)))];
+ var used={};
+ positions.forEach(function(pos,i){
+  if(used[pos])return;used[pos]=true;
+  var target=paragraphs[Math.min(paragraphs.length-1,Math.max(0,pos))];
+  var copy=i===0?inlineFor(title,category,seed):inlineSecondFor(title,category,seed);
+  var aside=el("p","bpu-inline-note",copy);
+  aside.setAttribute("aria-label","編集部の架空の注釈");
+  after(target,aside);
+ });
 }
 function makeArticleWar(seed){
  var choices=[
@@ -282,6 +370,61 @@ function makeArticleWar(seed){
  body.append(el("p","","争点："+w.topic+"。"),el("p","",w.a),el("p","",w.b),el("p","",w.c),el("p","bpu-conclusion","結論：双方が疲れたため、現状維持となった。"));
  d.append(s,body);
  return d;
+}
+function articleDeskMemo(title,seed){
+ var t=String(title||"");
+ if(/ひょえ/.test(t))return "『聞き取りは完了。記録も完了。なお、何を聞き取ったかについては、もう一度確認したい。』";
+ if(/もぐ|食|米|ごはん|料理/.test(t))return "『資料の照合は順調。試食係と記録係が同じ人物である点について、利益相反の可能性を検討中。』";
+ if(/ねむ|夢|睡眠/.test(t))return "『夜間校閲は完了。朝になってから、校閲した夢の内容を校閲する予定。』";
+ if(/にじ/.test(t))return "『説明の準備は整った。説明に必要な資料の説明書を、ただいま作成中。』";
+ if(/戦国|歴史/.test(t))return "『史料の順番を整えた。順番を整えた記録の順番も整える必要がある。』";
+ return [
+  "『本文を確認。注釈を確認。注釈の注釈を確認。最初の本文に戻る。』",
+  "『本日の成果：資料が読めた。資料を読んだ記録ができた。記録を読む予定ができた。』",
+  "『付箋を三枚使用。二枚は原稿に貼付。残る一枚は、付箋を探すための目印として使用。』",
+  "『会議は予定通り開始。予定通り終了する予定だったが、予定について話し合うことになった。』"
+ ][seed%4];
+}
+function makeArticleExtras(title,category,seed){
+ var section=el("section","bpu-article-extras");
+ section.setAttribute("aria-label","架空の編集部記録");
+ var kicker=el("p","bpu-article-kicker","EDITORIAL BACKROOM / 編集部の裏帳面");
+ section.appendChild(kicker);
+ var grid=el("div","bpu-article-extra-grid");
+ var memo=makeCard("担当者が机に残したメモ");
+ memo.appendChild(el("p","",articleDeskMemo(title,seed)));
+ memo.appendChild(el("span","bpu-mini-stamp","筆跡：判読可能な範囲で"));
+ grid.appendChild(memo);
+
+ var review=makeCard("記事の審査結果");
+ var scores=[
+  ["資料との照合","慎重に実施（途中で資料を見失う）"],
+  ["見出しの分かりやすさ","分かる人には分かる"],
+  ["余談の量","編集部の自制心と協議中"],
+  ["机の上の整理","審査対象から除外"]
+ ];
+ var chosen=scores[seed%scores.length];
+ review.appendChild(el("p","",chosen[0]+"："+chosen[1]+"。"));
+ review.appendChild(el("p","","総合判定：掲載可。ただし、編集部はこの記事に関係のない話を始める可能性がある。"));
+ review.appendChild(el("span","bpu-mini-stamp","審査員：編集部"));
+ grid.appendChild(review);
+
+ var q=makeCard("読者相談箱（回答は編集部の想像）");
+ var questions=[
+  ["Q. 読み終えたら何か起きますか？","A. 特に何も起きません。ページを閉じることはできます。"],
+  ["Q. この注釈は本当ですか？","A. 余談として作られた架空の記録です。本文の設定とは関係ありません。"],
+  ["Q. 編集部に差し入れは必要ですか？","A. 必須ではありません。差し入れの受領窓口も現在設置されていません。"],
+  ["Q. この記事は誰が書きましたか？","A. 記事本文の著者情報をご確認ください。余談の担当者は名乗り出ていません。"]
+ ];
+ var pair=questions[(seed+2)%questions.length];
+ q.appendChild(el("p","",pair[0]));
+ q.appendChild(el("p","",pair[1]));
+ q.appendChild(el("span","bpu-mini-stamp","回答責任：現在確認中"));
+ grid.appendChild(q);
+
+ section.appendChild(grid);
+ section.appendChild(el("p","bpu-disclaimer","※ここに記載した審査・メモ・相談は、Bonpedia編集部を舞台にした架空の余談である。公式設定・記事本文・実際の編集履歴ではない。"));
+ return section;
 }
 function addArticle(){
  var file=location.pathname.split("/").pop()||"";
@@ -321,7 +464,8 @@ function addArticle(){
  var nav=document.querySelector("nav.wp-pn");
  var target=nav&&nav.parentNode?nav:article;
  var war=makeArticleWar(seed);
- if(nav&&nav.parentNode){nav.parentNode.insertBefore(meeting,nav);nav.parentNode.insertBefore(war,nav);}
+ var extras=makeArticleExtras(title,category,seed);
+ if(nav&&nav.parentNode){nav.parentNode.insertBefore(meeting,nav);nav.parentNode.insertBefore(war,nav);nav.parentNode.insertBefore(extras,nav);}
  else if(article.parentNode){article.parentNode.insertBefore(meeting,article.nextSibling);after(meeting,war);}
  article.setAttribute("data-bpu-ready","1");
  document.documentElement.setAttribute("data-bpu-active","true");
