@@ -29,7 +29,7 @@ var file=location.pathname.split("/").pop()||"";
 if(!/^bp_.*\.html$/i.test(file)||!document.querySelector(".wp-article"))return;
 if(document.querySelector('script[src*="bp_uncyclopedia.js"]')||document.querySelector('script[data-bpu-loader]'))return;
 var loader=document.createElement("script");
-loader.src="bp_uncyclopedia.js?v=3065";
+loader.src="bp_uncyclopedia.js?v=3067";
 loader.async=true;
 loader.setAttribute("data-bpu-loader","true");
 document.head.appendChild(loader);
