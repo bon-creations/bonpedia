@@ -96,3 +96,16 @@ html[data-bm-oyasumi] .bpu-article-extras .bpu-home-card{background:#2A251D;colo
 html[data-bm-oyasumi] .bpu-article-extras .bpu-disclaimer{color:#C5B99F;border-color:#8D744C}
 @media(max-width:720px){.bpu-article-extra-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.bpu-article-extra-grid{grid-template-columns:1fr}.bpu-article-extras{padding:10px}}
+
+
+/* v3065: 設定に根ざした余談の表示 */
+.bpu-incident-row{margin:8px 0!important;padding:8px 0!important;border-bottom:1px dotted rgba(122,36,53,.28);line-height:1.8}
+.bpu-incident-row:last-of-type{border-bottom:0}
+.bpu-incident-source{white-space:nowrap;font-size:.9em;font-weight:700}
+.bpu-article-extras{margin:16px 0 20px;padding:11px 13px;border:1px solid #B9A98A;border-left:5px solid #7A2434;border-radius:5px;background:rgba(255,248,234,.75);color:#2E241C;line-height:1.85}
+.bpu-article-extras>.bpu-home-card{margin-top:5px}
+.bpu-article-extras .bpu-home-card h3{font-size:1.04em}
+.bpu-article-extras .bpu-disclaimer{display:none}
+html.bonfu .bpu-article-extras{font-family:"Yomogi","Zen Kurenaido",sans-serif}
+html[data-bm-oyasumi] .bpu-article-extras{background:#211D16;color:#EADFC8;border-color:#8D744C}
+html[data-bm-oyasumi] .bpu-incident-row{border-color:#8D744C}
