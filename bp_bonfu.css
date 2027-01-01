@@ -336,7 +336,7 @@ html.bonfu .bpw-bar a.logo img.bp-logo-image{
   }
 }
 
-html.bonfu .bpw-bar .bp-home-version{display:none!important;visibility:hidden!important;width:0!important;height:0!important;overflow:hidden!important}
+/* ロゴのバージョン表示はノート風でも表示する */
 
 
 /* v3008: てづくりノート風を、罫線・綴じ代・紙の端まで一冊のノートとして統一 */
@@ -446,3 +446,369 @@ html.bonfu[data-bm-theme="dark"] .bpw-main .wp-article li{
 html.bonfu[data-bm-theme="dark"] .bpw-main .wp-article table{background:#393024}
 html.bonfu[data-bm-theme="dark"] .bpw-main .wp-article th{background:#514332!important}
 html.bonfu[data-bm-theme="dark"] .bpw-main .bp-aside{background:#4b402c!important;color:#f0e4cf!important}
+
+
+/* 2027-01-01 v3023: handmade notebook homepage */
+html.bonfu .bpw-main:has(.bp-home-categories) header#top{
+  margin:8px 0 14px!important;
+  padding:0 0 12px!important;
+  border-bottom:2px dashed #B69B73!important;
+  background:transparent!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) header#top h1{
+  display:inline-block!important;
+  margin:6px 0 9px!important;
+  padding:7px 22px!important;
+  border:2px solid #8A6C48!important;
+  border-radius:8px 4px 10px 5px!important;
+  background:#FFFDF4!important;
+  color:#493522!important;
+  box-shadow:3px 3px 0 #D9BD91!important;
+  font-family:"Yomogi","Klee One",cursive!important;
+  font-size:clamp(28px,7vw,42px)!important;
+  transform:rotate(-.7deg)!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) header#top .wp-tabs{
+  justify-content:flex-start!important;
+  margin:10px 0 5px!important;
+  border-bottom:1px dashed #B69B73!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) header#top .wp-tabs a,
+html.bonfu .bpw-main:has(.bp-home-categories) header#top .wp-tabs span{
+  border:1px dashed #B69B73!important;
+  border-radius:5px 9px 4px 8px!important;
+  background:#FFF8E8!important;
+  color:#493522!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) header#top .wp-tabs span.on{
+  border-style:solid!important;
+  background:#F1E2C4!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) header#top .wp-from{
+  color:#806B50!important;
+  font-family:"Yomogi","Klee One",cursive!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .wp-bc{
+  margin:0 0 12px!important;
+  padding-bottom:8px!important;
+  border-bottom:1px dashed #C5AD88!important;
+  color:#806B50!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-favorite{
+  margin:12px 0 16px!important;
+  padding:12px 14px!important;
+  border:1px dashed #B69B73!important;
+  border-radius:5px!important;
+  background:#FFF2BD!important;
+  box-shadow:2px 3px 0 rgba(91,65,37,.09)!important;
+  transform:rotate(-.25deg);
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-favorite-head{
+  font-family:"Yomogi","Klee One",cursive!important;
+  color:#493522!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-guide{
+  margin:12px 2px 18px!important;
+  padding:12px 15px!important;
+  border:1px dashed #B69B73!important;
+  border-left:5px solid #A9895D!important;
+  border-radius:3px 8px 5px 7px!important;
+  background:#F1EAFB!important;
+  color:#493522!important;
+  box-shadow:2px 3px 0 rgba(91,65,37,.08)!important;
+  font-family:"Yomogi","Klee One",cursive!important;
+  line-height:1.8!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-guide-name{
+  display:block;
+  margin-bottom:5px;
+  color:#6E557D!important;
+  font-weight:700;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-recent{
+  margin:15px 0 20px!important;
+  padding:0!important;
+  border:0!important;
+  background:transparent!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-recent-fold{
+  padding:12px 14px 10px!important;
+  border:1px dashed #B69B73!important;
+  border-radius:5px!important;
+  background:#FFF9EA!important;
+  box-shadow:2px 3px 0 rgba(91,65,37,.08)!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-recent-fold>summary{
+  min-height:45px!important;
+  border-bottom:1px dashed #D3BE9A;
+  font-family:"Yomogi","Klee One",cursive!important;
+  color:#493522!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-recent h2{
+  color:#493522!important;
+  font-family:"Yomogi","Klee One",cursive!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-recent-fold>summary::after{
+  border:1px dashed #B69B73!important;
+  border-radius:4px!important;
+  background:#FFF2BD!important;
+  color:#6B5134!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-recent li{
+  border-top:1px dashed #D8C7A7!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-recent li>b{
+  border:1px solid #C6AD83!important;
+  border-radius:3px!important;
+  background:#F2E4C9!important;
+  color:#5D4932!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-recent li>a{
+  color:#315F86!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-recent li>span{
+  color:#66543F!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .wp-article>.wp-lead{
+  margin:14px 0 8px!important;
+  padding:11px 14px!important;
+  border:1px dashed #C3AD85!important;
+  border-left:5px solid #8C9A78!important;
+  border-radius:4px 8px 4px 7px!important;
+  background:#FFF9EA!important;
+  color:#493C2C!important;
+  font-family:"Yomogi","Klee One",cursive!important;
+  font-size:15px!important;
+  line-height:1.9!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-section-title{
+  display:flex!important;
+  align-items:center;
+  gap:9px;
+  margin:23px 0 12px!important;
+  padding:0 0 8px!important;
+  border-bottom:2px dashed #B69B73!important;
+  color:#5B4934!important;
+  font-family:"Yomogi","Klee One",cursive!important;
+  font-size:21px!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-section-title::before{
+  content:"✎"!important;
+  display:inline-block!important;
+  color:#8A6C48!important;
+  font:700 16px/1 "Yomogi",cursive!important;
+  letter-spacing:0!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-section-title::after{
+  display:none!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-jump{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:8px!important;
+  margin:0 0 16px!important;
+  padding:11px!important;
+  border:1px dashed #B69B73!important;
+  border-radius:5px!important;
+  background:#F7EFDF!important;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.42)!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-jump a{
+  min-height:42px!important;
+  padding:6px 7px!important;
+  border:1px dashed var(--bp-note-tape,#B69B73)!important;
+  border-radius:3px 8px 4px 7px!important;
+  background:#FFFCF4!important;
+  color:#493D2D!important;
+  font-family:"Yomogi","Klee One",cursive!important;
+  font-size:12px!important;
+  box-shadow:1px 2px 0 rgba(91,65,37,.06)!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-categories{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:14px!important;
+  align-items:start!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat{
+  position:relative!important;
+  min-width:0!important;
+  overflow:hidden!important;
+  padding:0 11px 10px!important;
+  border:1px dashed #B69B73!important;
+  border-top:3px solid var(--bp-note-tape,#B69B73)!important;
+  border-radius:4px 8px 4px 7px!important;
+  background:#FFFAF0!important;
+  box-shadow:2px 3px 0 rgba(91,65,37,.08)!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat>summary{
+  position:relative!important;
+  min-height:78px!important;
+  padding:12px 26px 8px 2px!important;
+  border-bottom:1px dashed #D8C7A7!important;
+  background:linear-gradient(180deg,#F5EBD7 0%,#FFFAF0 100%)!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat>summary::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  top:0!important;
+  left:18px!important;
+  width:48px!important;
+  height:10px!important;
+  border:0!important;
+  border-radius:0 0 2px 2px!important;
+  background:var(--bp-note-tape,#D8C7A7)!important;
+  opacity:.72!important;
+  transform:rotate(-2deg)!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat>summary::after{
+  content:"＋"!important;
+  position:absolute!important;
+  right:0!important;
+  top:50%!important;
+  width:22px!important;
+  height:22px!important;
+  border:1px dashed #B69B73!important;
+  border-radius:4px!important;
+  background:#FFF8E8!important;
+  color:#765B3C!important;
+  font:700 13px/20px system-ui,sans-serif!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat[open]>summary::after{
+  content:"−"!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat-title{
+  align-items:flex-start!important;
+  gap:5px!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat-title b{
+  color:#493522!important;
+  font-family:"Yomogi","Klee One",cursive!important;
+  font-size:16px!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat-title small{
+  min-width:24px!important;
+  border:1px dashed #C8B28E!important;
+  border-radius:3px!important;
+  background:#F4E8D2!important;
+  color:#6B563E!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat-art{
+  width:66px!important;
+  height:58px!important;
+  flex-basis:66px!important;
+  border:1px solid #B69B73!important;
+  border-radius:4px!important;
+  background:#FFFDF6!important;
+  box-shadow:2px 2px 0 rgba(91,65,37,.12)!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat-desc{
+  margin:8px 0 7px!important;
+  padding:7px 8px!important;
+  border-left:3px solid var(--bp-note-tape,#B69B73)!important;
+  background:#F7F0E2!important;
+  color:#5A4936!important;
+  font-family:"Yomogi","Klee One",cursive!important;
+  font-size:12px!important;
+  line-height:1.7!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat ul{
+  margin:0!important;
+  padding:5px 0 0!important;
+  border-top:1px dashed #D8C7A7!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat li{
+  padding:6px 3px!important;
+  border-bottom:1px dotted #D8C7A7!important;
+  color:#493D2D!important;
+  line-height:1.6!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat li>a{
+  color:#315F86!important;
+  font-family:"Yomogi","Klee One",cursive!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat li>span{
+  color:#75634B!important;
+  font-size:11.5px!important;
+}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat[data-bp-cat="world"]{--bp-note-tape:#D99A91}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat[data-bp-cat="life"]{--bp-note-tape:#D5AD66}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat[data-bp-cat="body"]{--bp-note-tape:#91AB83}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat[data-bp-cat="society"]{--bp-note-tape:#8AA5C1}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat[data-bp-cat="science"]{--bp-note-tape:#AA98C4}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat[data-bp-cat="geography"]{--bp-note-tape:#78AFA8}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat[data-bp-cat="history"]{--bp-note-tape:#B3987A}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat[data-bp-cat="music"]{--bp-note-tape:#A89BCB}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat[data-bp-cat="international"]{--bp-note-tape:#8BA8C7}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat[data-bp-cat="nature"]{--bp-note-tape:#96B184}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat[data-bp-cat="entertainment"]{--bp-note-tape:#D39DB4}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat[data-bp-cat="bonpedia"]{--bp-note-tape:#B69B73}
+html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-cat:hover{
+  box-shadow:3px 4px 0 rgba(91,65,37,.12)!important;
+}
+html.bonfu[data-bm-theme="dark"] .bpw-main:has(.bp-home-categories) :is(.bp-home-recent-fold,.bp-home-cat,.bp-home-jump){
+  border-color:#79664A!important;
+  background:#2A241C!important;
+  color:#F0E4CF!important;
+}
+html.bonfu[data-bm-theme="dark"] .bpw-main:has(.bp-home-categories) .bp-home-cat>summary{
+  background:#393024!important;
+  border-bottom-color:#79664A!important;
+}
+html.bonfu[data-bm-theme="dark"] .bpw-main:has(.bp-home-categories) .bp-home-cat-title b,
+html.bonfu[data-bm-theme="dark"] .bpw-main:has(.bp-home-categories) .bp-home-recent h2,
+html.bonfu[data-bm-theme="dark"] .bpw-main:has(.bp-home-categories) .bp-home-section-title{
+  color:#F0E4CF!important;
+}
+html.bonfu[data-bm-theme="dark"] .bpw-main:has(.bp-home-categories) .bp-home-cat-desc{
+  background:#393024!important;
+  color:#E2D3B8!important;
+}
+html.bonfu[data-bm-theme="dark"] .bpw-main:has(.bp-home-categories) .bp-home-cat li,
+html.bonfu[data-bm-theme="dark"] .bpw-main:has(.bp-home-categories) .bp-home-cat li>span,
+html.bonfu[data-bm-theme="dark"] .bpw-main:has(.bp-home-categories) .bp-home-recent li>span{
+  color:#E2D3B8!important;
+}
+html.bonfu[data-bm-theme="dark"] .bpw-main:has(.bp-home-categories) .bp-home-jump a,
+html.bonfu[data-bm-theme="dark"] .bpw-main:has(.bp-home-categories) .bp-home-cat>summary::after{
+  background:#393024!important;
+  border-color:#79664A!important;
+  color:#F0E4CF!important;
+}
+html.bonfu .bpw-bar .logo .bp-home-version{
+  display:inline-flex!important;
+  visibility:visible!important;
+  width:auto!important;
+  height:auto!important;
+  overflow:visible!important;
+  margin-left:7px;
+  padding:2px 7px;
+  border:1px dashed #8A6C48;
+  border-radius:4px;
+  background:#FFF2CF;
+  color:#674A2D;
+  font:700 10px/1.4 system-ui,sans-serif;
+}
+html.bonfu .bf-switchrow{
+  justify-content:center!important;
+  padding-inline:12px!important;
+}
+@media(max-width:800px){
+  html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-categories{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:640px){
+  html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-categories{
+    grid-template-columns:1fr!important;
+    gap:11px!important;
+  }
+  html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-jump{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:6px!important;
+    padding:8px!important;
+  }
+  html.bonfu .bpw-main:has(.bp-home-categories) .bp-home-jump a{
+    min-height:44px!important;
+    font-size:11.5px!important;
+  }
+}

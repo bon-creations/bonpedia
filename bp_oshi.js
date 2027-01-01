@@ -1,4 +1,5 @@
 (function () {
+  if (document.body && document.body.classList.contains('bpw-page')) return;
   if (document.querySelector('.bp-favorite')) return;
   var article = document.querySelector('.wp-article');
   if (!article) return;

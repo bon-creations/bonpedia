@@ -671,3 +671,27 @@ html.bonfu[data-bm-theme="dark"] body.bpw-on .bpw-main .wp-article details.wd[op
     transition:none!important;
   }
 }
+
+
+/* 2027-01-01 v3023: show the current page version beside every Bonpedia logo */
+body.bpw-on .bpw-bar .logo .bp-home-version{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  margin:2px 0 2px 6px;
+  padding:2px 7px;
+  border:1px solid #B07A3C;
+  border-radius:999px;
+  background:#FFF1D5;
+  color:#7A2434;
+  font:800 10px/1.4 system-ui,-apple-system,sans-serif;
+  letter-spacing:.03em;
+  white-space:nowrap;
+}
+html.bonfu body.bpw-on .bpw-bar .logo .bp-home-version{
+  border:1px dashed #8A6C48;
+  border-radius:4px;
+  background:#FFF2CF;
+  color:#674A2D;
+}

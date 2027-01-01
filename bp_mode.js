@@ -1,6 +1,7 @@
 (function(){
 "use strict";
 var KEY="bpStyle",root=document.documentElement,volatileMode="moto",button=null;
+var assetVersion=(document.currentScript&&document.currentScript.src.match(/[?&]v=(\d+)/)||[])[1]||"";
 function readMode(){
   try{
     var saved=localStorage.getItem(KEY);
@@ -31,7 +32,7 @@ function addAssets(){
   if(!document.querySelector('link[href*="bp_bonfu.css"]')){
     var link=document.createElement("link");
     link.rel="stylesheet";
-    link.href="bp_bonfu.css?v=3008";
+    link.href="bp_bonfu.css"+(assetVersion?"?v="+assetVersion:"");
     link.setAttribute("data-bp-mode-theme","1");
     (document.head||root).appendChild(link);
   }
@@ -39,7 +40,7 @@ function addAssets(){
     var style=document.createElement("style");
     style.id="bp-mode-switch-fallback-css";
     style.textContent=
-      ".bf-switchrow{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;width:100%;box-sizing:border-box!important;padding:0 20px!important;margin:10px 0 16px!important;position:relative!important;z-index:2!important}"+
+      ".bf-switchrow{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%;box-sizing:border-box!important;padding:0 12px!important;margin:10px 0 16px!important;position:relative!important;z-index:2!important}"+
       ".bf-switch{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:46px!important;max-width:calc(100% - 24px)!important;padding:9px 18px!important;border:2px solid #7B8060!important;border-radius:12px!important;background:#FFF8EA!important;color:#354A36!important;font:600 15px/1.4 system-ui,-apple-system,sans-serif!important;box-shadow:0 2px 0 rgba(46,36,28,.12)!important;cursor:pointer!important;white-space:normal!important}"+
       ".bf-switch:focus-visible{outline:3px solid #B07A3C!important;outline-offset:3px!important}"+
       "@media(max-width:560px){.bf-switchrow{padding-right:14px!important;padding-left:20px!important;margin-top:8px!important;margin-bottom:12px!important}.bf-switch{font-size:14px!important;min-height:46px!important}}";

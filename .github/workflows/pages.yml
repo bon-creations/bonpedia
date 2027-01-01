@@ -103,6 +103,7 @@ jobs:
           from pathlib import Path
           version = Path("version.txt").read_text(encoding="utf-8").strip()
           scripts = [
+              f'<script src="bp_mode.js?v={version}"></script>',
               f'<script src="bp_reader.js?v={version}"></script>',
               f'<script src="bp_related.js?v={version}"></script>',
               f'<script src="bp_terms.js?v={version}"></script>',
@@ -114,6 +115,12 @@ jobs:
           for path in targets:
               text = path.read_text(encoding="utf-8")
               text = re.sub(r'href="bonpedia_clean.css(?:\?v=\d+)?"', f'href="bonpedia_clean.css?v={version}"', text)
+              def add_logo_badge(match):
+                  inner = match.group(2)
+                  if 'class="bp-home-version"' in inner:
+                      return match.group(0)
+                  return match.group(1) + inner + f'<span class="bp-home-version">v{version}</span>' + match.group(3)
+              text = re.sub(r'(<a\b[^>]*class="logo"[^>]*>)([\s\S]*?)(</a>)', add_logo_badge, text, count=1)
               for script in scripts:
                   name = script.split('src="', 1)[1].split('"', 1)[0].split("?", 1)[0]
                   text, count = re.subn(r'<script src="' + re.escape(name) + r'(?:\?v=\d+)?"></script>', script, text)

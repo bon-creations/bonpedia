@@ -247,13 +247,13 @@ html[data-bm-oyasumi] .bpe-fiction-label{background:#2A251D;color:#EADFC8;border
 html[data-bm-oyasumi] .bpe-label,html[data-bm-oyasumi] .bpe-footnote>summary{color:#E3B66E}
 
 /* v2989: 推しボン選択・案内パネルは、個別の記事ページでは表示しない。トップページの機能は維持 */
-body.bpw-page .bp-favorite,
-body.bpw-page .bp-oshi,
-body.bpw-page .bpk-ov,
-body.bpw-page .bp-home-guide,
-body.bpw-page #trialGuidePicker,
-body.bpw-page #bonOshiQuizLaunch,
-body.bpw-page #bonOshiQuizOverlay{
+body.bpw-page:not(:has(.bp-home-categories)) .bp-favorite,
+body.bpw-page:not(:has(.bp-home-categories)) .bp-oshi,
+body.bpw-page:not(:has(.bp-home-categories)) .bpk-ov,
+body.bpw-page:not(:has(.bp-home-categories)) .bp-home-guide,
+body.bpw-page:not(:has(.bp-home-categories)) #trialGuidePicker,
+body.bpw-page:not(:has(.bp-home-categories)) #bonOshiQuizLaunch,
+body.bpw-page:not(:has(.bp-home-categories)) #bonOshiQuizOverlay{
   display:none!important;
 }
 body.bpw-page{overflow:auto!important;}
