@@ -61,3 +61,20 @@ html[data-bm-oyasumi] .bpu-home-card a{color:#8AB4F8}
 html[data-bm-oyasumi] .bpu-note,html[data-bm-oyasumi] .bpu-disclaimer,html[data-bm-oyasumi] .bpu-home-intro,html[data-bm-oyasumi] .bpu-home-card small{color:#C5B99F}
 html[data-bm-oyasumi] .bpu-meeting,html[data-bm-oyasumi] .bpu-war{background:#211D16;color:#EADFC8;border-color:#8D744C}
 html[data-bm-oyasumi] .bpu-stamp,html[data-bm-oyasumi] .bpu-mini-stamp{background:#2A251D;color:#EADFC8;border-color:#8D744C}
+
+
+/* v3056: 本文の途中にも、題材に合わせた編集部の架空注釈を挿入 */
+.bpu-inline-note{
+ margin:13px 0 15px!important;padding:9px 12px 9px 14px!important;
+ border-left:4px solid #B07A3C!important;border-top:1px dashed #C8B99F!important;
+ border-bottom:1px dashed #C8B99F!important;border-radius:0 6px 6px 0!important;
+ background:rgba(176,122,60,.09)!important;color:#65513C!important;
+ font-size:.91em!important;line-height:1.85!important;
+}
+.bpu-inline-note::first-letter{color:#7A2434}
+.bpu-memo-copy{white-space:pre-line;line-height:1.9}
+.bpu-home-card .bpu-smallprint{display:block;margin-top:7px}
+html.bonfu .bpu-inline-note{font-family:"Yomogi","Zen Kurenaido",sans-serif;font-size:.96em!important}
+html[data-bm-oyasumi] .bpu-inline-note{background:#2A251D!important;color:#D8C9AB!important;border-color:#8D744C!important}
+html[data-bm-oyasumi] .bpu-inline-note::first-letter{color:#D6A86E}
+@media(max-width:640px){.bpu-inline-note{margin:10px 0!important;padding:8px 10px!important;font-size:.88em!important}}
