@@ -574,3 +574,100 @@ html.bonfu[data-bm-theme="dark"] body.bpw-on .bpw-main .wp-article table caption
     max-width:100%;
   }
 }
+
+/* 2027-01-01 v3022: clearer expandable article notes and profile sections */
+body.bpw-on .bpw-main .wp-article details.wd{
+  box-sizing:border-box;
+  max-width:100%;
+  margin:12px 0 18px;
+  border:1px solid #D8CBAE;
+  border-radius:9px;
+  background:var(--card,#FFFDF6);
+  box-shadow:0 2px 6px rgba(46,36,28,.05);
+}
+body.bpw-on .bpw-main .wp-article details.wd>summary{
+  min-height:52px;
+  padding:8px 13px;
+  border-radius:8px;
+  background:#F7F0E1;
+  color:#365D48;
+  line-height:1.55;
+  -webkit-tap-highlight-color:transparent;
+}
+body.bpw-on .bpw-main .wp-article details.wd[open]>summary{
+  border-radius:8px 8px 0 0;
+  border-bottom:1px dashed #D8CBAE;
+  background:#F3E6C8;
+}
+body.bpw-on .bpw-main .wp-article details.wd>summary h3,
+body.bpw-on .bpw-main .wp-article details.wd>summary h4{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+body.bpw-on .bpw-main .wp-article details.wd>.wd-body{
+  padding:12px 14px 5px;
+}
+body.bpw-on .bpw-main .wp-article details.wd>.wd-body> :first-child{
+  margin-top:0!important;
+}
+body.bpw-on .bpw-main .wp-article details.wd>.wd-body> :last-child{
+  margin-bottom:0!important;
+}
+body.bpw-on .bpw-main .wp-article details.wd>summary:focus-visible{
+  outline:3px solid var(--bp-ui-focus,#7A2434);
+  outline-offset:3px;
+  position:relative;
+  z-index:1;
+}
+
+/* Notebook mode: expandable sections should feel like labeled paper leaves. */
+html.bonfu body.bpw-on .bpw-main .wp-article details.wd{
+  border:1px dashed #B69B73!important;
+  border-radius:6px!important;
+  background:#FFFAF0!important;
+  box-shadow:2px 3px 0 rgba(91,65,37,.08)!important;
+}
+html.bonfu body.bpw-on .bpw-main .wp-article details.wd>summary{
+  border-radius:5px!important;
+  background:#F5EBD7!important;
+  color:#493522!important;
+  font-family:"Yomogi","Klee One",cursive;
+}
+html.bonfu body.bpw-on .bpw-main .wp-article details.wd[open]>summary{
+  border-bottom:1px dashed #B69B73!important;
+  background:#EFE0BD!important;
+}
+html.bonfu body.bpw-on .bpw-main .wp-article details.wd>.wd-body{
+  padding:12px 13px 5px;
+}
+html.bonfu[data-bm-theme="dark"] body.bpw-on .bpw-main .wp-article details.wd{
+  border-color:#79664A!important;
+  background:#2A241C!important;
+  color:#F0E4CF!important;
+}
+html.bonfu[data-bm-theme="dark"] body.bpw-on .bpw-main .wp-article details.wd>summary{
+  border-color:#79664A!important;
+  background:#393024!important;
+  color:#F0E4CF!important;
+}
+html.bonfu[data-bm-theme="dark"] body.bpw-on .bpw-main .wp-article details.wd[open]>summary{
+  background:#493B2C!important;
+  border-bottom-color:#79664A!important;
+}
+@media(max-width:640px){
+  body.bpw-on .bpw-main .wp-article details.wd{
+    margin:10px 0 15px;
+  }
+  body.bpw-on .bpw-main .wp-article details.wd>summary{
+    min-height:52px;
+    padding:8px 11px;
+  }
+  body.bpw-on .bpw-main .wp-article details.wd>.wd-body{
+    padding:10px 11px 4px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.bpw-on .bpw-main .wp-article details.wd>summary::after{
+    transition:none!important;
+  }
+}
