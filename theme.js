@@ -363,7 +363,7 @@ if(document.readyState!=='loading')init();else document.addEventListener('DOMCon
 /* ボン風(図鑑ノート)と元ネタ風(百科事典)の切りかえ。最初は元ネタ風 */
 (function(){var K="bpStyle",R=document.documentElement,on=false;try{on=localStorage.getItem(K)==="bon"}catch(e){}
 if(on)R.classList.add("bonfu");
-var l=document.createElement("link");l.rel="stylesheet";l.href="bp_bonfu.css?v=3008";(document.head||R).appendChild(l);
+var l=document.getElementById("bp-notebook-theme");if(!l){l=document.createElement("link");l.id="bp-notebook-theme";l.rel="stylesheet";(document.head||R).appendChild(l)}l.href="bp_bonfu.css?v=3045";
 function ready(){var h=document.querySelectorAll(".bpw-main h3.wp-mh");for(var i=0;i<h.length;i++)h[i].classList.add("bf"+(i%7));
 /* 付箋「知ってること、おしえたよ」(口調は担当ごと)。ガタリさんが選んだ記事だけ(ファイル名:担当)。
    分類の担当: ボンについて・一生=ひょえ/からだ・自然=ねむ/暮らし=もぐ/地理・娯楽=おこ/音楽・国際=にこ/歴史=てれ/科学・Bonpedia=にじ */
@@ -375,7 +375,7 @@ function mode(){try{var m=localStorage.getItem(K);if(m==="bon")return "bon";if(m
 function apply(){var m=mode();R.classList.toggle("bonfu",m==="bon");R.classList.remove("bp-category-mode");R.removeAttribute("data-bp-category")}
 function label(){b.textContent=mode()==="bon"?"📖 百科事典風にする":"📒 てづくりノート風にする"}
 b.addEventListener("click",function(){var n=mode()==="bon"?"moto":"bon";try{localStorage.setItem(K,n)}catch(e){}apply();label()});apply();label();
-var row=document.createElement("div");row.className="bf-switchrow";row.appendChild(b);
+[].slice.call(document.querySelectorAll(".bf-switchrow")).forEach(function(x){x.remove()});var row=document.createElement("div");row.className="bf-switchrow";row.appendChild(b);
 var bar=document.querySelector(".bpw-bar"),m=document.querySelector("main")||document.body;
 if(bar&&bar.parentNode)bar.parentNode.insertBefore(row,bar.nextSibling);else m.insertBefore(row,m.firstChild)}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(ready,0)});else setTimeout(ready,0)})();
