@@ -31,7 +31,7 @@ function addAssets(){
   if(!document.querySelector('link[href*="bp_bonfu.css"]')){
     var link=document.createElement("link");
     link.rel="stylesheet";
-    link.href="bp_bonfu.css?v=2993";
+    link.href="bp_bonfu.css?v=3008";
     link.setAttribute("data-bp-mode-theme","1");
     (document.head||root).appendChild(link);
   }
