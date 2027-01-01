@@ -22,3 +22,15 @@ function init(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+/* Uncyclopedia-style editor notes for every Bonpedia article page. */
+(function(){
+"use strict";
+var file=location.pathname.split("/").pop()||"";
+if(!/^bp_.*\.html$/i.test(file)||!document.querySelector(".wp-article"))return;
+if(document.querySelector('script[src*="bp_uncyclopedia.js"]')||document.querySelector('script[data-bpu-loader]'))return;
+var loader=document.createElement("script");
+loader.src="bp_uncyclopedia.js?v=3052";
+loader.async=true;
+loader.setAttribute("data-bpu-loader","true");
+document.head.appendChild(loader);
+})();
