@@ -119,5 +119,109 @@
 <script src="bp_terms.js?v=1755"></script>
 <script src="bp_search.js?v=1755"></script>
 <script src="bp_speaker.js?v=1755"></script>
-<script src="bp_toc.js?v=1755"></script><script src="bp_diag.js?v=1755"></script><script src="bp_oshi.js?v=1755"></script></body>
+<script src="bp_toc.js?v=1755"></script><script src="bp_diag.js?v=1755"></script><script src="bp_oshi.js?v=1755"></script><style id="bp-bondail-preview-style">
+.bp-track-preview-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;margin:7px 0 2px;padding:6px 13px;border:1.5px solid #7A2434;border-radius:999px;background:#FFF8EA;color:#7A2434;font:700 13px/1.3 system-ui,-apple-system,sans-serif;cursor:pointer;touch-action:manipulation}
+.bp-track-preview-btn:focus-visible{outline:3px solid #B07A3C;outline-offset:3px}
+.bp-track-preview-btn[aria-pressed=true]{background:#7A2434;color:#fff}
+.bp-track-preview{width:100%;max-width:680px;margin:9px 0 8px;padding:10px;border:1.5px solid #B07A3C;border-radius:9px;background:#FFF8EA;box-sizing:border-box}
+.bp-track-preview audio{display:block;width:100%;max-width:100%;margin:0}
+.bp-track-preview-video{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:#211d18}
+.bp-track-preview-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bp-track-preview-note{margin:0 0 6px;font-size:12px;line-height:1.5;color:#635442}
+</style><script id="bp-bondail-track-preview">
+(function(){
+"use strict";
+if(document.documentElement.dataset.bpTrackPreview==="ready")return;
+document.documentElement.dataset.bpTrackPreview="ready";
+var ROOT="https://bon-creations.github.io/";
+function audio(path){return {kind:"audio",src:ROOT+path}}
+function yt(id){return {kind:"youtube",id:id}}
+function source(name){
+ var s=String(name||"").replace(/[\\s　]/g,"").replace(/[～]/g,"〜");
+ if(s.indexOf("バウムガイスト")!==-1)return yt("j03dykzUwHs");
+ if(s.indexOf("砕けぬための闘争")!==-1)return yt("JJEHt1wpzTw");
+ if(s.indexOf("砕けぬための行軍")!==-1)return yt("7k0lPJ-4vRU");
+ if(s.indexOf("戦場を照らす焔")!==-1)return audio("sf2stg/bgm_stage6.mp3");
+ if(s.indexOf("小さな冒険者")!==-1)return audio("tact/bgm-tutorial.mp3");
+ if(s.indexOf("新緑の旅路、鋼の遺志")!==-1)return audio("museum/music_audio/trk03.mp3");
+ if(s.indexOf("新緑の旅路、意志の継承")!==-1)return audio("sf2stg/bgm_home.mp3");
+ if(s.indexOf("野望に溺れて")!==-1)return audio("sf2stg/bgm_boss1.mp3");
+ if(s.indexOf("凍てつく深淵")!==-1)return audio("sf2stg/bgm_stage1.mp3");
+ if(s.indexOf("虚空に響くセレナーデ")!==-1)return audio("sf2stg/bgm_stage2.mp3");
+ if(s.indexOf("石塊の見る夢")!==-1)return audio("sf2stg/bgm_stage3.mp3");
+ if(s.indexOf("獣の領域")!==-1)return audio("sf2stg/bgm_stage4.mp3");
+ if(s.indexOf("樹海に溶ける孤独")!==-1)return audio("sf2stg/bgm_noble_knights_full.mp3");
+ if(s.indexOf("幻奏のレヴェリー")!==-1)return audio("sf2stg/bgm_boss2.mp3");
+ if(s.indexOf("狩る者、狩られる者")!==-1)return audio("sf2stg/bgm_boss4.mp3");
+ if(s.indexOf("鋼鉄の王冠")!==-1)return audio("sf2stg/bgm_boss6.mp3");
+ if(s.indexOf("虹彩乱舞")!==-1)return audio("sf2stg/bgm_bonsp.mp3");
+ if(s.indexOf("玉砕-BossArrange")!==-1)return audio("tact/bgm-tamasai_boss.mp3");
+ if(s.indexOf("玉砕")!==-1)return audio("tact/bgm-tamasai.mp3");
+ if(s.indexOf("新緑の進軍、鋼の戦意")!==-1)return audio("tact/bgm-title.mp3");
+ if(s.indexOf("戦況を照らす焔")!==-1)return audio("tact/bgm-volcano.mp3");
+ if(s.indexOf("アタシはアタシ")!==-1)return audio("tact/bgm-volcano2.mp3");
+ if(s.indexOf("野望を掲げて")!==-1)return audio("tact/bgm-water.mp3");
+ if(s.indexOf("バウムゲフェヒト")!==-1)return audio("tact/bgm-forest.mp3");
+ if(s.indexOf("ボンボンミリタリー")!==-1)return audio("tact/bgm-rescue.mp3");
+ if(s.indexOf("咎人")!==-1)return audio("tact/bgm-togabito.mp3");
+ if(s.indexOf("おかわり")!==-1)return audio("tact/bgm-okawari.mp3");
+ if(s.indexOf("ことばのページ")!==-1)return audio("tact/bgm-kotoba.mp3");
+ if(s.indexOf("ゆめのなかであおう")!==-1)return audio("tact/bgm-yume.mp3");
+ if(s.indexOf("刻め")!==-1)return audio("tact/bgm-kizame.mp3");
+ if(s.indexOf("ちいさな迷子")!==-1)return audio("tact/bgm-cave.mp3");
+ if(s.indexOf("UTOPIATACTICS")!==-1)return audio("tact/bgm-tactics.mp3");
+ if(s.indexOf("策略に溺れて")!==-1)return audio("bonpedia/audio/chess-bgm_bors.mp3");
+ if(s.indexOf("砕けぬための攻防")!==-1)return audio("bonpedia/audio/chess-bgm_moi.mp3");
+ if(s.indexOf("白黒盤戯")!==-1)return audio("bonpedia/audio/chess-bgm_bon.mp3");
+ if(s.indexOf("盤上のメガリス")!==-1)return audio("bonpedia/audio/chess-bgm.mp3");
+ return null;
+}
+var audioEl=document.createElement("audio");
+audioEl.controls=true;audioEl.preload="none";audioEl.setAttribute("aria-label","選択した曲の試聴プレーヤー");
+var media=document.createElement("div");media.className="bp-track-preview";media.hidden=true;
+var activeButton=null,activeSource=null,resumeBgmAfterVideo=false;
+function resetButton(){if(!activeButton)return;activeButton.setAttribute("aria-pressed","false");activeButton.textContent=activeSource&&activeSource.kind==="youtube"?"▶ YouTubeで試聴":"▶ 試聴"}
+function stopCurrent(restore){
+ var wasVideo=activeSource&&activeSource.kind==="youtube";resetButton();
+ try{audioEl.pause();audioEl.removeAttribute("src");audioEl.load()}catch(e){}
+ media.innerHTML="";media.hidden=true;media.remove();activeButton=null;activeSource=null;
+ if(restore!==false&&wasVideo&&resumeBgmAfterVideo&&window.bmBgm){try{window.bmBgm.play()}catch(e){}}
+ resumeBgmAfterVideo=false;
+}
+audioEl.addEventListener("play",function(){if(activeButton&&activeSource&&activeSource.kind==="audio"){activeButton.textContent="■ 停止";activeButton.setAttribute("aria-pressed","true")}});
+audioEl.addEventListener("pause",function(){if(activeButton&&activeSource&&activeSource.kind==="audio"&&!audioEl.ended){activeButton.textContent="▶ つづきから";activeButton.setAttribute("aria-pressed","false")}});
+audioEl.addEventListener("ended",function(){if(activeButton&&activeSource&&activeSource.kind==="audio"){activeButton.textContent="▶ もう一度";activeButton.setAttribute("aria-pressed","false")}});
+function placeAfter(btn,li){media.hidden=false;li.insertBefore(media,btn.nextSibling)}
+function preview(btn,li,item){
+ if(activeButton===btn&&activeSource){
+  if(activeSource.kind==="youtube"){stopCurrent(true);return}
+  if(activeSource.kind==="audio"){if(audioEl.paused){if(audioEl.ended)audioEl.currentTime=0;audioEl.play().catch(function(){btn.textContent="▶ 再生する"})}else audioEl.pause();return}
+ }
+ stopCurrent(false);activeButton=btn;activeSource=item;btn.setAttribute("aria-pressed","true");
+ if(item.kind==="audio"){
+  media.innerHTML="";media.appendChild(audioEl);placeAfter(btn,li);audioEl.src=item.src;audioEl.load();btn.textContent="■ 停止";
+  var p=audioEl.play();if(p&&p.catch)p.catch(function(){if(activeButton===btn){btn.textContent="▶ 再生する";btn.setAttribute("aria-pressed","false")}});
+ }else{
+  resumeBgmAfterVideo=!!(window.bmBgm&&window.bmBgm.on&&window.bmBgm.on());if(resumeBgmAfterVideo&&window.bmBgm){try{window.bmBgm.stop()}catch(e){}}
+  media.innerHTML='<p class="bp-track-preview-note">YouTube動画をページ内で再生します。</p><div class="bp-track-preview-video"><iframe title="楽曲のYouTube試聴" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+  media.querySelector("iframe").src="https://www.youtube-nocookie.com/embed/"+item.id+"?autoplay=1&rel=0";placeAfter(btn,li);btn.textContent="■ 動画を閉じる";
+ }
+}
+var ids=["bondailmusic-1","bondailmusic-2","bondailmusic-3","bondailmusic-4"],count=0,unmatched=[];
+ids.forEach(function(id){var head=document.getElementById(id);if(!head)return;
+ for(var node=head.nextElementSibling;node&&!(node.tagName==="H3"&&node.classList.contains("wp-mh"));node=node.nextElementSibling){
+  if(node.tagName!=="UL")continue;
+  Array.prototype.forEach.call(node.querySelectorAll(":scope > li"),function(li){
+   var a=li.querySelector('a[href^="bp_song-"]'),b=li.querySelector("b"),label=(a||b||li).textContent.trim(),item=source(label);
+   if(!item){unmatched.push(label);return}
+   var btn=document.createElement("button");btn.type="button";btn.className="bp-track-preview-btn";btn.textContent=item.kind==="youtube"?"▶ YouTubeで試聴":"▶ 試聴";btn.setAttribute("aria-pressed","false");btn.setAttribute("aria-label",label+"を試聴");
+   btn.addEventListener("click",function(){preview(btn,li,item)});li.appendChild(document.createElement("br"));li.appendChild(btn);count++;
+  });
+ }
+});
+if(count){var note=document.createElement("p");note.style.cssText="margin:10px 0 16px;font-size:12px;line-height:1.6;color:#635442";note.textContent="曲の「試聴」ボタンを押すと、このページ内で再生できます。再生中の曲は、別の曲を選ぶと切り替わります。";var top=document.getElementById("bondailmusic-1");if(top&&top.parentNode)top.parentNode.insertBefore(note,top)}
+if(unmatched.length&&window.console&&console.warn)console.warn("Bonpedia: preview sources not found",unmatched);
+})();
+</script>
+</body>
 </html>
