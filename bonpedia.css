@@ -64,3 +64,17 @@ h2[id],.sheet[id],h3[id]{scroll-margin-top:64px}
 ::highlight(bp-hit){background:#F6D86B;color:#2E241C}
 .bp-hit{outline:3px solid var(--vermilion,#7A2434);outline-offset:3px;border-radius:4px;scroll-margin-top:80px}
 @media (prefers-reduced-motion:no-preference){.bp-hit{transition:outline-color .6s}}
+
+/* v3093: 13〜18の新しい生活分類 */
+#toc>ol>li:nth-child(13){--catc:#B87935}
+#toc>ol>li:nth-child(14){--catc:#4F988D}
+#toc>ol>li:nth-child(15){--catc:#9A795B}
+#toc>ol>li:nth-child(16){--catc:#B56F91}
+#toc>ol>li:nth-child(17){--catc:#6C8FA7}
+#toc>ol>li:nth-child(18){--catc:#8B7956}
+[data-cat="13"]{--catc:#B87935}
+[data-cat="14"]{--catc:#4F988D}
+[data-cat="15"]{--catc:#9A795B}
+[data-cat="16"]{--catc:#B56F91}
+[data-cat="17"]{--catc:#6C8FA7}
+[data-cat="18"]{--catc:#8B7956}
