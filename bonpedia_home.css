@@ -364,3 +364,11 @@ html[data-bm-oyasumi] .bpw-bar .logo .bp-home-version{background:#332B20;color:#
   .bpw-main .bp-home-cat{transition:none!important}
 }
 
+
+/* v3093: 生活分野の新しい分類 */
+.bpw-main .bp-home-cat[data-bp-cat="food"]{--bp-home-accent:#B87935;--bp-home-tint:#FBF3E8}
+.bpw-main .bp-home-cat[data-bp-cat="hygiene"]{--bp-home-accent:#4F988D;--bp-home-tint:#EFF8F5}
+.bpw-main .bp-home-cat[data-bp-cat="housing"]{--bp-home-accent:#9A795B;--bp-home-tint:#F7F1EA}
+.bpw-main .bp-home-cat[data-bp-cat="clothing"]{--bp-home-accent:#B56F91;--bp-home-tint:#FBF0F5}
+.bpw-main .bp-home-cat[data-bp-cat="lifestyle"]{--bp-home-accent:#6C8FA7;--bp-home-tint:#EFF5F9}
+.bpw-main .bp-home-cat[data-bp-cat="dailygoods"]{--bp-home-accent:#8B7956;--bp-home-tint:#F6F3EB}
